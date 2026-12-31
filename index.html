@@ -1207,13 +1207,15 @@ html[data-theme='light'] .q-focus {
     return out;
   }
   function examCard() {
+    if (!subjects().length) return '';
+    var general = S.stage === 'general';
     var days = daysToExam(), st = subjectStats(), any = false, weak = null;
     st.forEach(function (o) {
       if (o.total > 0) { any = true; if (!weak || o.pct < weak.pct) weak = o; }
     });
     return '<section class="q-card q-exam">' +
-      '<div class="q-exam-head"><span>' + (days > 0 ? 'فاضل ' + days + ' يوم على الامتحانات' : 'الامتحانات بدأت') + '</span>' + ic(P.cal, 18) + '</div>' +
-      '<div class="q-exam-sub">امتحانات آخر السنة · يونيو ٢٠٢٧</div>' +
+      '<div class="q-exam-head"><span>' + (general ? (days > 0 ? 'فاضل ' + days + ' يوم على الامتحانات' : 'الامتحانات بدأت') : 'جاهزية المواد') + '</span>' + ic(P.cal, 18) + '</div>' +
+      (general ? '<div class="q-exam-sub">امتحانات آخر السنة · يونيو ٢٠٢٧</div>' : '') +
       st.map(function (o) {
         return '<div class="q-exam-row"><span class="q-exam-name">' + esc(o.subject) + '</span>' +
           '<span class="q-exam-bar"><span class="q-exam-fill" style="width:' + o.pct + '%"></span></span>' +
