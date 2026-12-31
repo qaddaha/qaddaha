@@ -413,6 +413,9 @@ body { margin:0; padding:0; background: var(--ds-page); }
 .q-gate-field .q-input { width: 100%; text-align: center; font-size: 17px; }
 .q-gate .q-pill-wide { width: 100%; max-width: 320px; }
 .q-gate-note { margin: 4px 0 0; font-size: 12px; color: var(--q-ink-2); opacity: .8; }
+.q-gate-block { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.q-gate-label { font-size: 12.5px; color: var(--q-ink-2); }
+.q-gate-chips { justify-content: center; }
 .q-verse { text-align: center; padding: 18px 14px 16px; background: var(--q-soft); border-color: var(--q-card-line); }
 .q-verse-text { font-size: 19px; font-weight: 700; line-height: 2; color: var(--q-ink); }
 .q-verse-ref { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--q-blue); letter-spacing: .2px; }
@@ -588,6 +591,21 @@ html[data-theme='light'] .q-focus {
   'use strict';
   var KEY = 'qaddaha.v1';
   var SUBJECTS = ['عربي', 'كيمياء', 'فيزياء', 'أحياء', 'إنجليزي'];
+  var SUBJECTS_MATH = ['عربي', 'كيمياء', 'فيزياء', 'رياضة', 'إنجليزي'];
+  var SUBJECTS_ARTS = ['عربي', 'إنجليزي', 'تاريخ', 'جغرافيا', 'إحصاء'];
+  var STAGES = [['general', 'ثانوي عام'], ['bac', 'بكالوريا'], ['uni', 'جامعة']];
+  var TRACKS = [['sci', 'علمي علوم'], ['math', 'علمي رياضة'], ['arts', 'أدبي']];
+  function customSubjects() { return S.stage === 'uni' || S.stage === 'bac'; }
+  function subjects() {
+    if (customSubjects()) return (S.mySubjects || []).slice();
+    if (S.stage === 'general' && S.track === 'math') return SUBJECTS_MATH.slice();
+    if (S.stage === 'general' && S.track === 'arts') return SUBJECTS_ARTS.slice();
+    return SUBJECTS.slice();
+  }
+  function labelOf(list, v) {
+    for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1];
+    return '';
+  }
   var WD = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   var MO = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var pad = function (n) { return String(n).padStart(2, '0'); };
@@ -611,7 +629,7 @@ html[data-theme='light'] .q-focus {
   function blank() {
     return {
       v: 1, tab: 'home', name: '', hoursPerDay: 10, theme: 'auto', lectures: [], order: [], day: null,
-      manual: {}, completedDays: [], log: [], study: [], shameel: [], timer: { mode: 'stop', running: false, startedAt: null, base: 0, date: '', phase: 'work', phaseBase: 0, round: 1, notice: '', work: 1500, brk: 300, preset: '25-5', fs: false, saved: 0, lectureId: '', pickSkipped: false, logged: 0 }
+      manual: {}, completedDays: [], log: [], study: [], shameel: [], mySubjects: [], stage: '', track: '', timer: { mode: 'stop', running: false, startedAt: null, base: 0, date: '', phase: 'work', phaseBase: 0, round: 1, notice: '', work: 1500, brk: 300, preset: '25-5', fs: false, saved: 0, lectureId: '', pickSkipped: false, logged: 0 }
     };
   }
   var S = load();
@@ -984,11 +1002,15 @@ html[data-theme='light'] .q-focus {
   }
 
   /* ---------- views ---------- */
-  var editId = null, addDone = 0, confirmReset = false, importMsg = '';
+  var editId = null, addDone = 0, confirmReset = false, importMsg = '', gateName = '';
 
   function subjectIcon(sub) {
     if (sub === 'كيمياء') return '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4A1.5 1.5 0 0 0 19.5 19L14 9V3"/>';
     if (sub === 'فيزياء') return '<path d="M12 12a2 2 0 1 0 0-.01M12 4c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8z"/>';
+    if (sub === 'رياضة') return '<path d="M18 4H6l6 8-6 8h12"/>';
+    if (sub === 'تاريخ') return '<path d="M3 9h18L12 3zM6 9v11m4-11v11m4-11v11m4-11v11M4 20h16"/>';
+    if (sub === 'جغرافيا') return '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.7 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.7-3.5-9S9.5 5.5 12 3z"/>';
+    if (sub === 'إحصاء') return '<path d="M4 19V11M10 19V5M16 19v-5M20 19H3"/>';
     if (sub === 'أحياء') return '<path d="M20 4C10 4 4 9 4 16c0 2 1 4 1 4s2-9 15-11c0 0-4 4-9 6"/>';
     if (sub === 'إنجليزي') return '<path d="M4 6h9M8 4v2c0 4-2 6-4 7m3-4c0 3 2 5 5 6m2 5 4-10 4 10m-6.6-3h5.2"/>';
     return '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/>';
@@ -1028,7 +1050,15 @@ html[data-theme='light'] .q-focus {
       '<div class="q-gate-badge">' + cap + '</div>' +
       '<h1 class="q-gate-title">قدها</h1>' +
       '<p class="q-gate-sub">اكتب اسمك — التطبيق هيناديك بيه كل يوم.</p>' +
-      '<div class="q-gate-field"><input class="q-input" id="nameIn" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="اسمك"></div>' +
+      '<div class="q-gate-field"><input class="q-input" id="nameIn" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="اسمك" value="' + esc(gateName) + '"></div>' +
+      '<div class="q-gate-block"><div class="q-gate-label">إنت في أنهي مرحلة؟</div><div class="q-chips q-gate-chips">' +
+        STAGES.map(function (o) {
+          return '<button type="button" class="q-chip' + (S.stage === o[0] ? ' is-on' : '') + '" data-act="setstage" data-v="' + o[0] + '">' + o[1] + '</button>';
+        }).join('') + '</div></div>' +
+      (S.stage === 'general' ? '<div class="q-gate-block"><div class="q-gate-label">الشعبة؟</div><div class="q-chips q-gate-chips">' +
+        TRACKS.map(function (o) {
+          return '<button type="button" class="q-chip' + (S.track === o[0] ? ' is-on' : '') + '" data-act="settrack" data-v="' + o[0] + '">' + o[1] + '</button>';
+        }).join('') + '</div></div>' : '') +
       '<button type="button" class="q-pill q-pill-wide" data-act="savename">دخول</button>' +
     '</div>' + credit();
   }
@@ -1134,11 +1164,18 @@ html[data-theme='light'] .q-focus {
   ];
   var SIGNUP_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfcWHSggzxrpCRqLQrnhguQxQAUKPhrcphlpkH2lrkzLN5kmw/formResponse';
   var SIGNUP_ENTRY = 'entry.1708508249';
+  var SIGNUP_STAGE_ENTRY = 'entry.1946600744';
+  var SIGNUP_TRACK_ENTRY = 'entry.1646327919';
+  /* option text must match the Google Form choices character for character */
+  var STAGE_FORM = { general: 'ثانويه عامه', bac: 'بكالوريا', uni: 'جامعة' };
+  var TRACK_FORM = { sci: 'علمى علوم', math: 'علمى رياضه', arts: 'ادبى' };
   function reportSignup(name) {
     try {
       if (!window.fetch) return;
       var body = new URLSearchParams();
       body.append(SIGNUP_ENTRY, name);
+      if (SIGNUP_STAGE_ENTRY && STAGE_FORM[S.stage]) body.append(SIGNUP_STAGE_ENTRY, STAGE_FORM[S.stage]);
+      if (S.stage === 'general' && SIGNUP_TRACK_ENTRY && TRACK_FORM[S.track]) body.append(SIGNUP_TRACK_ENTRY, TRACK_FORM[S.track]);
       fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function () {});
     } catch (e) {}
   }
@@ -1160,7 +1197,7 @@ html[data-theme='light'] .q-focus {
   var EXAM_DATE = '2027-06-01';
   function daysToExam() { return Math.round((parse(EXAM_DATE) - parse(today())) / 86400000); }
   function subjectStats() {
-    var out = SUBJECTS.map(function (s) { return { subject: s, total: 0, done: 0, pct: 0 }; }), by = {};
+    var out = subjects().map(function (s) { return { subject: s, total: 0, done: 0, pct: 0 }; }), by = {};
     out.forEach(function (o) { by[o.subject] = o; });
     S.lectures.forEach(function (l) {
       var o = by[l.subject]; if (!o) return;
@@ -1244,6 +1281,12 @@ html[data-theme='light'] .q-focus {
   function viewHome() {
     var m = byId(), t = today(), out = '';
     out += greeting() + pickCard() + reviewCard() + verseCard() + goalCard() + examCard();
+    if (!subjects().length) {
+      out += '<div class="q-card q-empty-card"><p class="q-empty">ضيف موادك الأول — انت اللي بتحدد موادك.</p>' +
+        '<button type="button" class="q-pill q-pill-wide" data-go="settings">' + ic(P.plus, 16) + ' ضيف موادك</button></div>';
+      out += timerCard();
+      return out;
+    }
     if (!S.lectures.length) {
       out += '<div class="q-card q-empty-card"><p class="q-empty">لسه مفيش محاضرات. ضيف محاضراتك المتراكمة والتطبيق هيوزّعها على أيام.</p>' +
         '<button type="button" class="q-pill q-pill-wide" data-go="lectures">' + ic(P.plus, 16) + ' ضيف أول محاضرة</button></div>';
@@ -1279,7 +1322,7 @@ html[data-theme='light'] .q-focus {
   }
 
   function lectureForm(initial, label) {
-    var sub = initial ? initial.subject : SUBJECTS[0];
+    var sub = initial ? initial.subject : subjects()[0];
     var title = initial ? initial.title : '';
     var hours = initial ? initial.hours : 5.5;
     var parts = initial ? initial.parts : 1;
@@ -1291,7 +1334,7 @@ html[data-theme='light'] .q-focus {
     }
     return '<div class="qaddaha-form" data-form="' + (initial ? initial.id : 'new') + '">' +
       '<div class="qaddaha-section-head"><span class="qaddaha-h3">' + label + '</span></div>' +
-      '<div class="q-chips" data-field="subject">' + SUBJECTS.map(function (s) {
+      '<div class="q-chips" data-field="subject">' + subjects().map(function (s) {
         return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="subpick" data-v="' + s + '">' + s + '</button>';
       }).join('') + '</div>' +
       '<input class="q-input q-input-full" data-field="title" placeholder="اسم المحاضرة أو الباب" value="' + esc(title) + '">' +
@@ -1312,7 +1355,12 @@ html[data-theme='light'] .q-focus {
     out += '<div class="q-card"><div class="q-sec-title"><span>ساعات المذاكرة في اليوم</span></div>' +
       '<input type="range" min="4" max="14" step="1" value="' + S.hoursPerDay + '" class="q-range" data-field="hoursPerDay" aria-label="ساعات المذاكرة في اليوم">' +
       '<div class="q-goal-foot">' + num(S.hoursPerDay) + ' ساعة في اليوم · الباقي ' + hoursLabel(t.left) + '</div></div>';
-    out += lectureForm(null, 'ضيف محاضرة');
+    if (!subjects().length) {
+      out += '<div class="q-card q-empty-card"><p class="q-empty">ضيف موادك الأول من تاب «حساب» عشان تقدر تضيف محاضرات.</p>' +
+        '<button type="button" class="q-pill q-pill-wide" data-go="settings">ضيف موادك</button></div>';
+    } else {
+      out += lectureForm(null, 'ضيف محاضرة');
+    }
     out += '<div class="q-sec-title"><span>محاضراتك</span><span class="qaddaha-day-hours">' + S.order.length + ' محاضرة</span></div>';
     if (!S.order.length) out += '<p class="q-empty">مفيش محاضرات لسه.</p>';
     S.order.forEach(function (id) {
@@ -1336,10 +1384,11 @@ html[data-theme='light'] .q-focus {
   var shmSub = null;
   function pctOf(e) { return e.total > 0 ? Math.round((e.score / e.total) * 100) + '%' : '—'; }
   function shameelSection() {
-    var list = S.shameel || [], sub = shmSub || SUBJECTS[0];
+    var list = S.shameel || [], subs = subjects(), sub = (shmSub && subs.indexOf(shmSub) > -1) ? shmSub : subs[0];
+    if (!subs.length) return '<section class="q-sec q-shm"><div class="q-sec-title"><span>شواملي</span>' + ic(P.cal, 20) + '</div><div class="q-card q-empty-card"><p class="q-empty">ضيف موادك الأول عشان تسجل شواملك.</p><button type="button" class="q-pill q-pill-wide" data-go="settings">ضيف موادك</button></div></section>';
     var out = '<section class="q-sec q-shm"><div class="q-sec-title"><span>شواملي</span>' + ic(P.cal, 20) + '</div>' +
       '<div class="q-card q-shm-form">' +
-        '<div class="q-chips">' + SUBJECTS.map(function (s) {
+        '<div class="q-chips">' + subs.map(function (s) {
           return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="shmsub" data-v="' + s + '">' + s + '</button>';
         }).join('') + '</div>' +
         '<div class="q-shm-row">' +
@@ -1349,7 +1398,7 @@ html[data-theme='light'] .q-focus {
           '<button type="button" class="q-pill q-shm-add" data-act="shmadd">ضيف</button>' +
         '</div></div>';
     if (!list.length) return out + '<p class="q-empty">لسه مفيش شوامل مسجلة. سجّل أول نتيجة فوق.</p></section>';
-    SUBJECTS.forEach(function (s) {
+    subs.forEach(function (s) {
       var rows = list.filter(function (e) { return e.subject === s; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
       if (!rows.length) return;
       var last = rows[rows.length - 1], trend = '';
@@ -1400,6 +1449,26 @@ html[data-theme='light'] .q-focus {
     out += '<div class="q-card"><div class="q-sec-title"><span>اسمك</span>' + ic(P.user, 18) + '</div>' +
       '<div class="q-name-row"><input class="q-input" id="nameIn" maxlength="24" autocomplete="off" value="' + esc(S.name || '') + '" placeholder="اكتب اسمك">' +
       '<button type="button" class="q-pill" data-act="savename">حفظ</button></div></div>';
+    if (customSubjects()) {
+      var myList = S.mySubjects || [];
+      out += '<div class="q-card"><div class="q-sec-title"><span>موادك</span>' + ic(P.book, 18) + '</div>' +
+        '<div class="q-shm-row"><input class="q-input q-shm-in" id="mySub" maxlength="24" autocomplete="off" placeholder="اسم المادة">' +
+        '<button type="button" class="q-pill q-shm-add" data-act="addsubject">ضيف</button></div>' +
+        (myList.length
+          ? '<div class="q-chips">' + myList.map(function (n) {
+              return '<button type="button" class="q-chip is-on" data-act="delsubject" data-v="' + esc(n) + '">' + esc(n) + ' ×</button>';
+            }).join('') + '</div><p class="q-empty">دوس على المادة عشان تشيلها.</p>'
+          : '<p class="q-empty">لسه مفيش مواد. اكتب اسم المادة فوق واضغط ضيف.</p>') +
+      '</div>';
+    }
+    out += '<div class="q-card"><div class="q-sec-title"><span>نظامك</span>' + ic(P.user, 18) + '</div>' +
+      '<div class="q-chips">' + STAGES.map(function (o) {
+        return '<button type="button" class="q-chip' + (S.stage === o[0] ? ' is-on' : '') + '" data-act="setstage" data-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div>' +
+      (S.stage === 'general' ? '<div class="q-chips">' + TRACKS.map(function (o) {
+        return '<button type="button" class="q-chip' + (S.track === o[0] ? ' is-on' : '') + '" data-act="settrack" data-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div>' : '') +
+      '<p class="q-empty">' + (S.stage ? esc(labelOf(STAGES, S.stage)) + (S.track ? ' · ' + esc(labelOf(TRACKS, S.track)) : '') : 'اختار نظامك عشان قايمة المواد تظبط.') + '</p></div>';
     out += '<div class="q-card"><div class="q-sec-title"><span>نسخة احتياطية</span></div>' +
       '<p class="q-empty">بياناتك محفوظة على الجهاز ده. انسخ النص ده واحفظه، ولو غيّرت الموبايل الصقه تحت.</p>' +
       '<textarea class="qaddaha-textarea" rows="4" readonly aria-label="نسخة البيانات">' + esc(backupText()) + '</textarea>' +
@@ -1581,9 +1650,10 @@ html[data-theme='light'] .q-focus {
     var title = String(formValue('title')).trim();
     var parts = Number(formValue('parts')) || 1;
     var dp = Number(formValue('done')) || 0;
+    if (!subjects().length) { alertMsg('ضيف موادك الأول من تاب حساب'); return null; }
     if (!title) { alertMsg('اكتب اسم المحاضرة'); return null; }
     if (!isFinite(hours) || hours <= 0) { alertMsg('الساعات لازم تكون رقم أكبر من صفر'); return null; }
-    return { subject: formValue('subject') || SUBJECTS[0], title: title, hours: Math.round(hours * 100) / 100, parts: parts, doneParts: Math.min(dp, parts) };
+    return { subject: formValue('subject') || subjects()[0], title: title, hours: Math.round(hours * 100) / 100, parts: parts, doneParts: Math.min(dp, parts) };
   }
   function alertMsg(t) { importMsg = t; render(); setTimeout(function () { if (importMsg === t) { importMsg = ''; render(); } }, 2500); }
 
@@ -1604,6 +1674,25 @@ html[data-theme='light'] .q-focus {
     else if (act === 'picklect') { S.timer.lectureId = id; S.timer.pickSkipped = true; closePick(); timerStart(); }
     else if (act === 'picknone') { S.timer.lectureId = ''; S.timer.pickSkipped = true; closePick(); timerStart(); }
     else if (act === 'pickclose') closePick();
+    else if (act === 'addsubject') {
+      var mi = document.getElementById('mySub');
+      var mn = String((mi && mi.value) || '').trim().replace(/\s+/g, ' ');
+      if (!mn) alertMsg('اكتب اسم المادة');
+      else {
+        if (!S.mySubjects) S.mySubjects = [];
+        if (S.mySubjects.some(function (x) { return x === mn; })) alertMsg('المادة دي موجودة');
+        else if (S.mySubjects.length >= 12) alertMsg('كفاية ١٢ مادة');
+        else { S.mySubjects.push(mn.slice(0, 24)); save(); render(); }
+      }
+    }
+    else if (act === 'delsubject') { S.mySubjects = (S.mySubjects || []).filter(function (x) { return x !== v; }); save(); render(); }
+    else if (act === 'setstage' || act === 'settrack') {
+      var gIn = document.getElementById('nameIn');
+      if (gIn) gateName = gIn.value;
+      if (act === 'setstage') { S.stage = v; if (v !== 'general') S.track = ''; }
+      else S.track = v;
+      save(); render();
+    }
     else if (act === 'shmsub') { shmSub = v; render(); }
     else if (act === 'shmadd') {
       var sc = Number(String((document.getElementById('shmScore') || {}).value || '').replace(',', '.'));
@@ -1611,8 +1700,8 @@ html[data-theme='light'] .q-focus {
       if (!isFinite(sc) || !isFinite(tt) || tt <= 0) { alertMsg('اكتب درجتك والنهاية'); }
       else if (sc < 0 || sc > tt) { alertMsg('الدرجة لازم تكون بين صفر والنهاية'); }
       else {
-        S.shameel.push({ id: uid(), subject: shmSub || SUBJECTS[0], score: Math.round(sc * 100) / 100, total: Math.round(tt * 100) / 100, date: today() });
-        shmSub = shmSub || SUBJECTS[0]; save(); render();
+        S.shameel.push({ id: uid(), subject: shmSub || subjects()[0], score: Math.round(sc * 100) / 100, total: Math.round(tt * 100) / 100, date: today() });
+        shmSub = shmSub || subjects()[0]; save(); render();
       }
     }
     else if (act === 'shmdel') { S.shameel = S.shameel.filter(function (e) { return e.id !== id; }); save(); render(); }
@@ -1648,7 +1737,10 @@ html[data-theme='light'] .q-focus {
     else if (act === 'savename') {
       var ni = document.getElementById('nameIn');
       var nm = String((ni && ni.value) || '').trim().replace(/\s+/g, ' ');
+      gateName = nm;
       if (!nm) alertMsg('اكتب اسمك الأول');
+      else if (!S.stage) alertMsg('اختار نظامك الأول');
+      else if (S.stage === 'general' && !S.track) alertMsg('اختار شعبتك');
       else { var wasNew = !S.name; S.name = nm.slice(0, 24); save(); if (wasNew) reportSignup(S.name); render(); }
     }
     else if (act === 'theme') { S.theme = v; save(); applyTheme(); render(); }
@@ -1680,6 +1772,7 @@ html[data-theme='light'] .q-focus {
   });
   document.addEventListener('input', function (ev) {
     var el = ev.target;
+    if (el.id === 'nameIn') gateName = el.value;
     if (el.getAttribute && el.getAttribute('data-field') === 'hoursPerDay') {
       S.hoursPerDay = Number(el.value); refreshPlan(); save();
       var f = el.parentNode.querySelector('.q-goal-foot');
