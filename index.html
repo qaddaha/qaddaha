@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>قدها</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; max-width: 100%; overflow-x: hidden; }
+body { background: #050505; }
+
+/* ---------- tokens: dark is the default look ---------- */
+:root {
+    --q-blue: #3b82f6;
+    --q-blue-2: #1f5fd0;
+    --q-ink: #eaf1ff;
+    --q-ink-2: #9db2d6;
+    --q-card: rgba(19, 26, 40, 0.85);
+    --q-card-line: rgba(66, 96, 150, 0.45);
+    --q-soft: rgba(59, 130, 246, 0.14);
+    --ds-page: #050505;
+    --ds-white: rgba(22, 30, 46, 0.9);
+    --ds-raised: rgba(26, 34, 50, 0.9);
+    --ds-ink: #eaf1ff;
+    --ds-ink-2: #9db2d6;
+    --ds-ink-3: #7d92b8;
+    --ds-ink-4: #465b82;
+    --ds-hairline: rgba(120, 165, 235, 0.2);
+    --ds-teal: #5ea8ff;
+    --ds-red: #ff7b83;
+    --ds-danger-wash: rgba(255, 123, 131, 0.14);
+    --ds-success-wash: rgba(59, 130, 246, 0.16);
+    --ds-shadow-control: none;
+}
+
+html[data-theme='light'] {
+    --q-blue: #1f6df0;
+    --q-blue-2: #1758c9;
+    --q-ink: #081428;
+    --q-ink-2: #44567a;
+    --q-card: #ffffff;
+    --q-card-line: #dbe6f7;
+    --q-soft: rgba(31, 109, 240, 0.08);
+    --ds-page: #f2f6fd;
+    --ds-white: #ffffff;
+    --ds-raised: #eaf1fb;
+    --ds-ink: #0b1b3a;
+    --ds-ink-2: #5b6f92;
+    --ds-ink-3: #7b8cab;
+    --ds-ink-4: #b9c6da;
+    --ds-hairline: #dbe6f7;
+    --ds-teal: #1f6df0;
+    --ds-red: #d63b45;
+}
+
+body { background: var(--ds-page); color: var(--q-ink); font-family: var(--ds-font-text); }
+
+/* ---------- shell ---------- */
+.qaddaha-app.q-shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+}
+.q-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(100% 55% at 88% -5%, rgba(37, 99, 235, 0.28) 0%, rgba(5, 5, 5, 0) 60%),
+        radial-gradient(80% 50% at 8% 8%, rgba(24, 78, 190, 0.16) 0%, rgba(5, 5, 5, 0) 65%),
+        linear-gradient(180deg, #060606 0%, #050505 60%, #070b12 100%);
+}
+html[data-theme='light'] .q-bg {
+    background:
+        radial-gradient(120% 70% at 85% 0%, rgba(31, 109, 240, 0.16) 0%, rgba(242, 246, 253, 0) 55%),
+        radial-gradient(90% 60% at 10% 15%, rgba(31, 109, 240, 0.1) 0%, rgba(242, 246, 253, 0) 60%),
+        linear-gradient(170deg, #ffffff 0%, #eef4fd 100%);
+}
+.q-bg-art { position: absolute; color: #4b8bf5; opacity: 0.07; }
+.q-bg-art.is-book { inset-inline-start: 12px; top: 120px; }
+.q-bg-art.is-target { inset-inline-end: -18px; top: 210px; }
+.q-bg-art.is-hour { inset-inline-start: -14px; top: 560px; }
+.q-main, .q-top, .q-nav, .q-warn { position: relative; z-index: 1; }
+
+/* ---------- top bar ---------- */
+.q-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.q-icon-btn {
+    width: 42px; height: 42px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 13px;
+    border: 1px solid var(--q-card-line);
+    background: var(--q-soft);
+    color: var(--q-ink);
+    cursor: pointer;
+}
+.q-brand { display: flex; align-items: center; gap: 8px; color: var(--q-ink); position: relative; }
+.q-brand-cap { color: var(--q-blue); }
+.q-brand-word {
+    font-family: var(--ds-font-display);
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.q-brand-stroke {
+    position: absolute;
+    inset-inline-end: -2px;
+    bottom: -6px;
+    width: 74px;
+    height: 5px;
+    border-radius: 4px;
+    background: var(--q-blue);
+    transform: rotate(-2deg);
+}
+
+/* ---------- greeting ---------- */
+.q-greet { text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.q-greet-title {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-weight: 700;
+    font-size: 25px;
+    line-height: 34px;
+    color: var(--q-ink);
+}
+.q-greet-sub { margin: 0; font-size: 14px; color: var(--q-ink-2); }
+
+/* ---------- cards ---------- */
+.q-card {
+    background: var(--q-card);
+    border: 1px solid var(--q-card-line);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    backdrop-filter: blur(6px);
+}
+
+/* goal */
+.q-goal { flex-direction: row; align-items: center; gap: 16px; }
+.q-ring { position: relative; width: 112px; height: 112px; flex: 0 0 auto; display: grid; place-items: center; }
+.q-ring svg { position: absolute; inset: 0; }
+.q-ring-num { font-family: var(--ds-font-display); font-size: 26px; font-weight: 700; color: var(--q-ink); }
+.q-goal-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.q-goal-head { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--q-ink-2); }
+.q-goal-hours { font-family: var(--ds-font-display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--q-blue); }
+.q-goal-hours span { font-family: var(--ds-font-text); font-size: 15px; font-weight: 400; color: var(--q-ink); }
+.q-bar { height: 8px; border-radius: 999px; background: rgba(140, 175, 235, 0.18); overflow: hidden; }
+.q-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--q-blue-2), var(--q-blue)); transition: width .3s ease; }
+.q-goal-foot { font-size: 13px; color: var(--q-ink); }
+.q-goal-left { font-size: 12px; color: var(--q-ink-2); }
+
+/* section title */
+.q-sec { display: flex; flex-direction: column; gap: 10px; }
+.q-sec-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-family: var(--ds-font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--q-ink);
+    padding-inline: 4px;
+}
+.q-sec-icon { color: var(--q-blue); }
+
+/* task card */
+.q-task {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--q-card);
+    border: 1px solid var(--q-card-line);
+}
+.q-task.is-done { opacity: 0.72; }
+.q-task-side { flex: 0 0 auto; }
+.q-task-icon {
+    width: 50px; height: 50px;
+    display: grid; place-items: center;
+    border-radius: 14px;
+    background: var(--q-soft);
+    color: var(--q-blue);
+}
+.q-task-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.q-task-title { font-size: 15px; font-weight: 600; line-height: 22px; color: var(--q-ink); }
+.q-task-meta { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--q-ink-2); }
+.q-task-action { flex: 0 0 auto; }
+.q-link-btn {
+    align-self: flex-start;
+    background: none; border: 0; padding: 0;
+    color: var(--q-blue);
+    font: inherit; font-size: 12.5px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* pills */
+.q-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 44px; padding: 0 20px;
+    border: 0; border-radius: 999px;
+    background: linear-gradient(180deg, var(--q-blue), var(--q-blue-2));
+    color: #fff;
+    font: inherit; font-size: 15px; font-weight: 600;
+    box-shadow: 0 6px 16px rgba(31, 109, 240, 0.35);
+    cursor: pointer;
+}
+.q-pill.is-ghost {
+    background: transparent;
+    border: 1px solid var(--q-card-line);
+    color: var(--q-ink);
+    box-shadow: none;
+}
+.q-pill-wide { width: 100%; }
+
+/* timer */
+.q-timer-row { display: flex; align-items: center; gap: 10px; }
+.q-timer-art { color: var(--q-blue); opacity: 0.55; flex: 0 0 auto; }
+.q-timer-clock {
+    flex: 1 1 auto;
+    font-family: var(--ds-font-display);
+    font-size: 40px; font-weight: 700; line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--q-ink);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.q-timer-note { flex: 0 0 auto; max-width: 88px; font-size: 11.5px; line-height: 16px; color: var(--q-ink-2); text-align: end; }
+.q-timer-msg { margin: 0; font-size: 13px; color: var(--q-ink-2); }
+.q-timer-btns { display: flex; gap: 10px; }
+.q-modes { display: flex; gap: 8px; }
+.q-mode {
+    flex: 1 1 0;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--q-card-line);
+    background: transparent;
+    color: var(--q-ink-2);
+    font: inherit; font-size: 12.5px;
+    cursor: pointer;
+}
+.q-mode.is-on { background: var(--q-soft); color: var(--q-ink); border-color: var(--q-blue); }
+
+/* quick entry */
+.q-quick-title { font-size: 16px; }
+.q-quick-q { color: var(--q-blue); font-size: 15px; }
+.q-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-chip {
+    height: 40px; min-width: 56px; padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--q-card-line);
+    background: rgba(140, 175, 235, 0.08);
+    color: var(--q-ink);
+    font: inherit; font-size: 14px;
+    cursor: pointer;
+}
+.q-chip-custom { display: inline-flex; align-items: center; gap: 6px; }
+.q-input {
+    height: 40px; width: 72px; padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--q-card-line);
+    background: rgba(140, 175, 235, 0.08);
+    color: var(--q-ink);
+    font: inherit; font-size: 15px;
+}
+.q-input-mini { text-align: center; }
+
+/* misc */
+.q-empty { margin: 0; font-size: 13.5px; line-height: 22px; color: var(--q-ink-2); }
+.q-empty-card { align-items: stretch; }
+.q-closing { margin: 0; font-size: 13px; color: var(--q-ink-2); padding-inline: 4px; }
+.q-streak { margin: 0; font-size: 13px; color: var(--q-ink-2); text-align: center; }
+.q-days { display: flex; flex-direction: column; gap: 8px; }
+.q-day-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--q-card);
+    border: 1px solid var(--q-card-line);
+    font-size: 13px;
+    color: var(--q-ink);
+}
+.q-warn {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--ds-danger-wash);
+    color: var(--q-ink);
+    font-size: 12.5px;
+    line-height: 20px;
+}
+.q-missed-text { margin: 0; font-size: 13.5px; line-height: 22px; color: var(--q-ink-2); }
+.q-missed-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- bottom nav ---------- */
+.q-nav {
+    display: flex;
+    gap: 4px;
+    padding: 8px 4px 4px;
+    border-top: 1px solid var(--q-card-line);
+    background: rgba(8, 10, 14, 0.72);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+}
+html[data-theme='light'] .q-nav { background: rgba(255, 255, 255, 0.8); }
+.q-nav-btn {
+    flex: 1 1 0;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 6px 2px;
+    border: 0; background: transparent;
+    color: var(--q-ink-2);
+    font: inherit; font-size: 11.5px;
+    cursor: pointer;
+}
+.q-nav-btn.is-on { color: var(--q-blue); }
+.q-nav-btn.is-on svg { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.6)); }
+
+/* ---------- legacy screens (lectures / history / settings) ---------- */
+.qaddaha-section { display: flex; flex-direction: column; gap: 14px; }
+.qaddaha-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.qaddaha-h2 { margin: 0; font-family: var(--ds-font-display); font-weight: 700; font-size: 19px; color: var(--q-ink); }
+.qaddaha-h3 { margin: 0; font-family: var(--ds-font-display); font-weight: 700; font-size: 16px; color: var(--q-ink); }
+.qaddaha-note { margin: 0; font-size: 13px; line-height: 21px; color: var(--q-ink-2); }
+.qaddaha-footnote { font-size: 12.5px; line-height: 20px; color: var(--q-ink-2); }
+.qaddaha-error { margin: 0; font-size: 13px; color: var(--ds-red); }
+.qaddaha-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.qaddaha-listhead { margin-top: 8px; }
+.qaddaha-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.qaddaha-item, .qaddaha-lect {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--q-card);
+    border: 1px solid var(--q-card-line);
+}
+.qaddaha-item { flex-direction: row; align-items: center; }
+.qaddaha-item-main, .qaddaha-lect-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.qaddaha-item-top { display: flex; align-items: center; gap: 8px; }
+.qaddaha-chip {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    background: var(--q-soft); color: var(--q-ink-2); font-size: 11.5px;
+}
+.qaddaha-item-title { font-size: 14.5px; font-weight: 600; color: var(--q-ink); }
+.qaddaha-item-meta { font-size: 12px; color: var(--q-ink-2); }
+.qaddaha-tick { color: var(--q-blue); font-weight: 700; }
+.qaddaha-item-action, .qaddaha-lect-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.qaddaha-day-hours { font-size: 12px; color: var(--q-ink-2); }
+.qaddaha-days { display: flex; flex-direction: column; gap: 8px; }
+.qaddaha-day { padding: 12px; border-radius: 16px; background: var(--q-card); border: 1px solid var(--q-card-line); }
+.qaddaha-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.qaddaha-day-date { font-size: 14px; font-weight: 600; color: var(--q-ink); }
+.qaddaha-day-items { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.qaddaha-day-items > li { display: flex; flex-direction: column; gap: 2px; }
+.qaddaha-day-title { font-size: 13.5px; color: var(--q-ink); }
+.qaddaha-day-meta { font-size: 11.5px; color: var(--q-ink-2); }
+.qaddaha-day-items > li.qaddaha-hist { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+.qaddaha-form { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; background: var(--q-card); border: 1px solid var(--q-card-line); }
+.qaddaha-row2 { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.qaddaha-row2 > .file-control:first-child { flex: 0 0 108px; }
+.qaddaha-grow { flex: 1 1 180px; min-width: 0; }
+.qaddaha-textarea {
+    box-sizing: border-box; width: 100%; padding: 10px 12px;
+    border: 1px solid var(--q-card-line); border-radius: 12px;
+    background: rgba(140, 175, 235, 0.08); color: var(--q-ink);
+    font: inherit; font-size: 12px; line-height: 18px;
+    direction: ltr; text-align: left; resize: vertical;
+}
+.qaddaha-manual-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.qaddaha-input {
+    box-sizing: border-box; height: 42px; padding: 0 14px;
+    border: 1px solid var(--q-card-line); border-radius: 12px;
+    background: rgba(140, 175, 235, 0.08); color: var(--q-ink);
+    font: inherit; font-size: 15px;
+}
+.qaddaha-manual-input { flex: 0 1 130px; min-width: 90px; }
+.qaddaha-lect.is-done .qaddaha-item-title, .qaddaha-item.is-done .qaddaha-item-title { color: var(--q-ink-2); }
+
+@media (max-width: 370px) {
+    .q-goal { gap: 10px; }
+    .q-ring { width: 92px; height: 92px; }
+    .q-ring svg { width: 92px; height: 92px; }
+    .q-goal-hours { font-size: 26px; }
+    .q-timer-clock { font-size: 34px; }
+    .q-timer-note { display: none; }
+}
+
+body { margin:0; padding:0; background: var(--ds-page); }
+.qaddaha-app.q-shell { padding: 14px 14px 18px; gap: 16px; max-width: 520px; }
+.q-main { display: flex; flex-direction: column; gap: 16px; }
+.q-chip.is-on { background: var(--q-blue); border-color: var(--q-blue); color: #fff; }
+.q-input-full { width: 100%; box-sizing: border-box; }
+.q-mini { height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--q-card-line); background: transparent; color: var(--q-ink); font: inherit; font-size: 12.5px; cursor: pointer; }
+.q-row-btns { display: flex; gap: 4px; }
+.q-range { width: 100%; accent-color: var(--q-blue); }
+.q-nav { position: sticky; bottom: 0; }
+
+
+.q-name-sub { margin: 0 0 10px; color: var(--q-ink-2); font-size: 13px; line-height: 1.7; }
+.q-name-row { display: flex; gap: 8px; align-items: center; }
+.q-name-row .q-input { flex: 1 1 auto; min-width: 0; }
+.q-gate { min-height: 84vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 28px 10px; }
+.q-gate-badge { width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center; background: var(--q-soft); border: 1px solid var(--q-card-line); color: var(--q-blue); margin-bottom: 8px; }
+.q-gate-title { margin: 0; font-size: 30px; font-weight: 800; color: var(--q-ink); }
+.q-gate-sub { margin: 0 0 6px; font-size: 15px; color: var(--q-ink-2); line-height: 1.75; max-width: 300px; }
+.q-gate-field { width: 100%; max-width: 320px; }
+.q-gate-field .q-input { width: 100%; text-align: center; font-size: 17px; }
+.q-gate .q-pill-wide { width: 100%; max-width: 320px; }
+.q-gate-note { margin: 4px 0 0; font-size: 12px; color: var(--q-ink-2); opacity: .8; }
+.q-verse { text-align: center; padding: 18px 14px 16px; background: var(--q-soft); border-color: var(--q-card-line); }
+.q-verse-text { font-size: 19px; font-weight: 700; line-height: 2; color: var(--q-ink); }
+.q-verse-ref { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--q-blue); letter-spacing: .2px; }
+.q-verse-div { height: 1px; background: var(--q-card-line); margin: 13px 6px; }
+.q-nudge { margin: 0; font-size: 14px; line-height: 1.85; color: var(--q-ink-2); }
+.q-credit { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 22px 0 6px; color: var(--q-ink-3, var(--q-ink-2)); opacity: .65; font-size: 12px; font-weight: 600; letter-spacing: .2px; }
+.q-credit svg { color: var(--q-blue); opacity: .85; }
+.q-gate + .q-credit { margin-top: 4px; }
+
+/* ---------- shameel log ---------- */
+.q-shm-form { gap: 10px; }
+.q-shm-row { display: flex; align-items: center; gap: 8px; }
+.q-shm-in { flex: 1 1 0; min-width: 0; height: 40px; text-align: center; font-size: 15px; }
+.q-shm-of { flex: 0 0 auto; font-size: 12.5px; color: var(--q-ink-2); }
+.q-shm-add { flex: 0 0 auto; height: 40px; padding: 0 16px; }
+.q-shm-sub { gap: 8px; }
+.q-shm-head { display: flex; align-items: center; justify-content: space-between; font-family: var(--ds-font-display); font-size: 16px; font-weight: 700; color: var(--q-ink); }
+.q-shm-last { font-size: 14px; color: var(--q-blue); }
+.q-shm-line { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--q-ink-2); }
+.q-shm-date { flex: 0 0 auto; width: 108px; }
+.q-shm-score { flex: 1 1 auto; color: var(--q-ink); }
+.q-shm-pct { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--q-ink); }
+.q-shm-x { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--q-card-line); background: transparent; color: var(--q-ink-2); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.q-shm-trend { font-size: 12px; font-weight: 600; color: var(--q-blue); }
+
+/* ---------- exam countdown ---------- */
+.q-exam { gap: 8px; }
+.q-exam-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--ds-font-display); font-size: 18px; font-weight: 700; color: var(--q-ink); }
+.q-exam-sub { margin: -4px 0 2px; font-size: 12px; color: var(--q-ink-2); }
+.q-exam-row { display: flex; align-items: center; gap: 8px; }
+.q-exam-name { width: 58px; flex: 0 0 auto; font-size: 12.5px; color: var(--q-ink-2); }
+.q-exam-bar { flex: 1 1 auto; height: 7px; border-radius: 999px; background: rgba(140, 175, 235, 0.18); overflow: hidden; }
+.q-exam-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--q-blue-2), var(--q-blue)); }
+.q-exam-pct { width: 38px; flex: 0 0 auto; text-align: end; font-size: 12px; color: var(--q-ink); font-variant-numeric: tabular-nums; }
+.q-exam-note { font-size: 12.5px; font-weight: 600; color: var(--q-blue); }
+
+/* ---------- review card ---------- */
+.q-rev { gap: 10px; }
+.q-review .q-focus-mid { margin-top: auto; }
+.q-review .q-focus-say { margin-bottom: auto; }
+.q-rev-row { display: flex; align-items: center; gap: 10px; }
+.q-rev-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.q-rev-title { font-size: 14.5px; font-weight: 600; color: var(--q-ink); }
+.q-rev-meta { font-size: 12px; color: var(--q-ink-2); }
+.q-rev-go { flex: 0 0 auto; }
+
+/* ---------- lecture picker sheet ---------- */
+.q-sheet { position: fixed; inset: 0; z-index: 70; display: none; align-items: flex-end; background: rgba(3, 6, 12, 0.6); }
+.q-sheet.is-on { display: flex; }
+.q-sheet-panel {
+    width: 100%; max-width: 520px; margin: 0 auto;
+    background: var(--ds-white); border: 1px solid var(--q-card-line);
+    border-top-left-radius: 22px; border-top-right-radius: 22px;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 10px; max-height: 82vh;
+}
+.q-sheet-head { font-family: var(--ds-font-display); font-size: 19px; font-weight: 700; color: var(--q-ink); }
+.q-sheet-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.q-sheet-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px;
+    border-radius: 14px; border: 1px solid var(--q-card-line);
+    background: transparent; color: var(--q-ink); font: inherit; text-align: start; cursor: pointer;
+}
+.q-sheet-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.q-sheet-title { font-size: 14.5px; font-weight: 600; color: var(--q-ink); }
+.q-sheet-meta { font-size: 12px; color: var(--q-ink-2); }
+.q-sheet-cancel { background: none; border: 0; padding: 6px; color: var(--q-ink-2); font: inherit; font-size: 12.5px; cursor: pointer; }
+.q-focus-lec { margin: 0; font-size: 12.5px; color: var(--q-ink-2); }
+
+/* ---------- start-with card ---------- */
+.q-pick { gap: 10px; border-color: rgba(59, 130, 246, 0.55); background: linear-gradient(180deg, rgba(59, 130, 246, 0.18), var(--q-card) 70%); }
+.q-pick-top { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--q-blue); letter-spacing: .2px; }
+.q-pick-row { display: flex; align-items: center; gap: 12px; }
+.q-pick-icon { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 14px; display: grid; place-items: center; background: var(--q-soft); color: var(--q-blue); }
+.q-pick-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.q-pick-title { font-size: 16px; font-weight: 700; line-height: 23px; color: var(--q-ink); }
+.q-pick-why { font-size: 12.5px; line-height: 19px; color: var(--q-ink-2); }
+
+/* ---------- focus timer ---------- */
+.q-timer-presets { margin-top: 2px; }
+.q-timer-hint { margin: 0; font-size: 11.5px; color: var(--q-ink-2); padding-inline: 4px; }
+.q-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.q-timer-presets .q-mode { font-size: 12px; height: 36px; }
+.q-custom-row { display: flex; align-items: flex-end; gap: 8px; }
+.q-custom-f { display: flex; flex-direction: column; gap: 5px; flex: 1 1 0; min-width: 0; font-size: 11.5px; color: var(--q-ink-2); }
+.q-custom-in { height: 40px; width: 100%; text-align: center; font-size: 16px; padding: 0 8px; }
+.q-custom-go { height: 40px; padding: 0 16px; }
+html.q-fs-lock, html.q-fs-lock body { overflow: hidden; }
+.q-focus {
+    position: fixed; inset: 0; z-index: 60; display: none;
+    flex-direction: column; gap: 12px;
+    padding: calc(16px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));
+    background: radial-gradient(120% 60% at 50% 0%, rgba(59, 130, 246, 0.22) 0%, rgba(5, 5, 5, 0) 62%), var(--ds-page);
+    color: var(--q-ink);
+    overflow-y: auto;
+}
+html[data-theme='light'] .q-focus {
+    background: radial-gradient(120% 60% at 50% 0%, rgba(31, 109, 240, 0.16) 0%, rgba(242, 246, 253, 0) 62%), var(--ds-page);
+}
+.q-focus.is-on { display: flex; }
+.q-focus-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.q-focus-label {
+    font-size: 12.5px; color: var(--q-ink-2);
+    border: 1px solid var(--q-card-line); border-radius: 999px;
+    padding: 7px 14px; background: var(--q-soft);
+}
+.q-focus-x {
+    width: 40px; height: 40px; flex: 0 0 auto;
+    border-radius: 12px; border: 1px solid var(--q-card-line);
+    background: transparent; color: var(--q-ink);
+    display: grid; place-items: center; cursor: pointer;
+}
+.q-focus-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.q-focus-ring { position: relative; width: 270px; height: 270px; display: grid; place-items: center; }
+.q-focus-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.q-focus-clock {
+    font-family: var(--ds-font-display);
+    font-size: 56px; font-weight: 700; line-height: 1;
+    letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+    color: var(--q-ink);
+}
+.q-focus-line { margin: 0; font-size: 13.5px; color: var(--q-ink-2); }
+.q-focus-msg { margin: 0; font-size: 13px; color: var(--q-blue); text-align: center; }
+.q-focus-say { text-align: center; display: flex; flex-direction: column; gap: 8px; margin: 16px 0 18px; }
+.q-focus-head { margin: 0; font-family: var(--ds-font-display); font-size: 29px; line-height: 1.35; font-weight: 800; color: var(--q-ink); }
+.q-focus-sub { margin: 0; font-size: 15px; line-height: 1.85; color: var(--q-ink-2); }
+.q-focus-btns { display: flex; gap: 10px; margin-top: auto; }
+.q-focus-btns .q-pill { white-space: nowrap; }
+.q-focus-btns .q-pill:first-child { flex: 1 1 auto; min-width: 0; }
+.q-focus-btns .q-pill.is-ghost { flex: 0 0 auto; }
+.q-timer-btns .q-pill { white-space: nowrap; }
+.q-timer-btns .q-pill-wide { width: auto; flex: 1 1 auto; min-width: 0; }
+.q-timer-btns .q-pill.is-ghost { flex: 0 0 auto; }
+.q-focus-skip { width: 100%; }
+.q-focus-out {
+    background: none; border: 0; padding: 8px;
+    color: var(--q-ink-2); font: inherit; font-size: 12.5px;
+    text-decoration: underline; cursor: pointer;
+}
+.q-focus-credit { text-align: center; font-size: 11.5px; color: var(--q-ink-2); opacity: .55; }
+@media (max-height: 720px) {
+    .q-focus-ring { width: 210px; height: 210px; }
+    .q-focus-clock { font-size: 42px; }
+    .q-focus-head { font-size: 24px; }
+    .q-focus-sub { font-size: 14px; line-height: 1.7; }
+}
+</style>
+</head>
+<body>
+<div class="qaddaha-app q-shell">
+  <div class="q-bg" aria-hidden="true">
+    <span class="q-bg-art is-book"><svg viewBox="0 0 24 24" width="150" height="150" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/></svg></span>
+    <span class="q-bg-art is-target"><svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 12a2 2 0 1 0 0-.01M12 4c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8z"/></svg></span>
+    <span class="q-bg-art is-hour"><svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10M7 21h10M8 3v3.5c0 2 4 4 4 5.5 0-1.5 4-3.5 4-5.5V3M8 21v-3.5c0-2 4-4 4-5.5 0 1.5 4 3.5 4 5.5V21"/></svg></span>
+  </div>
+  <header class="q-top">
+    <button type="button" class="q-icon-btn" data-go="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.9 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 4 13.5H4a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 5.1 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H10A1.6 1.6 0 0 0 11 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/></svg></button>
+    <div class="q-brand">
+      <svg width="34" height="30" viewBox="0 0 40 34" aria-hidden="true" class="q-brand-cap"><path d="M20 3 38 11 20 19 2 11z" fill="currentColor"/><path d="M9 15v7c0 3 5 5 11 5s11-2 11-5v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="q-brand-word">قدها</span>
+      <span class="q-brand-stroke" aria-hidden="true"></span>
+    </div>
+    <button type="button" class="q-icon-btn" data-go="settings" aria-label="التنبيهات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16zM10 21a2 2 0 0 0 4 0"/></svg></button>
+  </header>
+  <main class="q-main" id="app"></main>
+  <nav class="q-nav" id="nav"></nav>
+</div>
+<div class="q-focus" id="focus" aria-hidden="true"></div>
+<div class="q-sheet" id="pick" aria-hidden="true"></div>
+<div class="q-focus q-review" id="review" aria-hidden="true"></div>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'qaddaha.v1';
+  var SUBJECTS = ['عربي', 'كيمياء', 'فيزياء', 'أحياء', 'إنجليزي'];
+  var WD = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var MO = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var today = function () { return iso(new Date()); };
+  var parse = function (s) { var p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  var addDays = function (s, n) { var d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  var fmtDate = function (s) { var d = parse(s); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+  var num = function (n) { return String(Math.round(n * 100) / 100); };
+  function hoursLabel(n) {
+    var v = Math.round(n * 100) / 100;
+    if (v === 1) return 'ساعة واحدة';
+    if (v === 2) return 'ساعتين';
+    if (v % 1 !== 0) return num(v) + ' ساعة';
+    if (v >= 3 && v <= 10) return num(v) + ' ساعات';
+    return num(v) + ' ساعة';
+  }
+  var uid = function () { return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+
+  function blank() {
+    return {
+      v: 1, tab: 'home', name: '', hoursPerDay: 10, theme: 'auto', lectures: [], order: [], day: null,
+      manual: {}, completedDays: [], log: [], study: [], shameel: [], timer: { mode: 'stop', running: false, startedAt: null, base: 0, date: '', phase: 'work', phaseBase: 0, round: 1, notice: '', work: 1500, brk: 300, preset: '25-5', fs: false, saved: 0, lectureId: '', pickSkipped: false, logged: 0 }
+    };
+  }
+  var S = load();
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return blank();
+      var o = JSON.parse(raw);
+      var b = blank();
+      for (var k in b) if (!(k in o)) o[k] = b[k];
+      o.timer = normTimer(o.timer);
+      return o;
+    } catch (e) { return blank(); }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function normTimer(t) {
+    var b = blank().timer, o = (t && typeof t === 'object') ? t : {};
+    for (var k in b) if (!(k in o) || o[k] === undefined) o[k] = b[k];
+    if (o.mode === 'pomo') { o.mode = 'session'; o.work = 1500; o.brk = 300; o.preset = '25-5'; }
+    if (o.mode !== 'session' && o.mode !== 'stop') o.mode = 'stop';
+    if (['25-5', '50-10', '120-20', 'custom'].indexOf(o.preset) < 0) o.preset = '25-5';
+    o.work = Math.max(60, Math.round(Number(o.work) || 1500));
+    o.brk = Math.max(60, Math.round(Number(o.brk) || 300));
+    o.phase = o.phase === 'break' ? 'break' : 'work';
+    o.phaseBase = Math.max(0, Number(o.phaseBase) || 0);
+    o.round = Math.max(1, Math.round(Number(o.round) || 1));
+    o.base = Math.max(0, Number(o.base) || 0);
+    o.saved = Math.max(0, Number(o.saved) || 0);
+    o.lectureId = typeof o.lectureId === 'string' ? o.lectureId : '';
+    o.pickSkipped = !!o.pickSkipped;
+    o.logged = Math.max(0, Number(o.logged) || 0);
+    o.fs = !!o.fs;
+    return o;
+  }
+
+  var isDone = function (l) { return l.parts > 0 && l.doneParts >= l.parts; };
+  var leftOf = function (l) { return isDone(l) ? 0 : (l.hours * (l.parts - l.doneParts)) / l.parts; };
+  function byId() { var m = {}; S.lectures.forEach(function (l) { m[l.id] = l; }); return m; }
+  function studiedOf(id) {
+    var h = 0;
+    (S.study || []).forEach(function (e) { if (e.lectureId === id) h += e.hours; });
+    return Math.round(h * 100) / 100;
+  }
+  function leftReal(l) { return Math.max(0, Math.round((leftOf(l) - studiedOf(l.id)) * 100) / 100); }
+  function logStudy(sec) {
+    var t = S.timer, l = byId()[t.lectureId];
+    if (!l || sec < 60) return false;
+    S.study.push({ id: uid(), lectureId: l.id, subject: l.subject, title: l.title, hours: Math.round(sec / 36) / 100, date: today() });
+    return true;
+  }
+  function bankLog() {
+    var t = S.timer, run = runSec();
+    if (t.mode === 'session') {
+      if (t.phase !== 'work') return;
+      var d = t.phaseBase + run - (t.logged || 0);
+      if (d >= 60 && logStudy(d)) t.logged = t.phaseBase + run;
+    } else {
+      var d2 = (t.base || 0) + run - (t.logged || 0);
+      if (d2 >= 60 && logStudy(d2)) t.logged = (t.base || 0) + run;
+    }
+  }
+  function pendingLectures() {
+    var m = byId(), out = [];
+    S.order.forEach(function (id) { var l = m[id]; if (l && !isDone(l)) out.push(l); });
+    return out;
+  }
+  function pendingIds() { var m = byId(); return S.order.filter(function (id) { return m[id] && !isDone(m[id]); }); }
+  function planDay(ids, m, target) {
+    var out = [], sum = 0, cap = target * 1.1;
+    for (var i = 0; i < ids.length; i++) {
+      var l = m[ids[i]];
+      if (!l || isDone(l) || out.indexOf(ids[i]) > -1) continue;
+      if (out.length && sum + leftOf(l) > cap) break;
+      out.push(ids[i]); sum += leftOf(l);
+    }
+    return out;
+  }
+  function sumHours(ids, m) { return ids.reduce(function (s, id) { return s + (m[id] ? leftOf(m[id]) : 0); }, 0); }
+  function totals() {
+    var total = 0, done = 0;
+    S.lectures.forEach(function (l) { total += l.hours; done += l.hours * (l.parts ? l.doneParts / l.parts : 0); });
+    return { total: total, done: done, left: Math.max(0, total - done) };
+  }
+  function project() {
+    var m = byId(), t = today();
+    var pend = S.order.filter(function (id) { return m[id] && !isDone(m[id]); });
+    var ti = (S.day && S.day.date === t ? S.day.items : []).filter(function (id) { return m[id] && !isDone(m[id]); });
+    var days = [];
+    if (ti.length) days.push({ date: t, items: ti, hours: sumHours(ti, m) });
+    var q = pend.filter(function (id) { return ti.indexOf(id) < 0; }), c = 0, d = t;
+    while (c < q.length && days.length < 400) {
+      d = addDays(d, 1);
+      var items = [], h = 0;
+      while (c < q.length) {
+        var l = m[q[c]];
+        if (items.length && h + leftOf(l) > S.hoursPerDay * 1.1) break;
+        items.push(q[c]); h += leftOf(l); c++;
+      }
+      days.push({ date: d, items: items, hours: h });
+    }
+    return days;
+  }
+  function streak() {
+    var set = {}; S.completedDays.forEach(function (d) { set[d] = 1; });
+    var t = today(), cur = set[t] ? t : addDays(t, -1), n = 0;
+    while (set[cur] && n < 400) { n++; cur = addDays(cur, -1); }
+    return n;
+  }
+  function runSec() { var t = S.timer; return t.running && t.startedAt ? Math.max(0, (Date.now() - t.startedAt) / 1000) : 0; }
+  function dayGuard() {
+    var t = S.timer;
+    if (t.date !== today()) { t.base = 0; t.saved = 0; t.date = today(); }
+  }
+  function stopwatchSec() { dayGuard(); return (S.timer.base || 0) + runSec(); }
+  function timerToday() {
+    var t = S.timer, b = (t.date === today() ? (t.base || 0) + (t.saved || 0) : 0), run = runSec();
+    if (t.mode === 'session') return b + (t.phase === 'work' ? t.phaseBase + run : 0);
+    return b + run;
+  }
+  function clock(sec) { var s = Math.max(0, Math.floor(sec)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? h + ':' + pad(m) + ':' + pad(s % 60) : pad(m) + ':' + pad(s % 60); }
+  function spentToday() {
+    var t = today();
+    var fromLog = S.log.filter(function (e) { return e.date === t; }).reduce(function (s, e) { return s + e.hours; }, 0);
+    return fromLog + timerToday() / 3600 + (S.manual[t] || 0);
+  }
+  function refreshPlan() {
+    var m = byId(), t = today();
+    var doneToday = (S.day && S.day.date === t ? S.day.items : []).filter(function (id) { return m[id] && isDone(m[id]); });
+    var pend = S.order.filter(function (id) { return m[id] && !isDone(m[id]) && doneToday.indexOf(id) < 0; });
+    S.day = { date: t, items: doneToday.concat(planDay(pend, m, S.hoursPerDay)) };
+  }
+  function rollDay() {
+    var t = today(), m = byId();
+    if (!S.lectures.length) return;
+    var pend = pendingIds();
+    if (!S.day) { S.day = { date: t, items: planDay(pend, m, S.hoursPerDay) }; save(); return; }
+    if (S.day.date !== t) {
+      var left = S.day.items.filter(function (id) { return m[id] && !isDone(m[id]); });
+      if (!left.length) { S.day = { date: t, items: planDay(pend, m, S.hoursPerDay) }; save(); }
+    }
+  }
+  function markDayIfComplete() {
+    var t = today(), m = byId();
+    var items = S.day && S.day.date === t ? S.day.items : [];
+    if (!items.length) return;
+    var all = items.every(function (id) { return m[id] && isDone(m[id]); });
+    if (all && S.completedDays.indexOf(t) < 0) { S.completedDays.push(t); }
+  }
+
+  /* ---------- actions ---------- */
+  function markAll(id) {
+    var l = byId()[id]; if (!l || isDone(l)) return;
+    for (var i = l.doneParts; i < l.parts; i++) {
+      S.log.unshift({ id: uid(), lectureId: id, subject: l.subject, title: l.title, hours: l.hours / l.parts, date: today(), part: l.parts > 1 ? i + 1 : null, of: l.parts > 1 ? l.parts : null });
+    }
+    l.doneParts = l.parts; l.doneOn = today();
+    markDayIfComplete(); save(); render();
+  }
+  function markPart(id) {
+    var l = byId()[id]; if (!l || isDone(l)) return;
+    l.doneParts = Math.min(l.parts, l.doneParts + 1);
+    if (isDone(l)) l.doneOn = today();
+    S.log.unshift({ id: uid(), lectureId: id, subject: l.subject, title: l.title, hours: l.hours / l.parts, date: today(), part: l.parts > 1 ? l.doneParts : null, of: l.parts > 1 ? l.parts : null });
+    markDayIfComplete(); save(); render();
+  }
+  function undoEntry(eid) {
+    var e = null;
+    S.log.forEach(function (x) { if (x.id === eid) e = x; });
+    if (!e) return;
+    var l = byId()[e.lectureId];
+    if (l) { l.doneParts = Math.max(0, l.doneParts - 1); l.doneOn = null; }
+    S.log = S.log.filter(function (x) { return x.id !== eid; });
+    save(); render();
+  }
+  function undoLecture(id) {
+    var e = null;
+    S.log.forEach(function (x) { if (!e && x.lectureId === id) e = x; });
+    if (e) undoEntry(e.id);
+  }
+  function addLecture(d) {
+    var l = { id: uid(), subject: d.subject, title: d.title, hours: d.hours, parts: d.parts, doneParts: d.doneParts, doneOn: d.doneParts >= d.parts ? today() : null };
+    S.lectures.push(l); S.order.push(l.id);
+    var m = byId(), t = today();
+    var started = (S.day && S.day.date === t ? S.day.items : []).some(function (id) { return m[id] && isDone(m[id]); });
+    if (!(S.day && S.day.date === t && started)) S.day = { date: t, items: planDay(S.order, m, S.hoursPerDay) };
+    save(); render();
+  }
+  function deleteLecture(id) {
+    S.lectures = S.lectures.filter(function (l) { return l.id !== id; });
+    S.order = S.order.filter(function (x) { return x !== id; });
+    if (S.day) S.day.items = S.day.items.filter(function (x) { return x !== id; });
+    refreshPlan(); save(); render();
+  }
+  function moveLecture(id, dir) {
+    var i = S.order.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= S.order.length) return;
+    var t = S.order[i]; S.order[i] = S.order[j]; S.order[j] = t;
+    save(); render();
+  }
+  function answerMissed(kind) {
+    var t = today(), m = byId();
+    var left = (S.day ? S.day.items : []).filter(function (id) { return m[id] && !isDone(m[id]); });
+    var rest = S.order.filter(function (id) { return m[id] && !isDone(m[id]) && left.indexOf(id) < 0; });
+    if (kind === 'makeup') {
+      S.day = { date: t, items: planDay(left.concat(rest), m, S.hoursPerDay) };
+    } else {
+      var items = planDay(rest, m, S.hoursPerDay);
+      if (!items.length) items = planDay(left, m, S.hoursPerDay);
+      var seen = {}, order = [];
+      items.concat(left).concat(rest).forEach(function (id) { if (!seen[id]) { seen[id] = 1; order.push(id); } });
+      S.order = order;
+      S.day = { date: t, items: items };
+    }
+    save(); render();
+  }
+  function addManual(h) { var t = today(); S.manual[t] = Math.round(((S.manual[t] || 0) + h) * 100) / 100; save(); render(); }
+  function clearManual() { S.manual[today()] = 0; save(); render(); }
+
+  /* timer */
+  var QP = {
+    replay: '<path d="M4 12a8 8 0 1 0 3.1-6.3M4 4v5h5"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    expand: '<path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/>',
+    skip: '<path d="M6 5l9 7-9 7zM18 5v14"/>'
+  };
+  function phaseLen(t) { return t.phase === 'work' ? t.work : t.brk; }
+  function phaseLeft(t) { return Math.max(0, phaseLen(t) - (t.phaseBase + runSec())); }
+  function minLabel(sec) {
+    var m = Math.round(sec / 60);
+    if (m <= 120) {
+      if (m === 1) return 'دقيقة';
+      if (m === 2) return 'دقيقتين';
+      if (m >= 3 && m <= 10) return m + ' دقايق';
+      return m + ' دقيقة';
+    }
+    var h = Math.round(m / 60);
+    if (h === 2) return 'ساعتين';
+    if (h >= 3 && h <= 10) return h + ' ساعات';
+    return h + ' ساعة';
+  }
+  function timerLine() {
+    var t = S.timer;
+    if (t.mode !== 'session') return 'ساعة إيقاف · النهاردة ' + clock(timerToday());
+    if (t.phase === 'work') return 'شغل ' + minLabel(t.work) + ' · الجولة ' + (t.round || 1);
+    return 'راحة ' + minLabel(t.brk);
+  }
+  function bankPartial() {
+    var t = S.timer, run = runSec();
+    bankLog();
+    dayGuard();
+    if (t.mode === 'session') { if (t.phase === 'work') t.base = t.base + t.phaseBase + run; }
+    else t.base = t.base + run;
+    t.phaseBase = 0; t.running = false; t.startedAt = null; t.logged = 0;
+  }
+  function timerStart() {
+    var t = S.timer;
+    t.running = true; t.startedAt = Date.now(); t.date = today(); t.notice = ''; t.fs = true;
+    save(); render();
+  }
+  function timerPause() {
+    var t = S.timer;
+    if (!t.running) return;
+    var run = runSec();
+    bankLog();
+    if (t.mode === 'session') t.phaseBase = Math.min(phaseLen(t), t.phaseBase + run);
+    else t.base = (t.date === today() ? t.base : 0) + run;
+    t.date = today(); t.running = false; t.startedAt = null;
+    save(); render();
+  }
+  function timerRestart() {
+    var t = S.timer, was = t.running, run = runSec();
+    if (t.mode === 'session') {
+      bankPartial();
+    } else {
+      dayGuard();
+      bankLog();
+      t.saved = (t.saved || 0) + t.base + run;
+      t.base = 0; t.phaseBase = 0; t.running = false; t.startedAt = null; t.logged = 0;
+    }
+    t.phase = 'work'; t.round = 1; t.notice = '';
+    if (was) { t.running = true; t.startedAt = Date.now(); }
+    save(); render();
+  }
+  function phaseEnd(over) {
+    var t = S.timer, wasWork = t.phase === 'work';
+    over = Math.max(0, Number(over) || 0);
+    if (wasWork) {
+      var dlog = t.work - (t.logged || 0);
+      if (dlog >= 60) logStudy(dlog);
+      t.logged = 0;
+      t.base = (t.date === today() ? t.base : 0) + t.work; t.date = today();
+      t.round = (t.round || 1) + 1;
+      t.phaseBase = 0;
+      if (over >= t.brk) { t.phase = 'work'; t.running = false; t.startedAt = null; t.notice = 'breakDone'; }
+      else { t.phase = 'break'; t.running = true; t.startedAt = Date.now(); t.notice = 'workDone'; }
+    } else {
+      t.phase = 'work'; t.phaseBase = 0; t.running = false; t.startedAt = null; t.notice = 'breakDone';
+    }
+    save(); render();
+  }
+  function skipBreak() {
+    var t = S.timer;
+    if (t.mode !== 'session' || t.phase !== 'break') return;
+    t.phase = 'work'; t.phaseBase = 0; t.notice = '';
+    t.running = true; t.startedAt = Date.now();
+    save(); render();
+  }
+  function timerMode(m) {
+    var t = S.timer;
+    if (t.mode === m) return;
+    bankPartial();
+    t.mode = m; t.phase = 'work'; t.round = 1; t.notice = ''; t.fs = false; t.lectureId = ''; t.pickSkipped = false; t.logged = 0;
+    save(); render();
+  }
+  function timerPreset(p) {
+    var t = S.timer, map = { '25-5': [1500, 300], '50-10': [3000, 600], '120-20': [7200, 1200] };
+    bankPartial();
+    t.mode = 'session'; t.preset = p; t.lectureId = ''; t.pickSkipped = false;
+    if (map[p]) { t.work = map[p][0]; t.brk = map[p][1]; }
+    t.phase = 'work'; t.round = 1; t.notice = '';
+    save(); render();
+  }
+  function timerCustom() {
+    var t = S.timer;
+    var wi = document.getElementById('tw'), bi = document.getElementById('tb');
+    var w = Math.round(Number(String((wi && wi.value) || '').replace(',', '.')));
+    var b = Math.round(Number(String((bi && bi.value) || '').replace(',', '.')));
+    if (!isFinite(w) || w < 1 || w > 600) { alertMsg('دقايق الشغل من ١ لـ ٦٠٠'); return; }
+    if (!isFinite(b) || b < 1 || b > 120) { alertMsg('دقايق الراحة من ١ لـ ١٢٠'); return; }
+    bankPartial();
+    t.mode = 'session'; t.preset = 'custom'; t.work = w * 60; t.brk = b * 60; t.lectureId = ''; t.pickSkipped = false;
+    t.phase = 'work'; t.round = 1; t.notice = '';
+    save(); render();
+  }
+  function timerFullscreen(on) { S.timer.fs = !!on; save(); render(); }
+  var tick = null;
+  function focusTexts() {
+    var t = S.timer, isSession = t.mode === 'session';
+    var big = isSession ? clock(phaseLeft(t)) : clock(stopwatchSec());
+    var clocks = document.querySelectorAll('[data-clock],[data-fclock]');
+    for (var i = 0; i < clocks.length; i++) clocks[i].textContent = big;
+    var lines = document.querySelectorAll('[data-clock-line],[data-fline]');
+    for (var j = 0; j < lines.length; j++) lines[j].textContent = timerLine();
+    var sp = document.querySelector('[data-spent]');
+    if (sp) sp.textContent = num(spentToday());
+    var ring = document.querySelector('[data-fring]');
+    if (ring) {
+      var c = 2 * Math.PI * 118;
+      var p = isSession && phaseLen(t) ? Math.max(0, Math.min(1, 1 - phaseLeft(t) / phaseLen(t))) : 0;
+      ring.setAttribute('stroke-dasharray', (c * p).toFixed(1) + ' ' + c.toFixed(1));
+    }
+  }
+  function ensureTick() {
+    if (tick) { clearInterval(tick); tick = null; }
+    focusTexts();
+    if (!S.timer.running) return;
+    tick = setInterval(function () {
+      var t = S.timer;
+      if (t.mode === 'session' && t.running && t.phaseBase + runSec() >= phaseLen(t)) { phaseEnd(t.phaseBase + runSec() - phaseLen(t)); return; }
+      focusTexts();
+    }, 1000);
+  }
+  function syncTimer() {
+    var t = S.timer;
+    if (t.mode === 'session' && t.running && t.phaseBase + runSec() >= phaseLen(t)) { phaseEnd(t.phaseBase + runSec() - phaseLen(t)); return; }
+    ensureTick();
+    if (S.timer.fs) renderFocus();
+  }
+
+  /* ---------- views ---------- */
+  var editId = null, addDone = 0, confirmReset = false, importMsg = '';
+
+  function subjectIcon(sub) {
+    if (sub === 'كيمياء') return '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4A1.5 1.5 0 0 0 19.5 19L14 9V3"/>';
+    if (sub === 'فيزياء') return '<path d="M12 12a2 2 0 1 0 0-.01M12 4c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8z"/>';
+    if (sub === 'أحياء') return '<path d="M20 4C10 4 4 9 4 16c0 2 1 4 1 4s2-9 15-11c0 0-4 4-9 6"/>';
+    if (sub === 'إنجليزي') return '<path d="M4 6h9M8 4v2c0 4-2 6-4 7m3-4c0 3 2 5 5 6m2 5 4-10 4 10m-6.6-3h5.2"/>';
+    return '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/>';
+  }
+  function ic(path, size) {
+    return '<svg viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+  }
+  var P = {
+    home: '<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/>',
+    clock: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4.6V12l3.4 2"/>',
+    user: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0"/>',
+    check: '<path d="M4 12.5 9.5 18 20 6.5"/>',
+    play: '<path d="M7 4.5v15l13-7.5z"/>',
+    pause: '<path d="M8 5h3v14H8zm5 0h3v14h-3z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    cal: '<path d="M5 6h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm3-3v4m8-4v4M4 11h16"/>',
+    bell: '<path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16zM10 21a2 2 0 0 0 4 0"/>',
+    hour: '<path d="M7 3h10M7 21h10M8 3v3.5c0 2 4 4 4 5.5 0-1.5 4-3.5 4-5.5V3M8 21v-3.5c0-2 4-4 4-5.5 0 1.5 4 3.5 4 5.5V21"/>'
+  };
+
+  function greeting() {
+    var h = new Date().getHours();
+    var hello = h >= 5 && h < 16 ? 'صباح الخير' : 'مساء الخير';
+    var who = S.name ? ' يا ' + esc(S.name) : '';
+    return '<div class="q-greet"><h1 class="q-greet-title">' + hello + who + '</h1><p class="q-greet-sub">كمل و متياسش.. أنت قدها</p></div>';
+  }
+
+  function credit() {
+    var cap = '<svg width="15" height="13" viewBox="0 0 40 34" aria-hidden="true"><path d="M20 3 38 11 20 19 2 11z" fill="currentColor"/><path d="M9 15v7c0 3 5 5 11 5s11-2 11-5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+    return '<div class="q-credit">' + cap + '<span>قدها · من عمل أحمد</span></div>';
+  }
+
+  function gateView() {
+    var cap = '<svg width="54" height="46" viewBox="0 0 40 34" aria-hidden="true"><path d="M20 3 38 11 20 19 2 11z" fill="currentColor"/><path d="M9 15v7c0 3 5 5 11 5s11-2 11-5v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    return '<div class="q-gate">' +
+      '<div class="q-gate-badge">' + cap + '</div>' +
+      '<h1 class="q-gate-title">قدها</h1>' +
+      '<p class="q-gate-sub">اكتب اسمك — التطبيق هيناديك بيه كل يوم.</p>' +
+      '<div class="q-gate-field"><input class="q-input" id="nameIn" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="اسمك"></div>' +
+      '<button type="button" class="q-pill q-pill-wide" data-act="savename">دخول</button>' +
+    '</div>' + credit();
+  }
+
+  function goalCard() {
+    var t = totals(), spent = spentToday();
+    var pct = S.hoursPerDay > 0 ? Math.min(100, (spent / S.hoursPerDay) * 100) : 0;
+    var r = 42, c = 2 * Math.PI * r;
+    return '<section class="q-card q-goal">' +
+      '<div class="q-goal-main">' +
+        '<div class="q-goal-head">' + ic(P.clock, 18) + '<span>الهدف اليومي</span></div>' +
+        '<div class="q-goal-hours">' + num(S.hoursPerDay) + ' <span>ساعة</span></div>' +
+        '<div class="q-bar"><div class="q-bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+        '<div class="q-goal-foot"><span data-spent>' + num(spent) + '</span> من ' + num(S.hoursPerDay) + ' ساعة</div>' +
+        '<div class="q-goal-left">فاضل عليك ' + num(t.left) + ' ساعة في المحاضرات</div>' +
+      '</div>' +
+      '<div class="q-ring"><svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">' +
+        '<circle cx="56" cy="56" r="' + r + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/>' +
+        '<circle cx="56" cy="56" r="' + r + '" fill="none" stroke="var(--q-blue)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 56 56)"/>' +
+      '</svg><span class="q-ring-num">' + Math.round(pct) + '%</span></div>' +
+    '</section>';
+  }
+
+  function taskCard(l) {
+    var done = isDone(l), split = l.parts > 1;
+    var meta = done ? 'خلصتها' : split ? 'فاضل ' + hoursLabel(leftOf(l)) + ' · جزء ' + (l.doneParts + 1) + ' من ' + l.parts : hoursLabel(l.hours);
+    var std = studiedOf(l.id);
+    if (std > 0) meta += ' · ذاكرت ' + hoursLabel(std);
+    return '<div class="q-task' + (done ? ' is-done' : '') + '">' +
+      '<div class="q-task-side"><span class="q-task-icon">' + ic(subjectIcon(l.subject), 22) + '</span></div>' +
+      '<div class="q-task-body"><div class="q-task-title">' + esc(l.title) + '</div>' +
+        '<div class="q-task-meta">' + ic(P.clock, 14) + esc(meta) + '</div>' +
+        (!done && split ? '<button type="button" class="q-link-btn" data-act="part" data-id="' + l.id + '">خلصت جزء</button>' : '') +
+      '</div>' +
+      '<div class="q-task-action">' + (done
+        ? '<button type="button" class="q-pill is-ghost" data-act="undolecture" data-id="' + l.id + '">رجّع</button>'
+        : '<button type="button" class="q-pill" data-act="done" data-id="' + l.id + '">' + ic(P.check, 16) + ' خلصت</button>') +
+      '</div></div>';
+  }
+
+  function timerCard() {
+    var t = S.timer, isSession = t.mode === 'session';
+    var big = isSession ? clock(phaseLeft(t)) : clock(stopwatchSec());
+    var presets = [['25-5', '25 / 5'], ['50-10', '50 / 10'], ['120-20', '120 / 20'], ['custom', 'مخصص']];
+    var out = '<section class="q-card q-timer">' +
+      '<div class="q-sec-title"><span>مؤقت التركيز</span>' + ic(P.clock, 20) + '</div>' +
+      '<div class="q-timer-row">' +
+        '<span class="q-timer-note" data-clock-line>' + timerLine() + '</span>' +
+        '<span class="q-timer-clock" data-clock>' + big + '</span>' +
+        '<span class="q-timer-art" aria-hidden="true">' + ic(P.hour, 56) + '</span>' +
+      '</div>';
+    if (t.notice === 'workDone') out += '<p class="q-timer-msg">خلصت ' + minLabel(t.work) + ' شغل. الراحة بتبدأ لوحدها — أو تخطاها وكمّل.</p>';
+    if (t.notice === 'breakDone') out += '<p class="q-timer-msg">خلصت الراحة. يلا جولة جديدة.</p>';
+    out += '<div class="q-timer-btns">' +
+      (t.running
+        ? '<button type="button" class="q-pill q-pill-wide" data-act="timerpause">' + ic(P.pause, 16) + ' وقّف مؤقت</button>'
+        : '<button type="button" class="q-pill q-pill-wide" data-act="timerstart">' + ic(P.play, 16) + ' ' + (isSession && t.phaseBase > 0 ? 'كمّل' : 'ابدأ') + '</button>') +
+      '<button type="button" class="q-pill is-ghost" data-act="timerrestart" aria-label="من الأول">' + ic(QP.replay, 16) + ' من الأول</button>' +
+      '</div>';
+    if (isSession && t.phase === 'break') out += '<button type="button" class="q-pill is-ghost q-pill-wide" data-act="timerskip">' + ic(QP.skip || QP.expand, 16) + ' تخطي الراحة</button>';
+    if (isSession) {
+      out += '<p class="q-timer-hint">اختار جلسة · شغل / راحة بالدقايق</p>' +
+        '<div class="q-modes q-timer-presets">' + presets.map(function (p) {
+        return '<button type="button" class="q-mode' + (t.preset === p[0] ? ' is-on' : '') + '" data-act="timerpreset" data-preset="' + p[0] + '"><span class="q-ltr">' + p[1] + '</span></button>';
+      }).join('') + '</div>';
+      if (t.preset === 'custom') {
+        out += '<div class="q-custom-row">' +
+          '<label class="q-custom-f"><span>شغل (دقيقة)</span><input class="q-input q-custom-in" id="tw" inputmode="numeric" value="' + Math.round(t.work / 60) + '"></label>' +
+          '<label class="q-custom-f"><span>راحة (دقيقة)</span><input class="q-input q-custom-in" id="tb" inputmode="numeric" value="' + Math.round(t.brk / 60) + '"></label>' +
+          '<button type="button" class="q-pill q-custom-go" data-act="timercustom">ظبط</button></div>';
+      }
+      out += '<button type="button" class="q-pill is-ghost q-pill-wide" data-act="timerfs">' + ic(QP.expand, 16) + ' شاشة التركيز</button>';
+    }
+    out += '<div class="q-modes">' +
+      '<button type="button" class="q-mode' + (!isSession ? ' is-on' : '') + '" data-act="timermode" data-mode="stop">ساعة إيقاف</button>' +
+      '<button type="button" class="q-mode' + (isSession ? ' is-on' : '') + '" data-act="timermode" data-mode="session">جلسات</button>' +
+      '</div></section>';
+    return out;
+  }
+
+  function quickEntry() {
+    return '<section class="q-card q-quick">' +
+      '<div class="q-sec-title q-quick-title"><span>كم ساعة مذاكرة تريد اليوم؟</span><span class="q-quick-q">؟</span></div>' +
+      '<div class="q-chips">' + [1, 2, 3, 5].map(function (h) { return '<button type="button" class="q-chip" data-act="manual" data-h="' + h + '">' + h + 'h</button>'; }).join('') +
+        '<span class="q-chip-custom"><input class="q-input q-input-mini" id="customH" inputmode="decimal" aria-label="ساعات مخصصة" placeholder="مخصص">' +
+        '<button type="button" class="q-chip" data-act="manualcustom">ضيف</button></span>' +
+      '</div></section>';
+  }
+
+  var NUDGES = [
+    'سعيك مش هيضيع. حتى الصفحة اللي مش فاهمها.',
+    'مش لازم تخلص كل حاجة النهاردة، لازم تبدأ.',
+    'اللي بتعمله دلوقتي هو اللي هتشوف نتيجته بعدين.',
+    'مفيش حد هيذاكر مكانك، ومفيش حد هياخد مكانك.',
+    'ساعة النهاردة أحسن من وعد بكرة.',
+    'انت مش متأخر، انت لسه ماشي.',
+    'كل محاضرة بتخلصها بتقرّبك. مفيش تعب بيروح هدر.',
+    'مش محتاج تكون الأذكى، محتاج تكون اللي مكمّل.',
+    'بص على اللي خلصته، مش على اللي فاضل.',
+    'حتى لو مش فاهم كل حاجة، انت أحسن من امبارح.',
+    'ربنا شايف سعيك، حتى لو محدش شايفه.',
+    'يوم صعب مش نهاية. كمّل وبس.'
+  ];
+  var SIGNUP_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfcWHSggzxrpCRqLQrnhguQxQAUKPhrcphlpkH2lrkzLN5kmw/formResponse';
+  var SIGNUP_ENTRY = 'entry.1708508249';
+  function reportSignup(name) {
+    try {
+      if (!window.fetch) return;
+      var body = new URLSearchParams();
+      body.append(SIGNUP_ENTRY, name);
+      fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function dayIndex() {
+    var d = new Date();
+    return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+  }
+  function verseCard() {
+    return '<section class="q-card q-verse">' +
+      '<div class="q-verse-text">وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ</div>' +
+      '<div class="q-verse-text">وَأَنَّ سَعْيَهُ سَوْفَ يُرَىٰ</div>' +
+      '<div class="q-verse-ref">سورة النجم · الآيتان ٣٩ و٤٠</div>' +
+      '<div class="q-verse-div"></div>' +
+      '<p class="q-nudge">' + NUDGES[dayIndex() % NUDGES.length] + '</p>' +
+    '</section>';
+  }
+
+  var EXAM_DATE = '2027-06-01';
+  function daysToExam() { return Math.round((parse(EXAM_DATE) - parse(today())) / 86400000); }
+  function subjectStats() {
+    var out = SUBJECTS.map(function (s) { return { subject: s, total: 0, done: 0, pct: 0 }; }), by = {};
+    out.forEach(function (o) { by[o.subject] = o; });
+    S.lectures.forEach(function (l) {
+      var o = by[l.subject]; if (!o) return;
+      o.total += l.hours; o.done += l.hours * (l.parts ? l.doneParts / l.parts : 0);
+    });
+    out.forEach(function (o) { o.pct = o.total > 0 ? Math.round((o.done / o.total) * 100) : 0; });
+    return out;
+  }
+  function examCard() {
+    var days = daysToExam(), st = subjectStats(), any = false, weak = null;
+    st.forEach(function (o) {
+      if (o.total > 0) { any = true; if (!weak || o.pct < weak.pct) weak = o; }
+    });
+    return '<section class="q-card q-exam">' +
+      '<div class="q-exam-head"><span>' + (days > 0 ? 'فاضل ' + days + ' يوم على الامتحانات' : 'الامتحانات بدأت') + '</span>' + ic(P.cal, 18) + '</div>' +
+      '<div class="q-exam-sub">امتحانات آخر السنة · يونيو ٢٠٢٧</div>' +
+      st.map(function (o) {
+        return '<div class="q-exam-row"><span class="q-exam-name">' + esc(o.subject) + '</span>' +
+          '<span class="q-exam-bar"><span class="q-exam-fill" style="width:' + o.pct + '%"></span></span>' +
+          '<span class="q-exam-pct">' + (o.total ? o.pct + '%' : '—') + '</span></div>';
+      }).join('') +
+      (any && weak ? '<div class="q-exam-note">أقل مادة جاهزة: ' + esc(weak.subject) + ' · ' + weak.pct + '%</div>' : '') +
+    '</section>';
+  }
+
+  function dueReviews() {
+    var m = byId(), t = today(), out = [];
+    S.order.forEach(function (id) {
+      var l = m[id], keys = [];
+      if (!l || !l.doneOn) return;
+      [3, 10].forEach(function (off) {
+        var key = 'd' + off;
+        if (!(l.rev && l.rev[key]) && t >= addDays(l.doneOn, off)) keys.push({ k: key, off: off });
+      });
+      if (keys.length) out.push({ l: l, kind: keys[0].k, off: keys[0].off });
+    });
+    return out;
+  }
+  function reviewCard() {
+    var due = dueReviews().slice(1, 3);
+    if (!due.length) return '';
+    return '<section class="q-card q-rev"><div class="q-pick-top"><span>افتكر إيه؟</span>' + ic(P.clock, 16) + '</div>' +
+      due.map(function (r) {
+        return '<div class="q-rev-row"><div class="q-rev-body"><div class="q-rev-title">' + esc(r.l.title) + '</div>' +
+          '<div class="q-rev-meta">' + esc(r.l.subject) + ' · مراجعة ' + (r.off === 3 ? 'بعد ٣ أيام' : 'بعد ١٠ أيام') + '</div></div>' +
+          '<button type="button" class="q-mini q-rev-go" data-act="review" data-id="' + r.l.id + '" data-kind="' + r.kind + '">دقيقتين</button></div>';
+      }).join('') + '</section>';
+  }
+
+  function pickCard() {
+    var m = byId(), pend = [], due = dueReviews();
+    S.order.forEach(function (id) { var l = m[id]; if (l && !isDone(l)) pend.push(l); });
+    if (due.length) {
+      var r = due[0];
+      return '<section class="q-card q-pick">' +
+        '<div class="q-pick-top"><span>ابدأ بإيه؟</span>' + ic(P.play, 16) + '</div>' +
+        '<div class="q-pick-row">' +
+          '<span class="q-pick-icon">' + ic(P.clock, 22) + '</span>' +
+          '<div class="q-pick-body">' +
+            '<div class="q-pick-title">' + esc(r.l.title) + '</div>' +
+            '<div class="q-pick-why">' + esc(r.l.subject) + ' · معاد مراجعة · افتكر إيه؟</div>' +
+          '</div></div>' +
+        '<button type="button" class="q-pill q-pill-wide" data-act="review" data-id="' + r.l.id + '" data-kind="' + r.kind + '">' + ic(P.clock, 16) + ' مراجعة دقيقتين</button>' +
+      '</section>';
+    }
+    if (!pend.length) return '';
+    var best = pend[0];
+    pend.forEach(function (l) { if (leftReal(l) < leftReal(best)) best = l; });
+    return '<section class="q-card q-pick">' +
+      '<div class="q-pick-top"><span>ابدأ بإيه؟</span>' + ic(P.play, 16) + '</div>' +
+      '<div class="q-pick-row">' +
+        '<span class="q-pick-icon">' + ic(subjectIcon(best.subject), 22) + '</span>' +
+        '<div class="q-pick-body">' +
+          '<div class="q-pick-title">' + esc(best.title) + '</div>' +
+          '<div class="q-pick-why">' + esc(best.subject) + ' · أقرب واحدة تخلص · فاضل ' + hoursLabel(leftReal(best)) + '</div>' +
+        '</div></div>' +
+      '<button type="button" class="q-pill q-pill-wide" data-act="startpick" data-id="' + best.id + '">' + ic(P.play, 16) + ' ابدأ فيها</button>' +
+    '</section>';
+  }
+
+  function viewHome() {
+    var m = byId(), t = today(), out = '';
+    out += greeting() + pickCard() + reviewCard() + verseCard() + goalCard() + examCard();
+    if (!S.lectures.length) {
+      out += '<div class="q-card q-empty-card"><p class="q-empty">لسه مفيش محاضرات. ضيف محاضراتك المتراكمة والتطبيق هيوزّعها على أيام.</p>' +
+        '<button type="button" class="q-pill q-pill-wide" data-go="lectures">' + ic(P.plus, 16) + ' ضيف أول محاضرة</button></div>';
+      out += timerCard();
+      return out;
+    }
+    var items = S.day && S.day.date === t ? S.day.items : [];
+    var left = items.filter(function (id) { return m[id] && !isDone(m[id]); });
+    var missed = S.day && S.day.date !== t && left.length > 0;
+    if (missed) {
+      out += '<section class="q-card q-missed"><div class="q-sec-title"><span>فاتك يوم</span>' + ic(P.bell, 20) + '</div>' +
+        '<p class="q-missed-text">في محاضرات من ' + fmtDate(S.day.date) + ' لسه مخلصتهاش. تعوّضها النهاردة ولا نزحلقها؟</p>' +
+        '<div class="q-missed-btns"><button type="button" class="q-pill" data-act="makeup">تعوّض النهاردة</button>' +
+        '<button type="button" class="q-pill is-ghost" data-act="slide">نزحلق الباقي</button></div></section>';
+    } else {
+      out += '<section class="q-sec"><div class="q-sec-title"><span>خطة النهاردة</span>' + ic(P.cal, 20) + '</div>';
+      if (!items.length) out += '<p class="q-empty">مفيش حاجة متخططة النهاردة.</p>';
+      else out += items.map(function (id) { return m[id] ? taskCard(m[id]) : ''; }).join('');
+      if (items.length && !left.length) out += '<p class="q-closing">كده خلصت النهاردة، خد ساعة لنفسك.</p>';
+      out += '</section>';
+    }
+    out += timerCard() + quickEntry();
+    var st = streak();
+    if (st > 0) out += '<p class="q-streak">🔥 ' + st + (st === 1 ? ' يوم على التوالي' : ' أيام على التوالي') + '</p>';
+    var pr = project();
+    if (pr.length > 1) {
+      out += '<section class="q-sec"><div class="q-sec-title"><span>باقي الأيام</span>' + ic(P.cal, 20) + '</div><div class="q-days">' +
+        pr.slice(1, 6).map(function (d) { return '<div class="q-day-row"><span>' + fmtDate(d.date) + '</span><span>' + hoursLabel(d.hours) + '</span></div>'; }).join('') +
+        (pr.length > 6 ? '<p class="q-empty">و' + (pr.length - 6) + ' أيام كمان، تخلص كله حوالي ' + fmtDate(pr[pr.length - 1].date) + '.</p>' : '') +
+        '</div></section>';
+    }
+    return out;
+  }
+
+  function lectureForm(initial, label) {
+    var sub = initial ? initial.subject : SUBJECTS[0];
+    var title = initial ? initial.title : '';
+    var hours = initial ? initial.hours : 5.5;
+    var parts = initial ? initial.parts : 1;
+    var dp = initial ? initial.doneParts : addDone;
+    var partOpts = '';
+    for (var i = 0; i <= parts; i++) {
+      var txt = i === 0 ? 'لسه مبدأتش' : i === parts ? 'خلصتها خلاص' : 'خلصت ' + i;
+      partOpts += '<button type="button" class="q-chip' + (i === dp ? ' is-on' : '') + '" data-act="partpick" data-v="' + i + '">' + txt + '</button>';
+    }
+    return '<div class="qaddaha-form" data-form="' + (initial ? initial.id : 'new') + '">' +
+      '<div class="qaddaha-section-head"><span class="qaddaha-h3">' + label + '</span></div>' +
+      '<div class="q-chips" data-field="subject">' + SUBJECTS.map(function (s) {
+        return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="subpick" data-v="' + s + '">' + s + '</button>';
+      }).join('') + '</div>' +
+      '<input class="q-input q-input-full" data-field="title" placeholder="اسم المحاضرة أو الباب" value="' + esc(title) + '">' +
+      '<div class="qaddaha-row2"><input class="q-input" data-field="hours" inputmode="decimal" value="' + hours + '" aria-label="الساعات">' +
+      '<div class="q-chips" data-field="parts">' + [1, 2, 3].map(function (p) {
+        return '<button type="button" class="q-chip' + (p === parts ? ' is-on' : '') + '" data-act="partspick" data-v="' + p + '">' + (p === 1 ? 'مش مقسومة' : p + ' أجزاء') + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="q-chips" data-field="done">' + partOpts + '</div>' +
+      '<div class="qaddaha-actions"><button type="button" class="q-pill" data-act="' + (initial ? 'save' : 'add') + '">' + (initial ? 'حفظ' : 'ضيفها') + '</button>' +
+      (initial ? '<button type="button" class="q-pill is-ghost" data-act="cancel">إلغاء</button>' +
+        '<button type="button" class="q-pill is-ghost" data-act="delete" data-id="' + initial.id + '">امسح</button>' : '') +
+      '</div></div>';
+  }
+
+  function viewLectures() {
+    var m = byId(), t = totals();
+    var out = '<section class="q-sec">';
+    out += '<div class="q-card"><div class="q-sec-title"><span>ساعات المذاكرة في اليوم</span></div>' +
+      '<input type="range" min="4" max="14" step="1" value="' + S.hoursPerDay + '" class="q-range" data-field="hoursPerDay" aria-label="ساعات المذاكرة في اليوم">' +
+      '<div class="q-goal-foot">' + num(S.hoursPerDay) + ' ساعة في اليوم · الباقي ' + hoursLabel(t.left) + '</div></div>';
+    out += lectureForm(null, 'ضيف محاضرة');
+    out += '<div class="q-sec-title"><span>محاضراتك</span><span class="qaddaha-day-hours">' + S.order.length + ' محاضرة</span></div>';
+    if (!S.order.length) out += '<p class="q-empty">مفيش محاضرات لسه.</p>';
+    S.order.forEach(function (id) {
+      var l = m[id]; if (!l) return;
+      if (editId === id) { out += lectureForm(l, 'تعديل'); return; }
+      var done = isDone(l);
+      var meta = done ? hoursLabel(l.hours) + ' · خلصتها' : (l.parts > 1 ? hoursLabel(l.hours) + ' على ' + l.parts + ' أجزاء · فاضل ' + hoursLabel(leftOf(l)) : hoursLabel(l.hours));
+      out += '<div class="q-task' + (done ? ' is-done' : '') + '">' +
+        '<div class="q-task-side"><span class="q-task-icon">' + ic(subjectIcon(l.subject), 22) + '</span></div>' +
+        '<div class="q-task-body"><div class="q-task-title">' + esc(l.title) + '</div><div class="q-task-meta">' + esc(meta) + '</div></div>' +
+        '<div class="q-task-action q-row-btns">' +
+          '<button type="button" class="q-mini" data-act="edit" data-id="' + id + '">تعديل</button>' +
+          '<button type="button" class="q-mini" data-act="up" data-id="' + id + '" aria-label="فوق">▲</button>' +
+          '<button type="button" class="q-mini" data-act="down" data-id="' + id + '" aria-label="تحت">▼</button>' +
+        '</div></div>';
+    });
+    out += '</section>';
+    return out;
+  }
+
+  var shmSub = null;
+  function pctOf(e) { return e.total > 0 ? Math.round((e.score / e.total) * 100) + '%' : '—'; }
+  function shameelSection() {
+    var list = S.shameel || [], sub = shmSub || SUBJECTS[0];
+    var out = '<section class="q-sec q-shm"><div class="q-sec-title"><span>شواملي</span>' + ic(P.cal, 20) + '</div>' +
+      '<div class="q-card q-shm-form">' +
+        '<div class="q-chips">' + SUBJECTS.map(function (s) {
+          return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="shmsub" data-v="' + s + '">' + s + '</button>';
+        }).join('') + '</div>' +
+        '<div class="q-shm-row">' +
+          '<input class="q-input q-shm-in" id="shmScore" inputmode="decimal" placeholder="درجتك">' +
+          '<span class="q-shm-of">من</span>' +
+          '<input class="q-input q-shm-in" id="shmTotal" inputmode="decimal" placeholder="النهاية">' +
+          '<button type="button" class="q-pill q-shm-add" data-act="shmadd">ضيف</button>' +
+        '</div></div>';
+    if (!list.length) return out + '<p class="q-empty">لسه مفيش شوامل مسجلة. سجّل أول نتيجة فوق.</p></section>';
+    SUBJECTS.forEach(function (s) {
+      var rows = list.filter(function (e) { return e.subject === s; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      if (!rows.length) return;
+      var last = rows[rows.length - 1], trend = '';
+      if (rows.length > 1) {
+        var d = Math.round((last.score / last.total) * 100) - Math.round((rows[rows.length - 2].score / rows[rows.length - 2].total) * 100);
+        trend = d === 0 ? 'زي اللي قبلها' : (d > 0 ? 'طلعت ' + d + '% عن اللي قبلها' : 'نزلت ' + Math.abs(d) + '% عن اللي قبلها');
+      }
+      out += '<div class="q-card q-shm-sub">' +
+        '<div class="q-shm-head"><span>' + esc(s) + '</span><span class="q-shm-last">' + pctOf(last) + '</span></div>' +
+        rows.slice().reverse().map(function (e) {
+          return '<div class="q-shm-line"><span class="q-shm-date">' + fmtDate(e.date) + '</span>' +
+            '<span class="q-shm-score">' + num(e.score) + ' من ' + num(e.total) + '</span>' +
+            '<span class="q-shm-pct">' + pctOf(e) + '</span>' +
+            '<button type="button" class="q-shm-x" data-act="shmdel" data-id="' + e.id + '" aria-label="امسح">×</button></div>';
+        }).join('') +
+        (trend ? '<div class="q-shm-trend">' + trend + '</div>' : '') +
+      '</div>';
+    });
+    return out + '</section>';
+  }
+
+  function viewHistory() {
+    if (!S.log.length) return shameelSection() + '<p class="q-empty">السجل فاضي. كل حاجة تعلّم عليها «خلصت» هتتسجل هنا بتاريخها.</p>';
+    var groups = {}, order = [];
+    S.log.forEach(function (e) { if (!groups[e.date]) { groups[e.date] = []; order.push(e.date); } groups[e.date].push(e); });
+    order.sort(function (a, b) { return a < b ? 1 : -1; });
+    var totalH = S.log.reduce(function (s, e) { return s + e.hours; }, 0);
+    var out = shameelSection() + '<section class="q-sec"><p class="q-empty">خلصت ' + S.log.length + ' حاجة، يعني ' + num(totalH) + ' ساعة.</p><div class="q-days">';
+    order.forEach(function (d) {
+      out += '<div class="qaddaha-day"><div class="qaddaha-day-head"><span class="qaddaha-day-date">' + fmtDate(d) + '</span>' +
+        '<span class="qaddaha-day-hours">' + hoursLabel(groups[d].reduce(function (s, e) { return s + e.hours; }, 0)) + '</span></div><ul class="qaddaha-day-items">';
+      groups[d].forEach(function (e) {
+        out += '<li class="qaddaha-hist"><span><span class="qaddaha-day-title">' + esc(e.title) + '</span>' +
+          '<span class="qaddaha-day-meta">' + esc(e.subject) + (e.part ? ' · جزء ' + e.part + ' من ' + e.of : '') + ' · ' + hoursLabel(e.hours) + '</span></span>' +
+          '<button type="button" class="q-mini" data-act="undoentry" data-id="' + e.id + '">تراجع</button></li>';
+      });
+      out += '</ul></div>';
+    });
+    return out + '</div></section>';
+  }
+
+  function viewSettings() {
+    var out = '<section class="q-sec">';
+    out += '<div class="q-card"><div class="q-sec-title"><span>الشكل</span></div><div class="q-chips">' +
+      [['auto', 'زي الموبايل'], ['light', 'فاتح'], ['dark', 'غامق']].map(function (o) {
+        return '<button type="button" class="q-chip' + (S.theme === o[0] ? ' is-on' : '') + '" data-act="theme" data-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div></div>';
+    out += '<div class="q-card"><div class="q-sec-title"><span>اسمك</span>' + ic(P.user, 18) + '</div>' +
+      '<div class="q-name-row"><input class="q-input" id="nameIn" maxlength="24" autocomplete="off" value="' + esc(S.name || '') + '" placeholder="اكتب اسمك">' +
+      '<button type="button" class="q-pill" data-act="savename">حفظ</button></div></div>';
+    out += '<div class="q-card"><div class="q-sec-title"><span>نسخة احتياطية</span></div>' +
+      '<p class="q-empty">بياناتك محفوظة على الجهاز ده. انسخ النص ده واحفظه، ولو غيّرت الموبايل الصقه تحت.</p>' +
+      '<textarea class="qaddaha-textarea" rows="4" readonly aria-label="نسخة البيانات">' + esc(backupText()) + '</textarea>' +
+      '<div class="qaddaha-actions"><button type="button" class="q-pill" data-act="copy">انسخ النسخة</button></div>' +
+      '<textarea class="qaddaha-textarea" rows="3" id="importBox" placeholder="الصق النسخة هنا" aria-label="استيراد"></textarea>' +
+      '<div class="qaddaha-actions"><button type="button" class="q-pill is-ghost" data-act="import">استورد النسخة</button></div>' +
+      (importMsg ? '<p class="q-empty">' + esc(importMsg) + '</p>' : '') + '</div>';
+    out += '<div class="q-card"><div class="q-sec-title"><span>ابدأ من جديد</span></div>' +
+      (confirmReset
+        ? '<p class="q-empty">ده هيمسح كل المحاضرات والسجل من الجهاز.</p><div class="qaddaha-actions"><button type="button" class="q-pill" data-act="reset">أيوه امسح</button><button type="button" class="q-pill is-ghost" data-act="cancelreset">لأ</button></div>'
+        : '<div class="qaddaha-actions"><button type="button" class="q-pill is-ghost" data-act="askreset">امسح كل حاجة</button></div>') +
+      '</div></section>';
+    return out;
+  }
+
+  function backupText() { return JSON.stringify({ app: 'qaddaha', v: 1, state: S }, null, 2); }
+
+    var rev = { open: false, id: null, kind: '', end: 0 }, revTick = null;
+  function openReview(id, kind) {
+    rev = { open: true, id: id, kind: kind, end: Date.now() + 120000 };
+    renderReview();
+    if (revTick) clearInterval(revTick);
+    revTick = setInterval(function () {
+      if (!rev.open) return;
+      var el = document.querySelector('[data-revclock]');
+      if (!el) return;
+      var left = Math.max(0, Math.round((rev.end - Date.now()) / 1000));
+      el.textContent = left ? clock(left) : 'خلصت؟';
+    }, 500);
+  }
+  function closeReview() {
+    rev.open = false;
+    if (revTick) { clearInterval(revTick); revTick = null; }
+    renderReview();
+  }
+  function finishReview() {
+    var l = byId()[rev.id], t = today();
+    if (l && l.doneOn) {
+      if (!l.rev) l.rev = {};
+      [3, 10].forEach(function (off) {
+        var k = 'd' + off;
+        if (!l.rev[k] && t >= addDays(l.doneOn, off)) l.rev[k] = t;
+      });
+    }
+    closeReview(); save(); render();
+  }
+  function renderReview() {
+    var box = document.getElementById('review');
+    if (!box) return;
+    box.className = 'q-focus q-review' + (rev.open ? ' is-on' : '');
+    box.setAttribute('aria-hidden', rev.open ? 'false' : 'true');
+    if (!rev.open) { box.innerHTML = ''; document.documentElement.classList.remove('q-fs-lock'); return; }
+    document.documentElement.classList.add('q-fs-lock');
+    var l = byId()[rev.id];
+    var left = Math.max(0, Math.round((rev.end - Date.now()) / 1000));
+    box.innerHTML = '<div class="q-focus-top"><span class="q-focus-label">مراجعة دقيقتين</span></div>' +
+      '<div class="q-focus-mid"><span class="q-focus-clock" data-revclock style="font-size:62px">' + clock(left) + '</span></div>' +
+      '<div class="q-focus-say"><h2 class="q-focus-head">افتكر إيه؟</h2>' +
+        '<p class="q-focus-sub">' + (l ? esc(l.title) : '') + ' — اقفل عينك وقول لنفسك أهم ٣ حاجات في المحاضرة دي، من غير ما تفتح الكتاب.</p></div>' +
+      '<div class="q-focus-btns"><button type="button" class="q-pill q-pill-wide" data-act="revdone">' + ic(P.check, 18) + ' خلصت المراجعة</button></div>' +
+      '<button type="button" class="q-focus-out" data-act="revlater">بعدين</button>';
+  }
+
+  var pickOpen = false;
+  function wantsPick() {
+    var t = S.timer;
+    if (t.running || t.lectureId || t.pickSkipped) return false;
+    if (!pendingLectures().length) return false;
+    return t.mode === 'session' ? t.phaseBase === 0 : (t.base || 0) === 0;
+  }
+  function openPick() { pickOpen = true; renderPick(); }
+  function closePick() { pickOpen = false; renderPick(); }
+  function renderPick() {
+    var box = document.getElementById('pick');
+    if (!box) return;
+    box.className = 'q-sheet' + (pickOpen ? ' is-on' : '');
+    box.setAttribute('aria-hidden', pickOpen ? 'false' : 'true');
+    if (!pickOpen) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="q-sheet-panel">' +
+      '<div class="q-sheet-head">بتذاكر إيه دلوقتي؟</div>' +
+      '<div class="q-sheet-list">' + pendingLectures().map(function (l) {
+        return '<button type="button" class="q-sheet-row" data-act="picklect" data-id="' + l.id + '">' +
+          '<span class="q-pick-icon">' + ic(subjectIcon(l.subject), 20) + '</span>' +
+          '<span class="q-sheet-body"><span class="q-sheet-title">' + esc(l.title) + '</span>' +
+          '<span class="q-sheet-meta">' + esc(l.subject) + ' · فاضل ' + hoursLabel(leftReal(l)) + '</span></span></button>';
+      }).join('') + '</div>' +
+      '<button type="button" class="q-pill is-ghost q-pill-wide" data-act="picknone">من غير محاضرة</button>' +
+      '<button type="button" class="q-sheet-cancel" data-act="pickclose">إلغاء</button>' +
+      '</div>';
+  }
+
+  function renderFocus() {
+    var box = document.getElementById('focus');
+    if (!box) return;
+    var t = S.timer, on = !!t.fs;
+    box.className = 'q-focus' + (on ? ' is-on' : '');
+    box.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on) document.documentElement.classList.add('q-fs-lock');
+    else document.documentElement.classList.remove('q-fs-lock');
+    if (!on) { box.innerHTML = ''; return; }
+    var isSession = t.mode === 'session', work = t.phase === 'work';
+    var big = isSession ? clock(phaseLeft(t)) : clock(stopwatchSec());
+    var c = 2 * Math.PI * 118;
+    var p = isSession && phaseLen(t) ? Math.max(0, Math.min(1, 1 - phaseLeft(t) / phaseLen(t))) : 0;
+    var head, sub;
+    if (!isSession) {
+      head = 'سيب الموبايل. ركز.';
+      sub = 'اللي على الموبايل مش هيهرب منك. اللي بيفوتك من عمرك مش هيرجع.';
+    } else if (work) {
+      head = 'سيب الموبايل. دلوقتي.';
+      sub = 'مستقبلك مش هيتعمل في سكرول ٢٠ ثانية. اللي بتعمله في الدقايق دي هو اللي هتشوفه بعد سنين.';
+    } else {
+      head = 'خد نفس.';
+      sub = 'قوم اتمشى، اشرب مية، وبصّ بعيد عن الشاشة. متفتحش الموبايل.';
+    }
+    var label = !isSession ? 'ساعة إيقاف' : (work ? 'وقت التركيز · جولة ' + (t.round || 1) : 'وقت الراحة');
+    var msg = t.notice === 'workDone' ? 'خلصت الشغل. الراحة بتبدأ لوحدها.' : (t.notice === 'breakDone' ? 'خلصت الراحة. جاهز للجولة الجاية؟' : '');
+    box.innerHTML =
+      '<div class="q-focus-top"><span class="q-focus-label">' + label + '</span>' +
+        '<button type="button" class="q-focus-x" data-act="timerexit" aria-label="خروج من الشاشة الكبيرة">' + ic(QP.close, 18) + '</button></div>' +
+      '<div class="q-focus-mid">' +
+        '<div class="q-focus-ring"><svg width="270" height="270" viewBox="0 0 270 270" aria-hidden="true">' +
+          '<circle cx="135" cy="135" r="118" fill="none" stroke="rgba(140,175,235,.16)" stroke-width="10"/>' +
+          '<circle cx="135" cy="135" r="118" fill="none" stroke="var(--q-blue)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 135 135)" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c.toFixed(1) + '" data-fring/>' +
+        '</svg><span class="q-focus-clock" data-fclock>' + big + '</span></div>' +
+        '<p class="q-focus-line" data-fline>' + timerLine() + '</p>' +
+        (isSession && byId()[t.lectureId] ? '<p class="q-focus-lec">بتذاكر: ' + esc(byId()[t.lectureId].title) + '</p>' : '') +
+        (msg ? '<p class="q-focus-msg">' + msg + '</p>' : '') +
+      '</div>' +
+      '<div class="q-focus-say"><h2 class="q-focus-head">' + head + '</h2><p class="q-focus-sub">' + sub + '</p></div>' +
+      '<div class="q-focus-btns">' +
+        (t.running
+          ? '<button type="button" class="q-pill q-pill-wide" data-act="timerpause">' + ic(P.pause, 18) + ' وقّف مؤقت</button>'
+          : '<button type="button" class="q-pill q-pill-wide" data-act="timerstart">' + ic(P.play, 18) + ' كمّل</button>') +
+        '<button type="button" class="q-pill is-ghost" data-act="timerrestart">' + ic(QP.replay, 18) + ' من الأول</button>' +
+      '</div>' +
+      (isSession && t.phase === 'break' ? '<button type="button" class="q-pill is-ghost q-focus-skip" data-act="timerskip">تخطي الراحة وابدأ</button>' : '') +
+      '<button type="button" class="q-focus-out" data-act="timerexit">رجوع للتطبيق · المؤقت شغال</button>' +
+      '<div class="q-focus-credit">قدها · من عمل أحمد</div>';
+  }
+
+  function render() {
+    dayGuard();
+    var app = document.getElementById('app');
+    var top = document.querySelector('.q-top');
+    var nav = document.getElementById('nav');
+    if (!S.name) {
+      if (top) top.style.display = 'none';
+      if (nav) { nav.style.display = 'none'; nav.innerHTML = ''; }
+      app.innerHTML = gateView();
+      return;
+    }
+    if (top) top.style.display = '';
+    if (nav) nav.style.display = '';
+    if (S.tab === 'home') app.innerHTML = viewHome() + credit();
+    else if (S.tab === 'lectures') app.innerHTML = viewLectures() + credit();
+    else if (S.tab === 'history') app.innerHTML = viewHistory() + credit();
+    else app.innerHTML = viewSettings() + credit();
+    document.getElementById('nav').innerHTML = [['home', 'الرئيسية', P.home], ['lectures', 'محاضراتي', P.book], ['history', 'شواملي', P.clock], ['settings', 'حساب', P.user]].map(function (it) {
+      return '<button type="button" class="q-nav-btn' + (S.tab === it[0] ? ' is-on' : '') + '" data-go="' + it[0] + '">' + ic(it[2], 22) + '<span>' + it[1] + '</span></button>';
+    }).join('');
+    renderFocus();
+    renderPick();
+    renderReview();
+    ensureTick();
+  }
+
+  function formEl() { return document.querySelector('[data-form]'); }
+  function formValue(name) {
+    var f = formEl(); if (!f) return '';
+    var el = f.querySelector('[data-field="' + name + '"]');
+    if (!el) return '';
+    if (el.classList.contains('q-chips')) { var on = el.querySelector('.is-on'); return on ? on.getAttribute('data-v') : ''; }
+    return el.value;
+  }
+  function readDraft() {
+    if (!formEl()) return null;
+    var hours = Number(String(formValue('hours')).replace(',', '.'));
+    var title = String(formValue('title')).trim();
+    var parts = Number(formValue('parts')) || 1;
+    var dp = Number(formValue('done')) || 0;
+    if (!title) { alertMsg('اكتب اسم المحاضرة'); return null; }
+    if (!isFinite(hours) || hours <= 0) { alertMsg('الساعات لازم تكون رقم أكبر من صفر'); return null; }
+    return { subject: formValue('subject') || SUBJECTS[0], title: title, hours: Math.round(hours * 100) / 100, parts: parts, doneParts: Math.min(dp, parts) };
+  }
+  function alertMsg(t) { importMsg = t; render(); setTimeout(function () { if (importMsg === t) { importMsg = ''; render(); } }, 2500); }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-act],[data-go]');
+    if (!el) return;
+    var go = el.getAttribute('data-go');
+    if (go) { S.tab = go; editId = null; save(); render(); window.scrollTo(0, 0); return; }
+    var act = el.getAttribute('data-act'), id = el.getAttribute('data-id'), v = el.getAttribute('data-v');
+    if (act === 'done') markAll(id);
+    else if (act === 'part') markPart(id);
+    else if (act === 'undolecture') undoLecture(id);
+    else if (act === 'undoentry') undoEntry(id);
+    else if (act === 'makeup') answerMissed('makeup');
+    else if (act === 'slide') answerMissed('slide');
+    else if (act === 'timerstart') { if (wantsPick()) openPick(); else timerStart(); }
+    else if (act === 'startpick') { S.timer.lectureId = id; S.timer.pickSkipped = true; timerStart(); }
+    else if (act === 'picklect') { S.timer.lectureId = id; S.timer.pickSkipped = true; closePick(); timerStart(); }
+    else if (act === 'picknone') { S.timer.lectureId = ''; S.timer.pickSkipped = true; closePick(); timerStart(); }
+    else if (act === 'pickclose') closePick();
+    else if (act === 'shmsub') { shmSub = v; render(); }
+    else if (act === 'shmadd') {
+      var sc = Number(String((document.getElementById('shmScore') || {}).value || '').replace(',', '.'));
+      var tt = Number(String((document.getElementById('shmTotal') || {}).value || '').replace(',', '.'));
+      if (!isFinite(sc) || !isFinite(tt) || tt <= 0) { alertMsg('اكتب درجتك والنهاية'); }
+      else if (sc < 0 || sc > tt) { alertMsg('الدرجة لازم تكون بين صفر والنهاية'); }
+      else {
+        S.shameel.push({ id: uid(), subject: shmSub || SUBJECTS[0], score: Math.round(sc * 100) / 100, total: Math.round(tt * 100) / 100, date: today() });
+        shmSub = shmSub || SUBJECTS[0]; save(); render();
+      }
+    }
+    else if (act === 'shmdel') { S.shameel = S.shameel.filter(function (e) { return e.id !== id; }); save(); render(); }
+    else if (act === 'review') openReview(id, el.getAttribute('data-kind'));
+    else if (act === 'revdone') finishReview();
+    else if (act === 'revlater') closeReview();
+    else if (act === 'timerpause' || act === 'timerstop') timerPause();
+    else if (act === 'timerrestart') timerRestart();
+    else if (act === 'timerskip') skipBreak();
+    else if (act === 'timerfs') timerFullscreen(true);
+    else if (act === 'timerexit') timerFullscreen(false);
+    else if (act === 'timerpreset') timerPreset(el.getAttribute('data-preset'));
+    else if (act === 'timercustom') timerCustom();
+    else if (act === 'timermode') timerMode(el.getAttribute('data-mode'));
+    else if (act === 'manual') addManual(Number(el.getAttribute('data-h')));
+    else if (act === 'manualcustom') { var ci = document.getElementById('customH'); var n = Number(String((ci && ci.value) || '').replace(',', '.')); if (n > 0) addManual(Math.round(n * 100) / 100); }
+    else if (act === 'subpick' || act === 'partspick' || act === 'partpick') {
+      var field = act === 'subpick' ? 'subject' : act === 'partspick' ? 'parts' : 'done';
+      var f = formEl(); if (!f) return;
+      var wrap = f.querySelector('[data-field="' + field + '"]');
+      Array.prototype.forEach.call(wrap.querySelectorAll('.q-chip'), function (b) { b.classList.remove('is-on'); });
+      el.classList.add('is-on');
+    } else if (act === 'add') { var d = readDraft(); if (d) { addLecture(d); addDone = 0; } }
+    else if (act === 'save') {
+      var d2 = readDraft();
+      if (d2) { var l = byId()[editId]; if (l) { l.subject = d2.subject; l.title = d2.title; l.hours = d2.hours; l.parts = d2.parts; l.doneParts = d2.doneParts; l.doneOn = d2.doneParts >= d2.parts ? (l.doneOn || today()) : null; refreshPlan(); } editId = null; save(); render(); }
+    }
+    else if (act === 'edit') { editId = id; render(); }
+    else if (act === 'cancel') { editId = null; render(); }
+    else if (act === 'delete') { deleteLecture(id); editId = null; }
+    else if (act === 'up') moveLecture(id, -1);
+    else if (act === 'down') moveLecture(id, 1);
+    else if (act === 'savename') {
+      var ni = document.getElementById('nameIn');
+      var nm = String((ni && ni.value) || '').trim().replace(/\s+/g, ' ');
+      if (!nm) alertMsg('اكتب اسمك الأول');
+      else { var wasNew = !S.name; S.name = nm.slice(0, 24); save(); if (wasNew) reportSignup(S.name); render(); }
+    }
+    else if (act === 'theme') { S.theme = v; save(); applyTheme(); render(); }
+    else if (act === 'askreset') { confirmReset = true; render(); }
+    else if (act === 'cancelreset') { confirmReset = false; render(); }
+    else if (act === 'reset') { S = blank(); S.tab = 'home'; confirmReset = false; save(); render(); }
+    else if (act === 'import') {
+      var box = document.getElementById('importBox');
+      try {
+        var o = JSON.parse(box.value);
+        if (!o || !o.state || !Array.isArray(o.state.lectures)) throw 0;
+        var n2 = o.state, b = blank();
+        for (var k in b) if (!(k in n2)) n2[k] = b[k];
+        n2.timer = normTimer(n2.timer);
+        n2.tab = 'home'; S = n2; save(); importMsg = 'تم الاستيراد'; render();
+      } catch (e) { alertMsg('النص ده مش نسخة صالحة'); }
+    }
+    else if (act === 'copy') {
+      if (navigator.clipboard) navigator.clipboard.writeText(backupText()).then(function () { alertMsg('اتنسخت'); }, function () { alertMsg('مش قادر أنسخ، حدد النص بصباعك'); });
+      else alertMsg('حدد النص بصباعك وانسخه');
+    }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target && ev.target.id === 'nameIn') {
+      ev.preventDefault();
+      var b = document.querySelector('[data-act="savename"]');
+      if (b) b.click();
+    }
+  });
+  document.addEventListener('input', function (ev) {
+    var el = ev.target;
+    if (el.getAttribute && el.getAttribute('data-field') === 'hoursPerDay') {
+      S.hoursPerDay = Number(el.value); refreshPlan(); save();
+      var f = el.parentNode.querySelector('.q-goal-foot');
+      if (f) f.textContent = num(S.hoursPerDay) + ' ساعة في اليوم · الباقي ' + hoursLabel(totals().left);
+    }
+  });
+
+  function applyTheme() {
+    var dark = S.theme === 'dark' || (S.theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#050505' : '#f2f6fd');
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (S.theme === 'auto') applyTheme(); });
+  }
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) syncTimer(); });
+  window.addEventListener('pageshow', function () { syncTimer(); });
+  window.addEventListener('focus', function () { syncTimer(); });
+  rollDay();
+  applyTheme();
+  render();
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+  }
+})();
+
+</script>
+</body>
+</html>
