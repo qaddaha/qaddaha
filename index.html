@@ -562,6 +562,255 @@ html[data-theme='light'] .q-focus {
     .q-focus-head { font-size: 24px; }
     .q-focus-sub { font-size: 14px; line-height: 1.7; }
 }
+
+/* ---------- bell badge + alerts + account ---------- */
+.q-icon-btn { position: relative; }
+.q-bell-dot {
+    position: absolute; top: -5px; inset-inline-end: -5px;
+    min-width: 18px; height: 18px; padding: 0 5px;
+    border-radius: 999px;
+    background: var(--q-blue); color: #fff;
+    font-size: 10.5px; font-weight: 700; line-height: 18px;
+    text-align: center;
+    display: none;
+    box-shadow: 0 0 0 2px var(--ds-page);
+}
+.q-alert-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--ds-font-display); font-size: 17px; font-weight: 700; color: var(--q-ink); }
+.q-alert-badge { min-width: 28px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--q-soft); color: var(--q-blue); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.q-alert-sub { margin: 0; font-size: 12.5px; line-height: 21px; color: var(--q-ink-2); }
+.q-alert-foot { margin: 0; font-size: 12.5px; color: var(--q-ink-2); text-align: center; }
+.q-acc-head { flex-direction: row; align-items: center; gap: 12px; }
+.q-acc-avatar { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--q-soft); color: var(--q-blue); flex: 0 0 auto; }
+.q-acc-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.q-acc-name { font-family: var(--ds-font-display); font-size: 19px; font-weight: 700; color: var(--q-ink); }
+.q-acc-sub { font-size: 12.5px; color: var(--q-ink-2); }
+.q-acc-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-acc-stat { flex: 1 1 44%; min-width: 0; padding: 10px 12px; border-radius: 14px; background: rgba(140, 175, 235, 0.08); border: 1px solid var(--q-card-line); display: flex; flex-direction: column; gap: 2px; }
+.q-acc-stat-num { font-family: var(--ds-font-display); font-size: 17px; font-weight: 700; color: var(--q-ink); }
+.q-acc-stat-lab { font-size: 11.5px; color: var(--q-ink-2); }
+.q-toast {
+    position: fixed; left: 50%; bottom: 96px;
+    transform: translate(-50%, 8px);
+    max-width: min(420px, calc(100% - 32px));
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: var(--ds-raised);
+    color: var(--q-ink);
+    border: 1px solid var(--q-card-line);
+    font-size: 13px; line-height: 20px; text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    opacity: 0; pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    z-index: 30;
+}
+.q-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.q-howto { gap: 10px; }
+.q-howto-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.q-howto-row { display: flex; align-items: flex-start; gap: 10px; }
+.q-howto-num { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 8px; background: var(--q-soft); color: var(--q-blue); font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.q-howto-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.q-howto-h { font-size: 13.5px; font-weight: 700; color: var(--q-ink); }
+.q-howto-p { font-size: 12.5px; line-height: 20px; color: var(--q-ink-2); }
+
+/* ================= v21 additions ================= */
+html.q-menu-lock, html.q-menu-lock body { overflow: hidden; }
+
+/* assistant card */
+.q-assist-main {
+    gap: 9px;
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.06));
+    border-color: rgba(59, 130, 246, 0.42);
+}
+.q-assist-lbl { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--q-blue); }
+.q-assist-p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--q-ink); }
+.q-pills3 { display: flex; gap: 6px; flex-wrap: wrap; }
+.q-p3 {
+    height: 26px; padding: 0 10px; border-radius: 999px;
+    background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(59, 130, 246, 0.32);
+    color: #d7e6ff; font-size: 11px; font-weight: 600;
+    display: inline-flex; align-items: center;
+}
+html[data-theme='light'] .q-p3 { color: #1758c9; background: rgba(31, 109, 240, 0.1); }
+.q-assist { gap: 8px; background: linear-gradient(180deg, rgba(245, 185, 64, 0.12), rgba(245, 185, 64, 0.04)); border-color: rgba(245, 185, 64, 0.3); }
+.q-assist .q-assist-lbl { color: #f5b940; }
+.q-assist-p-sm { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--q-ink); }
+
+/* lecture card with stages */
+.q-lec {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 12px; border-radius: 16px;
+    background: var(--q-card); border: 1px solid var(--q-card-line);
+}
+.q-lec.is-done { opacity: 0.78; }
+.q-lec-ico {
+    width: 40px; height: 40px; flex: 0 0 auto;
+    border-radius: 12px; display: grid; place-items: center;
+    background: var(--q-soft); color: var(--q-blue);
+}
+.q-lec-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.q-lec-title { font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--q-ink); }
+.q-lec-sub { font-size: 11.5px; color: var(--q-ink-2); }
+.q-stages { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+.q-st {
+    height: 26px; padding: 0 9px; border-radius: 999px;
+    border: 1px solid var(--q-card-line);
+    background: rgba(140, 175, 235, 0.07);
+    color: var(--q-ink-2);
+    font: inherit; font-size: 11px;
+    display: inline-flex; align-items: center; gap: 4px;
+    cursor: pointer;
+}
+.q-st.is-on { background: var(--q-blue); border-color: var(--q-blue); color: #fff; font-weight: 700; }
+.q-prog { height: 5px; border-radius: 999px; background: rgba(140, 175, 235, 0.18); overflow: hidden; margin-top: 7px; }
+.q-prog i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--q-blue-2), var(--q-blue)); }
+.q-lec-acts { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+
+/* segmented control */
+.q-segs { display: flex; gap: 6px; }
+.q-seg {
+    flex: 1 1 0; height: 36px; border-radius: 12px;
+    border: 1px solid var(--q-card-line);
+    background: rgba(140, 175, 235, 0.06);
+    color: var(--q-ink-2);
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    cursor: pointer;
+}
+.q-seg.is-on { background: var(--q-blue); border-color: var(--q-blue); color: #fff; }
+
+/* add button */
+.q-add-btn {
+    height: 40px; border-radius: 13px;
+    border: 1px dashed rgba(120, 165, 235, 0.45);
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--q-blue);
+    font: inherit; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; width: 100%;
+}
+
+/* performance chart */
+.q-chart { display: flex; align-items: flex-end; gap: 7px; height: 104px; padding-top: 6px; }
+.q-chart-c { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; min-width: 0; }
+.q-chart-b { width: 100%; border-radius: 7px 7px 3px 3px; background: linear-gradient(180deg, var(--q-blue), var(--q-blue-2)); min-height: 3px; }
+.q-chart-b.is-zero { background: rgba(140, 175, 235, 0.2); }
+.q-chart-l { font-size: 9.5px; color: var(--q-ink-2); white-space: nowrap; }
+.q-stat3 { display: flex; gap: 8px; }
+.q-stat3-s { flex: 1 1 0; min-width: 0; border-radius: 13px; background: rgba(140, 175, 235, 0.07); border: 1px solid var(--q-card-line); padding: 9px 6px; text-align: center; }
+.q-stat3-n { font-family: var(--ds-font-display); font-size: 16px; font-weight: 700; color: var(--q-ink); }
+.q-stat3-l { font-size: 10px; color: var(--q-ink-2); margin-top: 2px; line-height: 1.35; }
+.q-up { color: #4ade80; font-size: 11px; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+.q-down { color: var(--ds-red); font-size: 11px; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+
+/* review screen rating */
+.q-rate { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.q-rate button {
+    width: 100%; height: 48px; border-radius: 14px;
+    font: inherit; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 15px; border: 1px solid var(--q-card-line);
+    background: rgba(140, 175, 235, 0.07); color: var(--q-ink);
+    cursor: pointer;
+}
+.q-rate button span { font-size: 11.5px; font-weight: 600; color: var(--q-ink-2); }
+.q-rate .is-good { background: linear-gradient(180deg, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.1)); border-color: rgba(34, 197, 94, 0.5); }
+.q-rate .is-good span { color: #8fe3ac; }
+.q-rate .is-need { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.45); }
+.q-rate .is-no { background: rgba(255, 123, 131, 0.1); border-color: rgba(255, 123, 131, 0.35); }
+.q-rate .is-no span { color: #ffb4b9; }
+.q-rev-card {
+    width: 100%; margin: auto 0;
+    background: var(--q-card); border: 1px solid var(--q-card-line);
+    border-radius: 22px; padding: 18px 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+}
+.q-rev-lab { font-size: 12px; color: var(--q-blue); font-weight: 800; letter-spacing: .4px; }
+.q-rev-title { font-size: 17px; font-weight: 800; color: var(--q-ink); }
+.q-rev-hint { margin: 0; font-size: 12.5px; line-height: 1.75; color: var(--q-ink-2); }
+.q-rev-q { font-size: 11.5px; color: var(--q-ink-2); }
+
+/* drawer */
+.q-scrim { position: fixed; inset: 0; z-index: 75; background: rgba(2, 4, 8, 0.5); display: none; }
+.q-scrim.is-on { display: block; }
+.q-drawer {
+    position: fixed; top: 0; bottom: 0; inset-inline-end: 0;
+    width: 296px; max-width: 86vw; z-index: 76;
+    background: var(--ds-white);
+    border-inline-start: 1px solid var(--q-card-line);
+    padding: 18px 14px calc(16px + env(safe-area-inset-bottom));
+    display: none; flex-direction: column; gap: 4px;
+    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+}
+html[data-theme='dark'] .q-drawer { background: #080d16; }
+.q-drawer.is-on { display: flex; }
+.q-d-head { display: flex; align-items: center; gap: 10px; padding: 2px 2px 12px; border-bottom: 1px solid var(--q-card-line); margin-bottom: 8px; }
+.q-d-av { width: 44px; height: 44px; border-radius: 14px; background: var(--q-soft); color: var(--q-blue); display: grid; place-items: center; flex: 0 0 auto; }
+.q-d-name { font-family: var(--ds-font-display); font-size: 16px; font-weight: 700; color: var(--q-ink); }
+.q-d-sub { font-size: 11.5px; color: var(--q-ink-2); margin-top: 2px; }
+.q-d-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 10px; border-radius: 13px;
+    border: 0; background: transparent; width: 100%;
+    color: var(--q-ink); font: inherit; font-size: 13.5px; font-weight: 600;
+    text-align: start; cursor: pointer;
+}
+.q-d-item svg { color: var(--q-blue); flex: 0 0 auto; }
+.q-d-item:active, .q-d-item.is-on { background: rgba(140, 175, 235, 0.09); }
+.q-d-stat { margin-top: 12px; background: rgba(140, 175, 235, 0.07); border: 1px solid var(--q-card-line); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+.q-d-stat .q-d-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--q-ink-2); }
+.q-d-stat b { font-size: 12.5px; color: var(--q-ink); }
+.q-d-foot { margin-top: auto; font-size: 11px; color: var(--q-ink-2); text-align: center; padding-top: 12px; border-top: 1px solid var(--q-card-line); opacity: .8; }
+
+/* calendar */
+.q-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.q-cal-mo { font-family: var(--ds-font-display); font-size: 17px; font-weight: 700; color: var(--q-ink); }
+.q-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.q-cal-dow { text-align: center; font-size: 10.5px; color: var(--q-ink-2); padding-bottom: 2px; }
+.q-cal-cell {
+    aspect-ratio: 1 / 1; border-radius: 11px;
+    border: 1px solid transparent; background: rgba(140, 175, 235, 0.06);
+    color: var(--q-ink); font: inherit; font-size: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    cursor: pointer; padding: 0;
+}
+.q-cal-cell.is-blank { background: transparent; border: 0; cursor: default; }
+.q-cal-cell.is-today { border-color: var(--q-blue); }
+.q-cal-cell.is-sel { background: var(--q-blue); color: #fff; border-color: var(--q-blue); font-weight: 700; }
+.q-cal-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--q-blue); }
+.q-cal-cell.is-sel .q-cal-dot { background: #fff; }
+.q-cal-cell.is-zero { color: var(--q-ink-2); }
+
+.qaddaha-hist .qaddaha-day-title, .qaddaha-hist .qaddaha-day-meta { display: block; }
+
+/* let the verse pin while the page scrolls (overflow-x: hidden breaks sticky) */
+html, body, #root { overflow-x: clip; }
+
+/* verse pinned at the top of home: smaller box, same font sizes */
+.q-verse.is-top {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    margin-inline: -14px;
+    padding: calc(10px + env(safe-area-inset-top)) 18px 9px;
+    gap: 2px;
+    border-radius: 0 0 18px 18px;
+    background: linear-gradient(var(--q-soft), var(--q-soft)), #0a1120;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+html[data-theme='light'] .q-verse.is-top {
+    background: linear-gradient(var(--q-soft), var(--q-soft)), #e9f1fd;
+}
+.q-verse.is-top .q-verse-text { line-height: 1.75; }
+.q-verse.is-top .q-verse-ref { margin-top: 4px; }
+.q-verse.is-top .q-verse-div { margin: 8px 6px; }
+.q-verse.is-top .q-nudge { line-height: 1.7; }
+html[data-theme='light'] .q-verse.is-top { box-shadow: 0 8px 20px rgba(20, 50, 110, 0.12); }
+
+/* misc */
+.q-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 4px 2px; color: var(--q-ink-2); font: inherit; font-size: 12.5px; cursor: pointer; }
+.q-note { margin: 0; font-size: 12px; line-height: 1.7; color: var(--q-ink-2); }
+.q-flag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--q-soft); color: var(--q-blue); font-size: 11px; font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -572,24 +821,29 @@ html[data-theme='light'] .q-focus {
     <span class="q-bg-art is-hour"><svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10M7 21h10M8 3v3.5c0 2 4 4 4 5.5 0-1.5 4-3.5 4-5.5V3M8 21v-3.5c0-2 4-4 4-5.5 0 1.5 4 3.5 4 5.5V21"/></svg></span>
   </div>
   <header class="q-top">
-    <button type="button" class="q-icon-btn" data-go="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.9 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 4 13.5H4a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 5.1 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H10A1.6 1.6 0 0 0 11 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/></svg></button>
+    <button type="button" class="q-icon-btn" data-act="menuopen" aria-label="القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="q-brand">
       <svg width="34" height="30" viewBox="0 0 40 34" aria-hidden="true" class="q-brand-cap"><path d="M20 3 38 11 20 19 2 11z" fill="currentColor"/><path d="M9 15v7c0 3 5 5 11 5s11-2 11-5v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="q-brand-word">قدها</span>
       <span class="q-brand-stroke" aria-hidden="true"></span>
     </div>
-    <button type="button" class="q-icon-btn" data-go="settings" aria-label="التنبيهات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16zM10 21a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" class="q-icon-btn" data-go="alerts" aria-label="التنبيهات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16zM10 21a2 2 0 0 0 4 0"/></svg><span class="q-bell-dot" id="bellDot" aria-hidden="true"></span></button>
   </header>
   <main class="q-main" id="app"></main>
   <nav class="q-nav" id="nav"></nav>
+  <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 </div>
+<div class="q-scrim" id="scrim" data-act="menuclose" aria-hidden="true"></div>
+<aside class="q-drawer" id="drawer" aria-hidden="true"></aside>
 <div class="q-focus" id="focus" aria-hidden="true"></div>
 <div class="q-sheet" id="pick" aria-hidden="true"></div>
 <div class="q-focus q-review" id="review" aria-hidden="true"></div>
+
 <script>
 (function () {
   'use strict';
   var KEY = 'qaddaha.v1';
+  var MAX_CUSTOM_MIN = 1000, CHUNK_MIN = 50, CHUNK_BRK_MIN = 10, SPLIT_ASK_MIN = 120;
   var SUBJECTS = ['عربي', 'كيمياء', 'فيزياء', 'أحياء', 'إنجليزي'];
   var SUBJECTS_MATH = ['عربي', 'كيمياء', 'فيزياء', 'رياضة', 'إنجليزي'];
   var SUBJECTS_ARTS = ['عربي', 'إنجليزي', 'تاريخ', 'جغرافيا', 'إحصاء'];
@@ -607,6 +861,7 @@ html[data-theme='light'] .q-focus {
     return '';
   }
   var WD = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var WD_SHORT = ['حد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة', 'سبت'];
   var MO = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var pad = function (n) { return String(n).padStart(2, '0'); };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
@@ -624,14 +879,72 @@ html[data-theme='light'] .q-focus {
     return num(v) + ' ساعة';
   }
   var uid = function () { return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+  function numWord(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + ' ' + few;
+    return n + ' ' + many;
+  }
+  function joinAr(list) {
+    if (!list.length) return '';
+    if (list.length === 1) return list[0];
+    return list[0] + '، ' + list.slice(1).map(function (x) { return 'و' + x; }).join('، ');
+  }
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
 
   function blank() {
     return {
-      v: 1, tab: 'home', name: '', hoursPerDay: 10, theme: 'auto', lectures: [], order: [], day: null,
-      manual: {}, completedDays: [], log: [], study: [], shameel: [], mySubjects: [], stage: '', track: '', timer: { mode: 'stop', running: false, startedAt: null, base: 0, date: '', phase: 'work', phaseBase: 0, round: 1, notice: '', work: 1500, brk: 300, preset: '25-5', fs: false, saved: 0, lectureId: '', pickSkipped: false, logged: 0 }
+      v: 2, tab: 'home', name: '', hoursPerDay: 10, theme: 'auto', lectures: [], order: [], day: null,
+      manual: {}, completedDays: [], log: [], study: [], shameel: [], mySubjects: [], stage: '', track: '',
+      studySeg: 'lec', perfSeg: 'week', addOpen: false,
+      timer: { mode: 'stop', running: false, startedAt: null, base: 0, date: '', phase: 'work', phaseBase: 0, round: 1, notice: '', work: 1500, brk: 300, preset: '25-5', fs: false, saved: 0, lectureId: '', pickSkipped: false, logged: 0, chunks: [], total: 0 }
     };
   }
+  /* ---------- stages: شرح / واجب / مراجعة ---------- */
+  var STG = [['sh', 'شرح'], ['hw', 'واجب'], ['rv', 'مراجعة']];
+  function stgCount(l) {
+    if (!l || !l.st) return 0;
+    var n = 0;
+    for (var i = 0; i < 3; i++) if (l.st[STG[i][0]]) n++;
+    return n;
+  }
+  var isDone = function (l) { return stgCount(l) >= 3; };
+  function leftOf(l) {
+    var n = stgCount(l);
+    return isDone(l) ? 0 : Math.round(l.hours * (3 - n) / 3 * 100) / 100;
+  }
+  function stageHours(l) { return Math.round(l.hours / 3 * 100) / 100; }
+
+  /* one-time migration from the old parts/doneParts model and the old d3/d10 reviews */
+  function normLecture(l) {
+    if (!l || typeof l !== 'object') return l;
+    if (!l.st || typeof l.st !== 'object') {
+      var dp = Math.max(0, Number(l.doneParts) || 0), parts = Math.max(1, Number(l.parts) || 1);
+      var n = (dp >= parts) ? 3 : Math.min(3, Math.round(dp / parts * 3));
+      l.st = { sh: n >= 1, hw: n >= 2, rv: n >= 3 };
+    }
+    l.st = { sh: !!l.st.sh, hw: !!l.st.hw, rv: !!l.st.rv };
+    l.hours = Math.max(0.25, Math.round((Number(l.hours) || 1) * 100) / 100);
+    l.title = String(l.title || '').slice(0, 80);
+    l.subject = String(l.subject || '');
+    if (!l.rev || typeof l.rev !== 'object') l.rev = {};
+    if (!Array.isArray(l.rev.hist)) l.rev.hist = [];
+    var done = isDone(l);
+    if (done && !l.doneOn) {
+      l.doneOn = l.rev.hist.length ? l.rev.hist[l.rev.hist.length - 1].date : today();
+    }
+    if (!done) l.doneOn = null;
+    if (!('next' in l.rev)) {
+      if (!done) l.rev.next = null;
+      else if (l.rev.d10) l.rev.next = null;
+      else if (l.rev.d3) l.rev.next = addDays(l.doneOn, 10);
+      else l.rev.next = addDays(l.doneOn, 3);
+    }
+    if (l.rev.next && !done) l.rev.next = null;
+    if (l.rev.next && l.rev.next < addDays(l.doneOn || today(), -3650)) l.rev.next = null;
+    return l;
+  }
+
   var S = load();
   function load() {
     try {
@@ -641,6 +954,15 @@ html[data-theme='light'] .q-focus {
       var b = blank();
       for (var k in b) if (!(k in o)) o[k] = b[k];
       o.timer = normTimer(o.timer);
+      o.lectures = Array.isArray(o.lectures) ? o.lectures : [];
+      o.order = Array.isArray(o.order) ? o.order : [];
+      o.log = Array.isArray(o.log) ? o.log : [];
+      o.study = Array.isArray(o.study) ? o.study : [];
+      o.shameel = Array.isArray(o.shameel) ? o.shameel : [];
+      o.completedDays = Array.isArray(o.completedDays) ? o.completedDays : [];
+      o.lectures.forEach(normLecture);
+      if (o.studySeg !== 'lec' && o.studySeg !== 'sub' && o.studySeg !== 'rev') o.studySeg = 'lec';
+      if (['week', 'month', 'all'].indexOf(o.perfSeg) < 0) o.perfSeg = 'week';
       return o;
     } catch (e) { return blank(); }
   }
@@ -653,7 +975,7 @@ html[data-theme='light'] .q-focus {
     if (o.mode === 'pomo') { o.mode = 'session'; o.work = 1500; o.brk = 300; o.preset = '25-5'; }
     if (o.mode !== 'session' && o.mode !== 'stop') o.mode = 'stop';
     if (['25-5', '50-10', '120-20', 'custom'].indexOf(o.preset) < 0) o.preset = '25-5';
-    o.work = Math.max(60, Math.round(Number(o.work) || 1500));
+    o.work = Math.min(MAX_CUSTOM_MIN * 60, Math.max(60, Math.round(Number(o.work) || 1500)));
     o.brk = Math.max(60, Math.round(Number(o.brk) || 300));
     o.phase = o.phase === 'break' ? 'break' : 'work';
     o.phaseBase = Math.max(0, Number(o.phaseBase) || 0);
@@ -664,11 +986,11 @@ html[data-theme='light'] .q-focus {
     o.pickSkipped = !!o.pickSkipped;
     o.logged = Math.max(0, Number(o.logged) || 0);
     o.fs = !!o.fs;
+    o.chunks = Array.isArray(o.chunks) ? o.chunks.filter(function (x) { return isFinite(x) && x >= 1 && x <= MAX_CUSTOM_MIN; }) : [];
+    o.total = Math.min(MAX_CUSTOM_MIN, Math.max(0, Math.round(Number(o.total) || 0)));
     return o;
   }
 
-  var isDone = function (l) { return l.parts > 0 && l.doneParts >= l.parts; };
-  var leftOf = function (l) { return isDone(l) ? 0 : (l.hours * (l.parts - l.doneParts)) / l.parts; };
   function byId() { var m = {}; S.lectures.forEach(function (l) { m[l.id] = l; }); return m; }
   function studiedOf(id) {
     var h = 0;
@@ -712,7 +1034,7 @@ html[data-theme='light'] .q-focus {
   function sumHours(ids, m) { return ids.reduce(function (s, id) { return s + (m[id] ? leftOf(m[id]) : 0); }, 0); }
   function totals() {
     var total = 0, done = 0;
-    S.lectures.forEach(function (l) { total += l.hours; done += l.hours * (l.parts ? l.doneParts / l.parts : 0); });
+    S.lectures.forEach(function (l) { total += l.hours; done += l.hours * stgCount(l) / 3; });
     return { total: total, done: done, left: Math.max(0, total - done) };
   }
   function project() {
@@ -752,11 +1074,14 @@ html[data-theme='light'] .q-focus {
     return b + run;
   }
   function clock(sec) { var s = Math.max(0, Math.floor(sec)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? h + ':' + pad(m) + ':' + pad(s % 60) : pad(m) + ':' + pad(s % 60); }
-  function spentToday() {
-    var t = today();
-    var fromLog = S.log.filter(function (e) { return e.date === t; }).reduce(function (s, e) { return s + e.hours; }, 0);
-    return fromLog + timerToday() / 3600 + (S.manual[t] || 0);
+  function hoursOn(d) {
+    var h = 0;
+    S.log.forEach(function (e) { if (e.date === d) h += e.hours; });
+    h += (S.manual[d] || 0);
+    if (d === today()) h += timerToday() / 3600;
+    return Math.round(h * 100) / 100;
   }
+  function spentToday() { return hoursOn(today()); }
   function refreshPlan() {
     var m = byId(), t = today();
     var doneToday = (S.day && S.day.date === t ? S.day.items : []).filter(function (id) { return m[id] && isDone(m[id]); });
@@ -781,20 +1106,93 @@ html[data-theme='light'] .q-focus {
     if (all && S.completedDays.indexOf(t) < 0) { S.completedDays.push(t); }
   }
 
-  /* ---------- actions ---------- */
-  function markAll(id) {
-    var l = byId()[id]; if (!l || isDone(l)) return;
-    for (var i = l.doneParts; i < l.parts; i++) {
-      S.log.unshift({ id: uid(), lectureId: id, subject: l.subject, title: l.title, hours: l.hours / l.parts, date: today(), part: l.parts > 1 ? i + 1 : null, of: l.parts > 1 ? l.parts : null });
-    }
-    l.doneParts = l.parts; l.doneOn = today();
-    markDayIfComplete(); save(); render();
+  /* ---------- reviews ---------- */
+  function revDue() {
+    var t = today(), m = byId(), out = [];
+    S.order.forEach(function (id) {
+      var l = m[id];
+      if (l && isDone(l) && l.rev && l.rev.next && l.rev.next <= t) out.push(l);
+    });
+    return out.sort(function (a, b) { return a.rev.next < b.rev.next ? -1 : 1; });
   }
-  function markPart(id) {
-    var l = byId()[id]; if (!l || isDone(l)) return;
-    l.doneParts = Math.min(l.parts, l.doneParts + 1);
-    if (isDone(l)) l.doneOn = today();
-    S.log.unshift({ id: uid(), lectureId: id, subject: l.subject, title: l.title, hours: l.hours / l.parts, date: today(), part: l.parts > 1 ? l.doneParts : null, of: l.parts > 1 ? l.parts : null });
+  function revUpcoming(days) {
+    var t = today(), lim = addDays(t, days || 14), m = byId(), out = [];
+    S.order.forEach(function (id) {
+      var l = m[id];
+      if (l && isDone(l) && l.rev && l.rev.next && l.rev.next > t && l.rev.next <= lim) out.push(l);
+    });
+    return out.sort(function (a, b) { return a.rev.next < b.rev.next ? -1 : 1; });
+  }
+  function revFinished() {
+    var m = byId(), out = [];
+    S.order.forEach(function (id) {
+      var l = m[id];
+      if (l && isDone(l) && (!l.rev || !l.rev.next)) out.push(l);
+    });
+    return out;
+  }
+  function revLabel(l) {
+    var nb = l.rev && l.rev.next;
+    if (!nb) return '';
+    var t = today();
+    if (nb === t) return 'مستحقة النهاردة';
+    if (nb < t) return 'متأخرة من ' + fmtDate(nb);
+    if (nb === addDays(t, 1)) return 'بكرة';
+    var d = Math.round((parse(nb) - parse(t)) / 86400000);
+    if (d <= 10) return 'بعد ' + numWord(d, 'يوم', 'يومين', 'أيام', 'يوم');
+    return fmtDate(nb);
+  }
+  function rateReview(id, kind) {
+    var l = byId()[id];
+    if (!l || !l.rev) return '';
+    var t = today(), msg = '';
+    if (kind === 'good') {
+      var g = l.rev.hist.filter(function (h) { return h.rating === 'good'; }).length;
+      if (g >= 1) { l.rev.next = null; msg = 'تمام، المراجعات خلصت على المحاضرة دي'; }
+      else { l.rev.next = addDays(t, 10); msg = 'تمام، المراجعة الجاية بعد 10 أيام'; }
+    } else if (kind === 'need') {
+      l.rev.next = addDays(t, 3);
+      msg = 'ماشي، هنراجعها تاني بعد 3 أيام';
+    } else {
+      l.rev.next = addDays(t, 1);
+      msg = 'مش مشكلة، نراجعها بكرة تاني';
+    }
+    l.rev.hist.push({ date: t, rating: kind });
+    save();
+    return msg;
+  }
+  function revCount(from, to) {
+    var n = 0;
+    S.lectures.forEach(function (l) {
+      (l.rev && l.rev.hist ? l.rev.hist : []).forEach(function (h) {
+        if ((!from || h.date >= from) && (!to || h.date <= to)) n++;
+      });
+    });
+    return n;
+  }
+
+  /* ---------- actions on data ---------- */
+  function setStage(id, st, on) {
+    var l = byId()[id];
+    if (!l || !l.st) return;
+    var was = !!l.st[st];
+    if (was === !!on) return;
+    l.st[st] = !!on;
+    var t = today(), label = labelOf(STG, st);
+    if (on) {
+      S.log.unshift({ id: uid(), lectureId: id, subject: l.subject, title: l.title, hours: stageHours(l), date: t, stage: label });
+      if (isDone(l)) {
+        l.doneOn = t;
+        if (!l.rev) l.rev = { next: null, hist: [] };
+        if (!l.rev.next) l.rev.next = addDays(t, 3);
+      }
+    } else {
+      for (var i = 0; i < S.log.length; i++) {
+        var e = S.log[i];
+        if (e.lectureId === id && e.stage === label) { S.log.splice(i, 1); break; }
+      }
+      if (!isDone(l)) { l.doneOn = null; if (l.rev) l.rev.next = null; }
+    }
     markDayIfComplete(); save(); render();
   }
   function undoEntry(eid) {
@@ -802,17 +1200,18 @@ html[data-theme='light'] .q-focus {
     S.log.forEach(function (x) { if (x.id === eid) e = x; });
     if (!e) return;
     var l = byId()[e.lectureId];
-    if (l) { l.doneParts = Math.max(0, l.doneParts - 1); l.doneOn = null; }
+    if (l && l.st) {
+      for (var i = STG.length - 1; i >= 0; i--) {
+        if (l.st[STG[i][0]]) { l.st[STG[i][0]] = false; break; }
+      }
+      if (!isDone(l)) { l.doneOn = null; if (l.rev) l.rev.next = null; }
+    }
     S.log = S.log.filter(function (x) { return x.id !== eid; });
     save(); render();
   }
-  function undoLecture(id) {
-    var e = null;
-    S.log.forEach(function (x) { if (!e && x.lectureId === id) e = x; });
-    if (e) undoEntry(e.id);
-  }
   function addLecture(d) {
-    var l = { id: uid(), subject: d.subject, title: d.title, hours: d.hours, parts: d.parts, doneParts: d.doneParts, doneOn: d.doneParts >= d.parts ? today() : null };
+    var l = { id: uid(), subject: d.subject, title: d.title, hours: d.hours, st: { sh: !!d.st.sh, hw: !!d.st.hw, rv: !!d.st.rv }, doneOn: null, rev: { next: null, hist: [] } };
+    if (isDone(l)) { l.doneOn = today(); l.rev.next = addDays(today(), 3); }
     S.lectures.push(l); S.order.push(l.id);
     var m = byId(), t = today();
     var started = (S.day && S.day.date === t ? S.day.items : []).some(function (id) { return m[id] && isDone(m[id]); });
@@ -849,7 +1248,6 @@ html[data-theme='light'] .q-focus {
   }
   function addManual(h) { var t = today(); S.manual[t] = Math.round(((S.manual[t] || 0) + h) * 100) / 100; save(); render(); }
   function clearManual() { S.manual[today()] = 0; save(); render(); }
-
   /* timer */
   var QP = {
     replay: '<path d="M4 12a8 8 0 1 0 3.1-6.3M4 4v5h5"/>',
@@ -872,11 +1270,19 @@ html[data-theme='light'] .q-focus {
     if (h >= 3 && h <= 10) return h + ' ساعات';
     return h + ' ساعة';
   }
+  function spanLabel(sec) {
+    var m = Math.round(sec / 60);
+    if (m <= 120) return minLabel(sec);
+    var h = Math.floor(m / 60), r = m % 60;
+    var hs = h === 2 ? 'ساعتين' : h + ' ساعة';
+    if (!r) return hs;
+    return hs + ' و' + (r === 1 ? 'دقيقة' : r === 2 ? 'دقيقتين' : r + ' دقيقة');
+  }
   function timerLine() {
     var t = S.timer;
     if (t.mode !== 'session') return 'ساعة إيقاف · النهاردة ' + clock(timerToday());
-    if (t.phase === 'work') return 'شغل ' + minLabel(t.work) + ' · الجولة ' + (t.round || 1);
-    return 'راحة ' + minLabel(t.brk);
+    if (t.phase === 'work') return 'شغل ' + spanLabel(t.work) + ' · ' + workLabel(t);
+    return 'راحة ' + spanLabel(t.brk);
   }
   function bankPartial() {
     var t = S.timer, run = runSec();
@@ -912,6 +1318,10 @@ html[data-theme='light'] .q-focus {
       t.base = 0; t.phaseBase = 0; t.running = false; t.startedAt = null; t.logged = 0;
     }
     t.phase = 'work'; t.round = 1; t.notice = '';
+    if (t.chunks && t.chunks.length) {
+      t.work = t.chunks[0] * 60;
+      t.brk = (t.chunks.length > 1 ? CHUNK_BRK_MIN : breakFor(t.chunks[0])) * 60;
+    }
     if (was) { t.running = true; t.startedAt = Date.now(); }
     save(); render();
   }
@@ -925,10 +1335,20 @@ html[data-theme='light'] .q-focus {
       t.base = (t.date === today() ? t.base : 0) + t.work; t.date = today();
       t.round = (t.round || 1) + 1;
       t.phaseBase = 0;
+      if (t.chunks && t.chunks.length > 1 && t.round <= t.chunks.length) {
+        t.work = t.chunks[t.round - 1] * 60;
+        t.brk = (t.round < t.chunks.length ? CHUNK_BRK_MIN : breakFor(t.chunks[t.round - 1])) * 60;
+      }
       if (over >= t.brk) { t.phase = 'work'; t.running = false; t.startedAt = null; t.notice = 'breakDone'; }
       else { t.phase = 'break'; t.running = true; t.startedAt = Date.now(); t.notice = 'workDone'; }
     } else {
-      t.phase = 'work'; t.phaseBase = 0; t.running = false; t.startedAt = null; t.notice = 'breakDone';
+      if (t.chunks && t.chunks.length > 1 && t.round <= t.chunks.length) {
+        t.phase = 'work'; t.phaseBase = 0; t.notice = '';
+        t.running = true; t.startedAt = Date.now();
+      } else {
+        t.phase = 'work'; t.phaseBase = 0; t.running = false; t.startedAt = null; t.notice = 'breakDone';
+        t.chunks = [];
+      }
     }
     save(); render();
   }
@@ -943,27 +1363,62 @@ html[data-theme='light'] .q-focus {
     var t = S.timer;
     if (t.mode === m) return;
     bankPartial();
-    t.mode = m; t.phase = 'work'; t.round = 1; t.notice = ''; t.fs = false; t.lectureId = ''; t.pickSkipped = false; t.logged = 0;
+    t.mode = m; t.phase = 'work'; t.round = 1; t.notice = ''; t.fs = false; t.lectureId = ''; t.pickSkipped = false; t.logged = 0; t.chunks = []; t.total = 0;
     save(); render();
   }
   function timerPreset(p) {
     var t = S.timer, map = { '25-5': [1500, 300], '50-10': [3000, 600], '120-20': [7200, 1200] };
     bankPartial();
-    t.mode = 'session'; t.preset = p; t.lectureId = ''; t.pickSkipped = false;
+    t.mode = 'session'; t.preset = p; t.lectureId = ''; t.pickSkipped = false; t.chunks = []; t.total = 0;
     if (map[p]) { t.work = map[p][0]; t.brk = map[p][1]; }
     t.phase = 'work'; t.round = 1; t.notice = '';
     save(); render();
   }
+  function breakFor(workMin) {
+    return Math.max(5, Math.min(30, Math.round(workMin * 0.2)));
+  }
+  function splitChunks(total) {
+    if (total <= 120) return [total];
+    var n = Math.ceil(total / CHUNK_MIN), out = [], i;
+    for (i = 0; i < n; i++) out.push(CHUNK_MIN);
+    out[n - 1] = total - CHUNK_MIN * (n - 1);
+    if (n > 1 && out[n - 1] < 10) { out[n - 2] += out[n - 1]; out.pop(); }
+    return out;
+  }
+  function applySplit(t, split) {
+    var total = t.total || Math.round(t.work / 60);
+    if (!(total >= 1)) return;
+    bankPartial();
+    if (split && total > SPLIT_ASK_MIN) {
+      t.chunks = splitChunks(total);
+      t.work = t.chunks[0] * 60;
+      t.brk = (t.chunks.length > 1 ? CHUNK_BRK_MIN : breakFor(t.chunks[0])) * 60;
+    } else {
+      t.chunks = [];
+      t.work = total * 60;
+      t.brk = breakFor(total) * 60;
+    }
+    t.total = total;
+    t.phase = 'work'; t.phaseBase = 0; t.round = 1; t.notice = '';
+    t.running = false; t.startedAt = null; t.logged = 0;
+    save(); render();
+  }
+  function workLabel(t) {
+    if (t.chunks && t.chunks.length > 1) return 'جزء ' + (t.round || 1) + ' من ' + t.chunks.length;
+    return 'جولة ' + (t.round || 1);
+  }
   function timerCustom() {
     var t = S.timer;
-    var wi = document.getElementById('tw'), bi = document.getElementById('tb');
+    var wi = document.getElementById('tw');
     var w = Math.round(Number(String((wi && wi.value) || '').replace(',', '.')));
-    var b = Math.round(Number(String((bi && bi.value) || '').replace(',', '.')));
-    if (!isFinite(w) || w < 1 || w > 600) { alertMsg('دقايق الشغل من ١ لـ ٦٠٠'); return; }
-    if (!isFinite(b) || b < 1 || b > 120) { alertMsg('دقايق الراحة من ١ لـ ١٢٠'); return; }
+    if (!isFinite(w) || w < 1) { alertMsg('اكتب مدة أكبر من صفر بالدقايق'); return; }
+    if (w > MAX_CUSTOM_MIN) { alertMsg('أقصى مدة ' + MAX_CUSTOM_MIN + ' دقيقة، قلّل المدة'); return; }
     bankPartial();
-    t.mode = 'session'; t.preset = 'custom'; t.work = w * 60; t.brk = b * 60; t.lectureId = ''; t.pickSkipped = false;
-    t.phase = 'work'; t.round = 1; t.notice = '';
+    t.mode = 'session'; t.preset = 'custom'; t.total = w; t.chunks = [];
+    t.work = w * 60;
+    t.brk = breakFor(w) * 60;
+    t.lectureId = ''; t.pickSkipped = false;
+    t.phase = 'work'; t.round = 1; t.notice = ''; t.running = false; t.startedAt = null; t.phaseBase = 0;
     save(); render();
   }
   function timerFullscreen(on) { S.timer.fs = !!on; save(); render(); }
@@ -1001,8 +1456,9 @@ html[data-theme='light'] .q-focus {
     if (S.timer.fs) renderFocus();
   }
 
+
   /* ---------- views ---------- */
-  var editId = null, addDone = 0, confirmReset = false, importMsg = '', gateName = '';
+  var editId = null, confirmReset = false, importMsg = '', gateName = '', menuOpen = false, calMonth = '', calSel = '';
 
   function subjectIcon(sub) {
     if (sub === 'كيمياء') return '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4A1.5 1.5 0 0 0 19.5 19L14 9V3"/>';
@@ -1021,6 +1477,7 @@ html[data-theme='light'] .q-focus {
   var P = {
     home: '<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
     book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/>',
+    chart: '<path d="M4 19V11M10 19V5M16 19v-5M20 19H3"/>',
     clock: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4.6V12l3.4 2"/>',
     user: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0"/>',
     check: '<path d="M4 12.5 9.5 18 20 6.5"/>',
@@ -1029,7 +1486,10 @@ html[data-theme='light'] .q-focus {
     plus: '<path d="M12 5v14M5 12h14"/>',
     cal: '<path d="M5 6h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm3-3v4m8-4v4M4 11h16"/>',
     bell: '<path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16zM10 21a2 2 0 0 0 4 0"/>',
-    hour: '<path d="M7 3h10M7 21h10M8 3v3.5c0 2 4 4 4 5.5 0-1.5 4-3.5 4-5.5V3M8 21v-3.5c0-2 4-4 4-5.5 0 1.5 4 3.5 4 5.5V21"/>'
+    hour: '<path d="M7 3h10M7 21h10M8 3v3.5c0 2 4 4 4 5.5 0-1.5 4-3.5 4-5.5V3M8 21v-3.5c0-2 4-4 4-5.5 0 1.5 4 3.5 4 5.5V21"/>',
+    spark: '<path d="M12 3v2m0 14v2M5 12H3m18 0h-2M6.3 6.3 4.9 4.9m14.2 1.4 1.4-1.4M6.3 17.7l-1.4 1.4m14.2-1.4 1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    back: '<path d="M14.5 5 8 12l6.5 7"/>'
   };
 
   function greeting() {
@@ -1038,10 +1498,12 @@ html[data-theme='light'] .q-focus {
     var who = S.name ? ' يا ' + esc(S.name) : '';
     return '<div class="q-greet"><h1 class="q-greet-title">' + hello + who + '</h1><p class="q-greet-sub">كمل و متياسش.. أنت قدها</p></div>';
   }
-
   function credit() {
     var cap = '<svg width="15" height="13" viewBox="0 0 40 34" aria-hidden="true"><path d="M20 3 38 11 20 19 2 11z" fill="currentColor"/><path d="M9 15v7c0 3 5 5 11 5s11-2 11-5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
     return '<div class="q-credit">' + cap + '<span>قدها · من عمل أحمد</span></div>';
+  }
+  function backBtn() {
+    return '<button type="button" class="q-back" data-go="home">' + ic(P.back, 16) + ' الرئيسية</button>';
   }
 
   function gateView() {
@@ -1064,46 +1526,165 @@ html[data-theme='light'] .q-focus {
   }
 
   function goalCard() {
-    var t = totals(), spent = spentToday();
+    var spent = spentToday();
     var pct = S.hoursPerDay > 0 ? Math.min(100, (spent / S.hoursPerDay) * 100) : 0;
     var r = 42, c = 2 * Math.PI * r;
     return '<section class="q-card q-goal">' +
       '<div class="q-goal-main">' +
-        '<div class="q-goal-head">' + ic(P.clock, 18) + '<span>الهدف اليومي</span></div>' +
-        '<div class="q-goal-hours">' + num(S.hoursPerDay) + ' <span>ساعة</span></div>' +
+        '<div class="q-goal-head">' + ic(P.clock, 18) + '<span>هدف اليوم</span></div>' +
+        '<div class="q-goal-hours">' + num(spent) + ' <span>من ' + hoursLabel(S.hoursPerDay) + '</span></div>' +
         '<div class="q-bar"><div class="q-bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
-        '<div class="q-goal-foot"><span data-spent>' + num(spent) + '</span> من ' + num(S.hoursPerDay) + ' ساعة</div>' +
-        '<div class="q-goal-left">فاضل عليك ' + num(t.left) + ' ساعة في المحاضرات</div>' +
+        '<div class="q-goal-left">فاضل عليك ' + num(totals().left) + ' ساعة في المحاضرات</div>' +
       '</div>' +
       '<div class="q-ring"><svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">' +
         '<circle cx="56" cy="56" r="' + r + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/>' +
-        '<circle cx="56" cy="56" r="' + r + '" fill="none" stroke="var(--q-blue)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 56 56)"/>' +
+        (pct > 0 ? '<circle cx="56" cy="56" r="' + r + '" fill="none" stroke="var(--q-blue)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 56 56)"/>' : '') +
       '</svg><span class="q-ring-num">' + Math.round(pct) + '%</span></div>' +
     '</section>';
   }
 
-  function taskCard(l) {
-    var done = isDone(l), split = l.parts > 1;
-    var meta = done ? 'خلصتها' : split ? 'فاضل ' + hoursLabel(leftOf(l)) + ' · جزء ' + (l.doneParts + 1) + ' من ' + l.parts : hoursLabel(l.hours);
-    var std = studiedOf(l.id);
-    if (std > 0) meta += ' · ذاكرت ' + hoursLabel(std);
-    return '<div class="q-task' + (done ? ' is-done' : '') + '">' +
-      '<div class="q-task-side"><span class="q-task-icon">' + ic(subjectIcon(l.subject), 22) + '</span></div>' +
-      '<div class="q-task-body"><div class="q-task-title">' + esc(l.title) + '</div>' +
-        '<div class="q-task-meta">' + ic(P.clock, 14) + esc(meta) + '</div>' +
-        (!done && split ? '<button type="button" class="q-link-btn" data-act="part" data-id="' + l.id + '">خلصت جزء</button>' : '') +
-      '</div>' +
-      '<div class="q-task-action">' + (done
-        ? '<button type="button" class="q-pill is-ghost" data-act="undolecture" data-id="' + l.id + '">رجّع</button>'
-        : '<button type="button" class="q-pill" data-act="done" data-id="' + l.id + '">' + ic(P.check, 16) + ' خلصت</button>') +
+  function stageChips(l, live) {
+    var tag = live ? 'button' : 'span';
+    var open = live ? '<' + tag + ' type="button"' : '<' + tag;
+    return '<div class="q-stages">' + STG.map(function (s) {
+      var on = !!(l.st && l.st[s[0]]);
+      return open + ' class="q-st' + (on ? ' is-on' : '') + '"' +
+        (live ? ' data-act="stage" data-id="' + l.id + '" data-st="' + s[0] + '"' : '') + '>' +
+        (on ? ic(P.check, 11) : '') + s[1] + '</' + tag + '>';
+    }).join('') + '</div>';
+  }
+
+  function lecCard(l, mode) {
+    var n = stgCount(l), done = isDone(l), pct = Math.round(n / 3 * 100);
+    var sub = esc(l.subject) + ' · ';
+    if (done) {
+      var nb = l.rev && l.rev.next;
+      if (!nb) sub += 'خلصتها · مفيش مراجعة جاية';
+      else if (nb < today()) sub += 'خلصتها · المراجعة متأخرة';
+      else if (nb === today()) sub += 'خلصتها · مراجعة مستحقة النهاردة';
+      else sub += 'خلصتها · المراجعة الجاية ' + revLabel(l);
+    } else {
+      sub += 'فاضل ' + hoursLabel(leftOf(l)) + ' · ' + n + ' من 3';
+    }
+    var acts = mode === 'study'
+      ? '<div class="q-lec-acts">' +
+        '<button type="button" class="q-mini" data-act="edit" data-id="' + l.id + '">تعديل</button>' +
+        '<button type="button" class="q-mini" data-act="up" data-id="' + l.id + '" aria-label="فوق">▲</button>' +
+        '<button type="button" class="q-mini" data-act="down" data-id="' + l.id + '" aria-label="تحت">▼</button></div>'
+      : '';
+    return '<div class="q-lec' + (done ? ' is-done' : '') + '">' +
+      '<span class="q-lec-ico">' + ic(subjectIcon(l.subject), 20) + '</span>' +
+      '<div class="q-lec-main">' +
+        '<div class="q-lec-title">' + esc(l.title) + '</div>' +
+        '<div class="q-lec-sub">' + sub + '</div>' +
+        stageChips(l, true) +
+        '<div class="q-prog"><i style="width:' + pct + '%"></i></div>' +
+        acts +
       '</div></div>';
+  }
+
+  /* ---------- assistant: rule-based summary of today ---------- */
+  function assistData() {
+    var m = byId(), t = today();
+    var items = (S.day && S.day.date === t ? S.day.items : []).filter(function (id) { return m[id] && !isDone(m[id]); })
+      .map(function (id) { return m[id]; });
+    var hw = items.filter(function (l) { return l.st.sh && !l.st.hw; });
+    var due = revDue();
+    var start = null;
+    if (due.length) start = { kind: 'rev', l: due[0] };
+    else if (hw.length) start = { kind: 'hw', l: hw[0] };
+    else if (items.length) start = { kind: 'lec', l: items[0] };
+    return { items: items, lecN: items.length, hwN: hw.length, due: due, start: start };
+  }
+  function pillN(n, one, two, few, many) { return numWord(n, one, two, few, many); }
+  function assistText(d) {
+    var parts = [];
+    if (d.lecN) parts.push(pillN(d.lecN, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة'));
+    if (d.hwN) parts.push(pillN(d.hwN, 'واجب واحد', 'واجبين', 'واجبات', 'واجب'));
+    if (d.due.length) parts.push(pillN(d.due.length, 'مراجعة واحدة', 'مراجعتين', 'مراجعات', 'مراجعة'));
+    if (!parts.length) {
+      return S.lectures.length
+        ? 'مفيش حاجة عليك النهاردة. خد يومك، ولو حابب تسبق شوف «الدراسة».'
+        : 'لسه مفيش محاضرات. ضيف محاضراتك وأنا أقولك تبدأ بإيه.';
+    }
+    var s = 'النهارده عليك ' + joinAr(parts) + '.';
+    if (d.start) {
+      s += ' ' + startPre(d.start) + d.start.l.title + '.';
+    }
+    return s;
+  }
+  function startPre(st) {
+    if (st.kind === 'rev') return 'ابدأ بمراجعة ';
+    if (st.kind === 'hw') return 'ابدأ بواجب ';
+    return /^ال/.test(st.l.title) ? 'ابدأ ب' : 'ابدأ بـ';
+  }
+  function assistCard() {
+    if (!subjects().length) {
+      return '<section class="q-card q-assist-main">' +
+        '<div class="q-assist-lbl"><span>مساعد قدها</span>' + ic(P.spark, 16) + '</div>' +
+        '<p class="q-assist-p">لسه محتاج تحدد موادك الأول. من «حسابي» بتكتب اسمك ونظامك وتظبط موادك، وبعدها أقولك تبدأ بإيه.</p>' +
+        '<button type="button" class="q-pill q-pill-wide" data-go="account">' + ic(P.plus, 16) + ' ضيف موادك</button></section>';
+    }
+    var d = assistData(), pills = [], btn = '';
+    if (d.lecN) pills.push(pillN(d.lecN, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة'));
+    if (d.hwN) pills.push(pillN(d.hwN, 'واجب واحد', 'واجبين', 'واجبات', 'واجب'));
+    if (d.due.length) pills.push(pillN(d.due.length, 'مراجعة واحدة', 'مراجعتين', 'مراجعات', 'مراجعة'));
+    if (!S.lectures.length) {
+      btn = '<button type="button" class="q-pill q-pill-wide" data-go="study">' + ic(P.plus, 16) + ' ضيف أول محاضرة</button>';
+    } else if (d.start) {
+      btn = '<button type="button" class="q-pill q-pill-wide" data-act="' + (d.start.kind === 'rev' ? 'review' : 'startpick') + '" data-id="' + d.start.l.id + '">' +
+        ic(P.play, 16) + ' ' + startPre(d.start) + esc(d.start.l.title) + '</button>';
+    } else {
+      btn = '<button type="button" class="q-pill is-ghost q-pill-wide" data-go="study">' + ic(P.book, 16) + ' روح للدراسة</button>';
+    }
+    return '<section class="q-card q-assist-main">' +
+      '<div class="q-assist-lbl"><span>مساعد قدها</span>' + ic(P.spark, 16) + '</div>' +
+      '<p class="q-assist-p">' + esc(assistText(d)) + '</p>' +
+      (pills.length ? '<div class="q-pills3">' + pills.map(function (x) { return '<span class="q-p3">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+      btn + '</section>';
+  }
+
+  function verseCard() {
+    return '<section class="q-card q-verse is-top">' +
+      '<div class="q-verse-text">وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ</div>' +
+      '<div class="q-verse-text">وَأَنَّ سَعْيَهُ سَوْفَ يُرَىٰ</div>' +
+      '<div class="q-verse-ref">سورة النجم · الآيتان ٣٩ و٤٠</div>' +
+      '<div class="q-verse-div"></div>' +
+      '<p class="q-nudge">' + NUDGES[dayIndex() % NUDGES.length] + '</p>' +
+    '</section>';
+  }
+
+  function viewHome() {
+    var m = byId(), t = today(), out = '';
+    out += verseCard() + greeting() + assistCard();
+    if (!subjects().length) return out + timerCard();
+    out += goalCard();
+    if (!S.lectures.length) return out + timerCard();
+    var old = missedLeft();
+    if (old.length) {
+      out += '<section class="q-card q-missed"><div class="q-sec-title"><span>فاتك يوم</span>' + ic(P.bell, 20) + '</div>' +
+        '<p class="q-missed-text">في ' + numWord(old.length, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة') + ' من ' + fmtDate(S.day.date) + ' لسه مخلصتهاش. تعوّضها النهاردة ولا نزحلقها؟</p>' +
+        '<div class="q-missed-btns"><button type="button" class="q-pill" data-act="makeup">تعوّض النهاردة</button>' +
+        '<button type="button" class="q-pill is-ghost" data-act="slide">نزحلق الباقي</button></div></section>';
+    }
+    var items = (S.day && S.day.date === t ? S.day.items : []).filter(function (id) { return m[id]; });
+    var leftItems = items.filter(function (id) { return !isDone(m[id]); });
+    out += '<section class="q-sec"><div class="q-sec-title"><span>محاضرات النهاردة</span>' + ic(P.cal, 20) + '</div>';
+    if (!items.length) out += '<p class="q-empty">مفيش حاجة متخططة النهاردة.</p>';
+    else out += items.map(function (id) { return lecCard(m[id], 'home'); }).join('');
+    if (items.length && !leftItems.length) out += '<p class="q-closing">كده خلصت النهاردة، خد ساعة لنفسك.</p>';
+    out += '</section>';
+    out += timerCard() + quickEntry();
+    var st = streak();
+    if (st > 0) out += '<p class="q-streak">🔥 ' + st + (st === 1 ? ' يوم على التوالي' : ' أيام على التوالي') + '</p>';
+    return out;
   }
 
   function timerCard() {
     var t = S.timer, isSession = t.mode === 'session';
     var big = isSession ? clock(phaseLeft(t)) : clock(stopwatchSec());
     var presets = [['25-5', '25 / 5'], ['50-10', '50 / 10'], ['120-20', '120 / 20'], ['custom', 'مخصص']];
-    var out = '<section class="q-card q-timer">' +
+    var out = '<section class="q-card q-timer" id="timerCard">' +
       '<div class="q-sec-title"><span>مؤقت التركيز</span>' + ic(P.clock, 20) + '</div>' +
       '<div class="q-timer-row">' +
         '<span class="q-timer-note" data-clock-line>' + timerLine() + '</span>' +
@@ -1125,10 +1706,23 @@ html[data-theme='light'] .q-focus {
         return '<button type="button" class="q-mode' + (t.preset === p[0] ? ' is-on' : '') + '" data-act="timerpreset" data-preset="' + p[0] + '"><span class="q-ltr">' + p[1] + '</span></button>';
       }).join('') + '</div>';
       if (t.preset === 'custom') {
+        var plan = t.chunks && t.chunks.length ? t.chunks : [];
+        var totalMin = t.total || (plan.length ? plan.reduce(function (a, b) { return a + b; }, 0) : Math.round(t.work / 60));
+        var split = plan.length > 1;
         out += '<div class="q-custom-row">' +
-          '<label class="q-custom-f"><span>شغل (دقيقة)</span><input class="q-input q-custom-in" id="tw" inputmode="numeric" value="' + Math.round(t.work / 60) + '"></label>' +
-          '<label class="q-custom-f"><span>راحة (دقيقة)</span><input class="q-input q-custom-in" id="tb" inputmode="numeric" value="' + Math.round(t.brk / 60) + '"></label>' +
+          '<label class="q-custom-f"><span>المدة (دقيقة)</span><input class="q-input q-custom-in" id="tw" inputmode="numeric" value="' + totalMin + '"></label>' +
           '<button type="button" class="q-pill q-custom-go" data-act="timercustom">ظبط</button></div>';
+        if (totalMin > SPLIT_ASK_MIN) {
+          out += '<p class="q-timer-hint">' + (split
+            ? 'المدة متقسمة على ' + numWord(plan.length, 'جزء واحد', 'جزأين', 'أجزاء', 'جزء') + '، كل جزء ' + CHUNK_MIN + ' دقيقة وراحة ' + CHUNK_BRK_MIN + ' دقايق بينهم.'
+            : 'المدة ' + totalMin + ' دقيقة متصلة، والراحة بعدها ' + minLabel(t.brk) + '. هتقدر ولا تحب نقسمهم؟') + '</p>' +
+            '<div class="q-modes">' +
+              '<button type="button" class="q-mode' + (!split ? ' is-on' : '') + '" data-act="tsplit" data-v="one">هقدر</button>' +
+              '<button type="button" class="q-mode' + (split ? ' is-on' : '') + '" data-act="tsplit" data-v="split">قسّمهم</button>' +
+            '</div>';
+        } else {
+          out += '<p class="q-timer-hint">الراحة بتتحسب لوحدها: ' + minLabel(t.brk) + ' بعد ' + minLabel(t.work) + ' · أقصى مدة ' + MAX_CUSTOM_MIN + ' دقيقة.</p>';
+        }
       }
       out += '<button type="button" class="q-pill is-ghost q-pill-wide" data-act="timerfs">' + ic(QP.expand, 16) + ' شاشة التركيز</button>';
     }
@@ -1184,15 +1778,6 @@ html[data-theme='light'] .q-focus {
     var d = new Date();
     return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
   }
-  function verseCard() {
-    return '<section class="q-card q-verse">' +
-      '<div class="q-verse-text">وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ</div>' +
-      '<div class="q-verse-text">وَأَنَّ سَعْيَهُ سَوْفَ يُرَىٰ</div>' +
-      '<div class="q-verse-ref">سورة النجم · الآيتان ٣٩ و٤٠</div>' +
-      '<div class="q-verse-div"></div>' +
-      '<p class="q-nudge">' + NUDGES[dayIndex() % NUDGES.length] + '</p>' +
-    '</section>';
-  }
 
   var EXAM_DATE = '2027-06-26';
   function daysToExam() { return Math.round((parse(EXAM_DATE) - parse(today())) / 86400000); }
@@ -1201,7 +1786,7 @@ html[data-theme='light'] .q-focus {
     out.forEach(function (o) { by[o.subject] = o; });
     S.lectures.forEach(function (l) {
       var o = by[l.subject]; if (!o) return;
-      o.total += l.hours; o.done += l.hours * (l.parts ? l.doneParts / l.parts : 0);
+      o.total += l.hours; o.done += l.hours * stgCount(l) / 3;
     });
     out.forEach(function (o) { o.pct = o.total > 0 ? Math.round((o.done / o.total) * 100) : 0; });
     return out;
@@ -1225,173 +1810,259 @@ html[data-theme='light'] .q-focus {
     '</section>';
   }
 
-  function dueReviews() {
-    var m = byId(), t = today(), out = [];
-    S.order.forEach(function (id) {
-      var l = m[id], keys = [];
-      if (!l || !l.doneOn) return;
-      [3, 10].forEach(function (off) {
-        var key = 'd' + off;
-        if (!(l.rev && l.rev[key]) && t >= addDays(l.doneOn, off)) keys.push({ k: key, off: off });
-      });
-      if (keys.length) out.push({ l: l, kind: keys[0].k, off: keys[0].off });
-    });
-    return out;
+  function missedLeft() {
+    if (!S.day || S.day.date === today()) return [];
+    var m = byId();
+    return S.day.items.filter(function (id) { return m[id] && !isDone(m[id]); });
   }
-  function reviewCard() {
-    var due = dueReviews().slice(1, 3);
-    if (!due.length) return '';
-    return '<section class="q-card q-rev"><div class="q-pick-top"><span>افتكر إيه؟</span>' + ic(P.clock, 16) + '</div>' +
-      due.map(function (r) {
-        return '<div class="q-rev-row"><div class="q-rev-body"><div class="q-rev-title">' + esc(r.l.title) + '</div>' +
-          '<div class="q-rev-meta">' + esc(r.l.subject) + ' · مراجعة ' + (r.off === 3 ? 'بعد ٣ أيام' : 'بعد ١٠ أيام') + '</div></div>' +
-          '<button type="button" class="q-mini q-rev-go" data-act="review" data-id="' + r.l.id + '" data-kind="' + r.kind + '">دقيقتين</button></div>';
-      }).join('') + '</section>';
-  }
-
-  function pickCard() {
-    var m = byId(), pend = [], due = dueReviews();
-    S.order.forEach(function (id) { var l = m[id]; if (l && !isDone(l)) pend.push(l); });
-    if (due.length) {
-      var r = due[0];
-      return '<section class="q-card q-pick">' +
-        '<div class="q-pick-top"><span>ابدأ بإيه؟</span>' + ic(P.play, 16) + '</div>' +
-        '<div class="q-pick-row">' +
-          '<span class="q-pick-icon">' + ic(P.clock, 22) + '</span>' +
-          '<div class="q-pick-body">' +
-            '<div class="q-pick-title">' + esc(r.l.title) + '</div>' +
-            '<div class="q-pick-why">' + esc(r.l.subject) + ' · معاد مراجعة · افتكر إيه؟</div>' +
-          '</div></div>' +
-        '<button type="button" class="q-pill q-pill-wide" data-act="review" data-id="' + r.l.id + '" data-kind="' + r.kind + '">' + ic(P.clock, 16) + ' مراجعة دقيقتين</button>' +
-      '</section>';
-    }
-    if (!pend.length) return '';
-    var best = pend[0];
-    pend.forEach(function (l) { if (leftReal(l) < leftReal(best)) best = l; });
-    return '<section class="q-card q-pick">' +
-      '<div class="q-pick-top"><span>ابدأ بإيه؟</span>' + ic(P.play, 16) + '</div>' +
-      '<div class="q-pick-row">' +
-        '<span class="q-pick-icon">' + ic(subjectIcon(best.subject), 22) + '</span>' +
-        '<div class="q-pick-body">' +
-          '<div class="q-pick-title">' + esc(best.title) + '</div>' +
-          '<div class="q-pick-why">' + esc(best.subject) + ' · أقرب واحدة تخلص · فاضل ' + hoursLabel(leftReal(best)) + '</div>' +
-        '</div></div>' +
-      '<button type="button" class="q-pill q-pill-wide" data-act="startpick" data-id="' + best.id + '">' + ic(P.play, 16) + ' ابدأ فيها</button>' +
-    '</section>';
-  }
-
-  function viewHome() {
-    var m = byId(), t = today(), out = '';
-    out += greeting() + pickCard() + reviewCard() + verseCard() + goalCard() + examCard();
-    if (!subjects().length) {
-      out += '<div class="q-card q-empty-card"><p class="q-empty">ضيف موادك الأول — انت اللي بتحدد موادك.</p>' +
-        '<button type="button" class="q-pill q-pill-wide" data-go="settings">' + ic(P.plus, 16) + ' ضيف موادك</button></div>';
-      out += timerCard();
-      return out;
-    }
-    if (!S.lectures.length) {
-      out += '<div class="q-card q-empty-card"><p class="q-empty">لسه مفيش محاضرات. ضيف محاضراتك المتراكمة والتطبيق هيوزّعها على أيام.</p>' +
-        '<button type="button" class="q-pill q-pill-wide" data-go="lectures">' + ic(P.plus, 16) + ' ضيف أول محاضرة</button></div>';
-      out += timerCard();
-      return out;
-    }
+  function alertCount() {
+    var m = byId(), t = today(), n = 0;
     var items = S.day && S.day.date === t ? S.day.items : [];
-    var left = items.filter(function (id) { return m[id] && !isDone(m[id]); });
-    var missed = S.day && S.day.date !== t && left.length > 0;
-    if (missed) {
-      out += '<section class="q-card q-missed"><div class="q-sec-title"><span>فاتك يوم</span>' + ic(P.bell, 20) + '</div>' +
-        '<p class="q-missed-text">في محاضرات من ' + fmtDate(S.day.date) + ' لسه مخلصتهاش. تعوّضها النهاردة ولا نزحلقها؟</p>' +
-        '<div class="q-missed-btns"><button type="button" class="q-pill" data-act="makeup">تعوّض النهاردة</button>' +
-        '<button type="button" class="q-pill is-ghost" data-act="slide">نزحلق الباقي</button></div></section>';
-    } else {
-      out += '<section class="q-sec"><div class="q-sec-title"><span>خطة النهاردة</span>' + ic(P.cal, 20) + '</div>';
-      if (!items.length) out += '<p class="q-empty">مفيش حاجة متخططة النهاردة.</p>';
-      else out += items.map(function (id) { return m[id] ? taskCard(m[id]) : ''; }).join('');
-      if (items.length && !left.length) out += '<p class="q-closing">كده خلصت النهاردة، خد ساعة لنفسك.</p>';
-      out += '</section>';
-    }
-    out += timerCard() + quickEntry();
-    var st = streak();
-    if (st > 0) out += '<p class="q-streak">🔥 ' + st + (st === 1 ? ' يوم على التوالي' : ' أيام على التوالي') + '</p>';
-    var pr = project();
-    if (pr.length > 1) {
-      out += '<section class="q-sec"><div class="q-sec-title"><span>باقي الأيام</span>' + ic(P.cal, 20) + '</div><div class="q-days">' +
-        pr.slice(1, 6).map(function (d) { return '<div class="q-day-row"><span>' + fmtDate(d.date) + '</span><span>' + hoursLabel(d.hours) + '</span></div>'; }).join('') +
-        (pr.length > 6 ? '<p class="q-empty">و' + (pr.length - 6) + ' أيام كمان، تخلص كله حوالي ' + fmtDate(pr[pr.length - 1].date) + '.</p>' : '') +
-        '</div></section>';
-    }
-    return out;
+    items.forEach(function (id) { if (m[id] && !isDone(m[id])) n++; });
+    n += missedLeft().length;
+    n += revDue().length;
+    return n;
   }
 
+  /* ---------- study ---------- */
   function lectureForm(initial, label) {
     var sub = initial ? initial.subject : subjects()[0];
     var title = initial ? initial.title : '';
     var hours = initial ? initial.hours : 5.5;
-    var parts = initial ? initial.parts : 1;
-    var dp = initial ? initial.doneParts : addDone;
-    var partOpts = '';
-    for (var i = 0; i <= parts; i++) {
-      var txt = i === 0 ? 'لسه مبدأتش' : i === parts ? 'خلصتها خلاص' : 'خلصت ' + i;
-      partOpts += '<button type="button" class="q-chip' + (i === dp ? ' is-on' : '') + '" data-act="partpick" data-v="' + i + '">' + txt + '</button>';
-    }
+    var st = initial ? initial.st : { sh: false, hw: false, rv: false };
     return '<div class="qaddaha-form" data-form="' + (initial ? initial.id : 'new') + '">' +
       '<div class="qaddaha-section-head"><span class="qaddaha-h3">' + label + '</span></div>' +
       '<div class="q-chips" data-field="subject">' + subjects().map(function (s) {
-        return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="subpick" data-v="' + s + '">' + s + '</button>';
+        return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="subpick" data-v="' + esc(s) + '">' + esc(s) + '</button>';
       }).join('') + '</div>' +
       '<input class="q-input q-input-full" data-field="title" placeholder="اسم المحاضرة أو الباب" value="' + esc(title) + '">' +
-      '<div class="qaddaha-row2"><input class="q-input" data-field="hours" inputmode="decimal" value="' + hours + '" aria-label="الساعات">' +
-      '<div class="q-chips" data-field="parts">' + [1, 2, 3].map(function (p) {
-        return '<button type="button" class="q-chip' + (p === parts ? ' is-on' : '') + '" data-act="partspick" data-v="' + p + '">' + (p === 1 ? 'مش مقسومة' : p + ' أجزاء') + '</button>';
-      }).join('') + '</div></div>' +
-      '<div class="q-chips" data-field="done">' + partOpts + '</div>' +
+      '<input class="q-input q-input-full" data-field="hours" inputmode="decimal" value="' + hours + '" aria-label="الساعات">' +
+      '<p class="q-note">إنت خلصت إيه فيها؟ (تقدر تسيبها فاضية)</p>' +
+      '<div class="q-chips" data-field="stages">' + STG.map(function (s) {
+        return '<button type="button" class="q-chip' + (st && st[s[0]] ? ' is-on' : '') + '" data-act="stagepick" data-v="' + s[0] + '">' + s[1] + '</button>';
+      }).join('') + '</div>' +
       '<div class="qaddaha-actions"><button type="button" class="q-pill" data-act="' + (initial ? 'save' : 'add') + '">' + (initial ? 'حفظ' : 'ضيفها') + '</button>' +
       (initial ? '<button type="button" class="q-pill is-ghost" data-act="cancel">إلغاء</button>' +
         '<button type="button" class="q-pill is-ghost" data-act="delete" data-id="' + initial.id + '">امسح</button>' : '') +
       '</div></div>';
   }
 
-  function viewLectures() {
-    var m = byId(), t = totals();
-    var out = '<section class="q-sec">';
-    out += '<div class="q-card"><div class="q-sec-title"><span>ساعات المذاكرة في اليوم</span></div>' +
-      '<input type="range" min="4" max="14" step="1" value="' + S.hoursPerDay + '" class="q-range" data-field="hoursPerDay" aria-label="ساعات المذاكرة في اليوم">' +
-      '<div class="q-goal-foot">' + num(S.hoursPerDay) + ' ساعة في اليوم · الباقي ' + hoursLabel(t.left) + '</div></div>';
+  function studyLectures() {
+    var m = byId(), out = '';
     if (!subjects().length) {
-      out += '<div class="q-card q-empty-card"><p class="q-empty">ضيف موادك الأول من تاب «حساب» عشان تقدر تضيف محاضرات.</p>' +
-        '<button type="button" class="q-pill q-pill-wide" data-go="settings">ضيف موادك</button></div>';
-    } else {
-      out += lectureForm(null, 'ضيف محاضرة');
+      return '<div class="q-card q-empty-card"><p class="q-empty">ضيف موادك الأول من «حسابي» عشان تقدر تضيف محاضرات.</p>' +
+        '<button type="button" class="q-pill q-pill-wide" data-go="account">ضيف موادك</button></div>';
     }
-    out += '<div class="q-sec-title"><span>محاضراتك</span><span class="qaddaha-day-hours">' + S.order.length + ' محاضرة</span></div>';
-    if (!S.order.length) out += '<p class="q-empty">مفيش محاضرات لسه.</p>';
-    S.order.forEach(function (id) {
-      var l = m[id]; if (!l) return;
-      if (editId === id) { out += lectureForm(l, 'تعديل'); return; }
-      var done = isDone(l);
-      var meta = done ? hoursLabel(l.hours) + ' · خلصتها' : (l.parts > 1 ? hoursLabel(l.hours) + ' على ' + l.parts + ' أجزاء · فاضل ' + hoursLabel(leftOf(l)) : hoursLabel(l.hours));
-      out += '<div class="q-task' + (done ? ' is-done' : '') + '">' +
-        '<div class="q-task-side"><span class="q-task-icon">' + ic(subjectIcon(l.subject), 22) + '</span></div>' +
-        '<div class="q-task-body"><div class="q-task-title">' + esc(l.title) + '</div><div class="q-task-meta">' + esc(meta) + '</div></div>' +
-        '<div class="q-task-action q-row-btns">' +
-          '<button type="button" class="q-mini" data-act="edit" data-id="' + id + '">تعديل</button>' +
-          '<button type="button" class="q-mini" data-act="up" data-id="' + id + '" aria-label="فوق">▲</button>' +
-          '<button type="button" class="q-mini" data-act="down" data-id="' + id + '" aria-label="تحت">▼</button>' +
-        '</div></div>';
-    });
-    out += '</section>';
+    if (editId && m[editId]) out += lectureForm(m[editId], 'تعديل المحاضرة');
+    else if (S.addOpen) out += lectureForm(null, 'محاضرة جديدة');
+    else out += '<button type="button" class="q-add-btn" data-act="addopen">' + ic(P.plus, 15) + ' إضافة محاضرة</button>';
+    if (!S.order.length) {
+      out += '<div class="q-card q-empty-card"><p class="q-empty">لسه مفيش محاضرات. ضيف محاضراتك المتراكمة وأنا أوزّعها على أيام.</p></div>';
+      return out;
+    }
+    out += S.order.map(function (id) {
+      var l = m[id];
+      if (!l || editId === id) return '';
+      return lecCard(l, 'study');
+    }).join('');
+    var st = subjectStats().filter(function (o) { return o.total > 0; }).sort(function (a, b) { return a.pct - b.pct; });
+    if (st.length) {
+      var w = st[0];
+      out += '<section class="q-card q-assist"><div class="q-assist-lbl"><span>مساعد قدها</span>' + ic(P.spark, 16) + '</div>' +
+        '<p class="q-assist-p-sm">أكتر مادة محتاجة شغل: ' + esc(w.subject) + ' — خلصت ' + w.pct + '% منها. الباقي ' + hoursLabel(Math.max(0, w.total - w.done)) + '.</p></section>';
+    }
     return out;
   }
 
+  function studySubjects() {
+    var out = '<div class="q-card"><div class="q-sec-title"><span>ساعات المذاكرة في اليوم</span></div>' +
+      '<input type="range" min="4" max="14" step="1" value="' + S.hoursPerDay + '" class="q-range" data-field="hoursPerDay" aria-label="ساعات المذاكرة في اليوم">' +
+      '<div class="q-goal-foot">' + num(S.hoursPerDay) + ' ساعة في اليوم · الباقي ' + hoursLabel(totals().left) + '</div></div>';
+    if (!subjects().length) {
+      return out + '<div class="q-card q-empty-card"><p class="q-empty">ضيف موادك من «حسابي».</p><button type="button" class="q-pill q-pill-wide" data-go="account">ضيف موادك</button></div>';
+    }
+    var st = subjectStats();
+    out += '<div class="q-card"><div class="q-sec-title"><span>موادك</span>' + ic(P.book, 18) + '</div>' +
+      st.map(function (o) {
+        return '<div class="q-exam-row"><span class="q-exam-name">' + esc(o.subject) + '</span>' +
+          '<span class="q-exam-bar"><span class="q-exam-fill" style="width:' + o.pct + '%"></span></span>' +
+          '<span class="q-exam-pct">' + (o.total ? o.pct + '%' : '—') + '</span></div>';
+      }).join('') +
+      '<p class="q-note">النسبة بتتحسب من مراحل المحاضرات اللي خلصتها في كل مادة.</p></div>';
+    out += '<div class="q-card"><div class="q-sec-title"><span>الباقي كله</span>' + ic(P.cal, 18) + '</div>' +
+      '<div class="q-stat3">' +
+        '<div class="q-stat3-s"><div class="q-stat3-n">' + S.order.length + '</div><div class="q-stat3-l">محاضرة</div></div>' +
+        '<div class="q-stat3-s"><div class="q-stat3-n">' + num(totals().left) + '</div><div class="q-stat3-l">ساعة فاضلة</div></div>' +
+        '<div class="q-stat3-s"><div class="q-stat3-n">' + num(S.hoursPerDay) + '</div><div class="q-stat3-l">ساعة في اليوم</div></div>' +
+      '</div>' +
+      '<p class="q-note">بالمعدل ده تخلص كله حوالي ' + (function () {
+        var pr = project();
+        return pr.length ? fmtDate(pr[pr.length - 1].date) : '—';
+      })() + '.</p></div>';
+    return out;
+  }
+
+  function revRow(l, withBtn) {
+    return '<div class="q-lec"><span class="q-lec-ico">' + ic(P.clock, 20) + '</span>' +
+      '<div class="q-lec-main"><div class="q-lec-title">' + esc(l.title) + '</div>' +
+      '<div class="q-lec-sub">' + esc(l.subject) + ' · ' + revLabel(l) + '</div></div>' +
+      (withBtn ? '<button type="button" class="q-mini" data-act="review" data-id="' + l.id + '">ابدأ</button>' : '') + '</div>';
+  }
+  function studyReviews() {
+    if (!S.lectures.length) {
+      return '<div class="q-card q-empty-card"><p class="q-empty">لسه مفيش محاضرات. لما تخلص محاضرة، المراجعة بتيجي هنا لوحدها.</p>' +
+        '<button type="button" class="q-pill q-pill-wide" data-act="addopen">' + ic(P.plus, 16) + ' ضيف أول محاضرة</button></div>';
+    }
+    var due = revDue(), up = revUpcoming(14), fin = revFinished();
+    var out = '<section class="q-sec"><div class="q-sec-title"><span>مستحقة النهاردة</span>' + ic(P.clock, 20) + '</div>';
+    out += due.length ? due.map(function (l) { return revRow(l, true); }).join('') : '<p class="q-empty">مفيش مراجعات مستحقة النهاردة.</p>';
+    out += '</section>';
+    if (up.length) {
+      out += '<section class="q-sec"><div class="q-sec-title"><span>جاية في الأسبوعين الجايين</span>' + ic(P.cal, 20) + '</div>' +
+        up.slice(0, 8).map(function (l) { return revRow(l, false); }).join('') + '</section>';
+    }
+    if (fin.length) {
+      out += '<section class="q-sec"><div class="q-sec-title"><span>خلصت مراجعاتها</span>' + ic(P.check, 20) + '</div>' +
+        '<div class="q-card"><p class="q-note">' + fin.length + ' محاضرة خلصت مراجعاتها: ' +
+        fin.slice(0, 6).map(function (l) { return esc(l.title); }).join('، ') + (fin.length > 6 ? ' وكمان ' + (fin.length - 6) : '') + '.</p></div></section>';
+    }
+    return out;
+  }
+
+  function viewStudy() {
+    var segs = [['lec', 'محاضراتي'], ['sub', 'المواد'], ['rev', 'المراجعة']];
+    var out = '<div class="q-segs">' + segs.map(function (s) {
+      return '<button type="button" class="q-seg' + (S.studySeg === s[0] ? ' is-on' : '') + '" data-act="seg" data-v="' + s[0] + '">' + s[1] + '</button>';
+    }).join('') + '</div>';
+    if (S.studySeg === 'sub') out += studySubjects();
+    else if (S.studySeg === 'rev') out += studyReviews();
+    else out += studyLectures();
+    return out;
+  }
+
+  /* ---------- performance ---------- */
+  function rangeHours(from, to) {
+    var h = 0, d = from, guard = 0;
+    while (d <= to && guard < 400) { h += hoursOn(d); d = addDays(d, 1); guard++; }
+    return Math.round(h * 100) / 100;
+  }
+  function perfRange(seg) {
+    var t = today();
+    if (seg === 'week') return { from: addDays(t, -6), to: t, prevFrom: addDays(t, -13), prevTo: addDays(t, -7) };
+    if (seg === 'month') return { from: addDays(t, -27), to: t, prevFrom: addDays(t, -55), prevTo: addDays(t, -28) };
+    var dates = [];
+    S.log.forEach(function (e) { if (e.date) dates.push(e.date); });
+    Object.keys(S.manual).forEach(function (d) { if (S.manual[d]) dates.push(d); });
+    S.lectures.forEach(function (l) { if (l.doneOn) dates.push(l.doneOn); });
+    dates.sort();
+    var from = dates.length ? dates[0] : t;
+    var len = Math.max(1, Math.round((parse(t) - parse(from)) / 86400000) + 1);
+    return { from: from, to: t, prevFrom: addDays(from, -len), prevTo: addDays(from, -1), len: len };
+  }
+  function chartData(seg) {
+    var t = today(), out = [], i;
+    if (seg === 'week') {
+      for (i = 6; i >= 0; i--) { var d = addDays(t, -i); out.push({ l: WD_SHORT[parse(d).getDay()], h: hoursOn(d) }); }
+    } else if (seg === 'month') {
+      for (i = 3; i >= 0; i--) {
+        var to = addDays(t, -7 * i), from = addDays(to, -6);
+        out.push({ l: String(parse(from).getDate()), h: rangeHours(from, to) });
+      }
+    } else {
+      var r = perfRange('all'), end = parse(t);
+      var cur = new Date(parse(r.from).getFullYear(), parse(r.from).getMonth(), 1), months = [];
+      while (cur <= end && months.length < 12) { months.push(new Date(cur.getFullYear(), cur.getMonth(), 1)); cur.setMonth(cur.getMonth() + 1); }
+      months = months.slice(-6);
+      months.forEach(function (m0) {
+        var mEnd = new Date(m0.getFullYear(), m0.getMonth() + 1, 0);
+        var f = iso(m0), to2 = iso(mEnd > end ? end : mEnd);
+        out.push({ l: MO[m0.getMonth()].slice(0, 4), h: rangeHours(f, to2) });
+      });
+    }
+    return out;
+  }
+  function avgShameel() {
+    var list = S.shameel || [];
+    if (!list.length) return null;
+    var sum = 0, n = 0;
+    list.forEach(function (e) { if (e.total > 0) { sum += e.score / e.total * 100; n++; } });
+    return n ? Math.round(sum / n) : null;
+  }
+  function viewPerf() {
+    var segs = [['week', 'أسبوع'], ['month', 'شهر'], ['all', 'الكل']];
+    var out = '<div class="q-segs">' + segs.map(function (s) {
+      return '<button type="button" class="q-seg' + (S.perfSeg === s[0] ? ' is-on' : '') + '" data-act="pseg" data-v="' + s[0] + '">' + s[1] + '</button>';
+    }).join('') + '</div>';
+    var r = perfRange(S.perfSeg), bars = chartData(S.perfSeg);
+    var total = Math.round(bars.reduce(function (a, b) { return a + b.h; }, 0) * 100) / 100;
+    var prev = rangeHours(r.prevFrom, r.prevTo);
+    var max = Math.max.apply(null, bars.map(function (b) { return b.h; }).concat([1]));
+    var delta = prev > 0 ? Math.round((total - prev) / prev * 100) : null;
+    out += '<div class="q-card">' +
+      '<div class="q-sec-title"><span>ساعات المذاكرة</span>' +
+        (delta === null ? '' : '<span class="' + (delta >= 0 ? 'q-up' : 'q-down') + '">' + (delta >= 0 ? '+' : '') + delta + '%</span>') +
+      '</div>' +
+      '<div class="q-goal-hours">' + num(total) + ' <span>ساعة</span></div>' +
+      '<div class="q-chart">' + bars.map(function (b) {
+        var pct = Math.max(3, Math.round(b.h / max * 100));
+        return '<span class="q-chart-c"><i class="q-chart-b' + (b.h ? '' : ' is-zero') + '" style="height:' + (b.h ? pct : 3) + '%"></i><span class="q-chart-l">' + esc(b.l) + '</span></span>';
+      }).join('') + '</div>' +
+      '<p class="q-note">' + (S.perfSeg === 'week' ? 'آخر ٧ أيام' : S.perfSeg === 'month' ? 'آخر ٤ أسابيع' : 'من ' + fmtDate(r.from) + ' لـ النهاردة') + '</p>' +
+    '</div>';
+    var avg = avgShameel();
+    var doneLec = S.lectures.filter(function (l) { return isDone(l); }).length;
+    var revs = revCount(r.from, r.to);
+    out += '<div class="q-card">' +
+      '<div class="q-sec-title"><span>متوسط النسبة</span><span>' + (avg === null ? '—' : avg + '%') + '</span></div>' +
+      '<div class="q-bar"><div class="q-bar-fill" style="width:' + (avg || 0) + '%"></div></div>' +
+      '<div class="q-stat3">' +
+        '<div class="q-stat3-s"><div class="q-stat3-n">' + doneLec + '</div><div class="q-stat3-l">محاضرات خلصت</div></div>' +
+        '<div class="q-stat3-s"><div class="q-stat3-n">' + num(total) + '</div><div class="q-stat3-l">ساعة مذاكرة</div></div>' +
+        '<div class="q-stat3-s"><div class="q-stat3-n">' + revs + '</div><div class="q-stat3-l">مراجعات</div></div>' +
+      '</div>' +
+      (avg === null ? '<p class="q-note">لسه مفيش شواملي مسجلة، فالنسبة مش محسوبة. سجّل أول نتيجة تحت.</p>' : '') +
+    '</div>';
+    out += shameelSection();
+    out += examCard();
+    out += logSection();
+    return out;
+  }
+
+  function logSection() {
+    if (!S.log.length) {
+      return '<section class="q-sec"><div class="q-sec-title"><span>سجلك</span>' + ic(P.check, 20) + '</div>' +
+        '<p class="q-empty">السجل فاضي. كل مرحلة تعلّم عليها هتتسجل هنا بتاريخها.</p></section>';
+    }
+    var groups = {}, order = [];
+    S.log.forEach(function (e) { if (!groups[e.date]) { groups[e.date] = []; order.push(e.date); } groups[e.date].push(e); });
+    order.sort(function (a, b) { return a < b ? 1 : -1; });
+    var totalH = S.log.reduce(function (s, e) { return s + e.hours; }, 0);
+    var out = '<section class="q-sec"><div class="q-sec-title"><span>سجلك</span>' + ic(P.check, 20) + '</div>' +
+      '<p class="q-empty">خلصت ' + numWord(S.log.length, 'مرحلة واحدة', 'مرحلتين', 'مراحل', 'مرحلة') + '، يعني ' + num(totalH) + ' ساعة.</p><div class="q-days">';
+    order.slice(0, 14).forEach(function (d) {
+      out += '<div class="qaddaha-day"><div class="qaddaha-day-head"><span class="qaddaha-day-date">' + fmtDate(d) + '</span>' +
+        '<span class="qaddaha-day-hours">' + hoursLabel(groups[d].reduce(function (s, e) { return s + e.hours; }, 0)) + '</span></div><ul class="qaddaha-day-items">';
+      groups[d].forEach(function (e) {
+        out += '<li class="qaddaha-hist"><span><span class="qaddaha-day-title">' + esc(e.title) + '</span>' +
+          '<span class="qaddaha-day-meta">' + esc(e.subject) + (e.stage ? ' · ' + esc(e.stage) : (e.part ? ' · جزء ' + e.part + ' من ' + e.of : '')) + ' · ' + hoursLabel(e.hours) + '</span></span>' +
+          '<button type="button" class="q-mini" data-act="undoentry" data-id="' + e.id + '">تراجع</button></li>';
+      });
+      out += '</ul></div>';
+    });
+    if (order.length > 14) out += '<p class="q-note">و' + (order.length - 14) + ' يوم كمان في السجل.</p>';
+    return out + '</div></section>';
+  }
+
+  /* ---------- shameel ---------- */
   var shmSub = null;
   function pctOf(e) { return e.total > 0 ? Math.round((e.score / e.total) * 100) + '%' : '—'; }
   function shameelSection() {
     var list = S.shameel || [], subs = subjects(), sub = (shmSub && subs.indexOf(shmSub) > -1) ? shmSub : subs[0];
-    if (!subs.length) return '<section class="q-sec q-shm"><div class="q-sec-title"><span>شواملي</span>' + ic(P.cal, 20) + '</div><div class="q-card q-empty-card"><p class="q-empty">ضيف موادك الأول عشان تسجل شواملك.</p><button type="button" class="q-pill q-pill-wide" data-go="settings">ضيف موادك</button></div></section>';
+    if (!subs.length) return '';
     var out = '<section class="q-sec q-shm"><div class="q-sec-title"><span>شواملي</span>' + ic(P.cal, 20) + '</div>' +
       '<div class="q-card q-shm-form">' +
         '<div class="q-chips">' + subs.map(function (s) {
-          return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="shmsub" data-v="' + s + '">' + s + '</button>';
+          return '<button type="button" class="q-chip' + (s === sub ? ' is-on' : '') + '" data-act="shmsub" data-v="' + esc(s) + '">' + esc(s) + '</button>';
         }).join('') + '</div>' +
         '<div class="q-shm-row">' +
           '<input class="q-input q-shm-in" id="shmScore" inputmode="decimal" placeholder="درجتك">' +
@@ -1422,55 +2093,213 @@ html[data-theme='light'] .q-focus {
     return out + '</section>';
   }
 
-  function viewHistory() {
-    if (!S.log.length) return shameelSection() + '<p class="q-empty">السجل فاضي. كل حاجة تعلّم عليها «خلصت» هتتسجل هنا بتاريخها.</p>';
-    var groups = {}, order = [];
-    S.log.forEach(function (e) { if (!groups[e.date]) { groups[e.date] = []; order.push(e.date); } groups[e.date].push(e); });
-    order.sort(function (a, b) { return a < b ? 1 : -1; });
-    var totalH = S.log.reduce(function (s, e) { return s + e.hours; }, 0);
-    var out = shameelSection() + '<section class="q-sec"><p class="q-empty">خلصت ' + S.log.length + ' حاجة، يعني ' + num(totalH) + ' ساعة.</p><div class="q-days">';
-    order.forEach(function (d) {
-      out += '<div class="qaddaha-day"><div class="qaddaha-day-head"><span class="qaddaha-day-date">' + fmtDate(d) + '</span>' +
-        '<span class="qaddaha-day-hours">' + hoursLabel(groups[d].reduce(function (s, e) { return s + e.hours; }, 0)) + '</span></div><ul class="qaddaha-day-items">';
-      groups[d].forEach(function (e) {
-        out += '<li class="qaddaha-hist"><span><span class="qaddaha-day-title">' + esc(e.title) + '</span>' +
-          '<span class="qaddaha-day-meta">' + esc(e.subject) + (e.part ? ' · جزء ' + e.part + ' من ' + e.of : '') + ' · ' + hoursLabel(e.hours) + '</span></span>' +
-          '<button type="button" class="q-mini" data-act="undoentry" data-id="' + e.id + '">تراجع</button></li>';
-      });
-      out += '</ul></div>';
-    });
-    return out + '</div></section>';
+  /* ---------- calendar ---------- */
+  function viewCalendar() {
+    var t = today();
+    var base = calMonth ? parse(calMonth + '-01') : parse(t.slice(0, 7) + '-01');
+    var y = base.getFullYear(), mo = base.getMonth();
+    var first = new Date(y, mo, 1), daysIn = new Date(y, mo + 1, 0).getDate();
+    var lead = (first.getDay() + 1) % 7;
+    var sel = calSel || t;
+    var cells = '';
+    for (var i = 0; i < lead; i++) cells += '<span class="q-cal-cell is-blank"></span>';
+    for (var d = 1; d <= daysIn; d++) {
+      var ds = y + '-' + pad(mo + 1) + '-' + pad(d);
+      var h = hoursOn(ds);
+      var cls = 'q-cal-cell' + (ds === t ? ' is-today' : '') + (ds === sel ? ' is-sel' : '') + (!h ? ' is-zero' : '');
+      cells += '<button type="button" class="' + cls + '" data-act="calday" data-v="' + ds + '">' + d + (h ? '<span class="q-cal-dot"></span>' : '') + '</button>';
+    }
+    var out = backBtn();
+    out += '<div class="q-card">' +
+      '<div class="q-cal-head">' +
+        '<button type="button" class="q-mini" data-act="calmo" data-v="-1" aria-label="الشهر اللي فات">›</button>' +
+        '<span class="q-cal-mo">' + MO[mo] + ' ' + y + '</span>' +
+        '<button type="button" class="q-mini" data-act="calmo" data-v="1" aria-label="الشهر اللي جاي">‹</button>' +
+      '</div>' +
+      '<div class="q-cal-grid">' +
+        ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'].map(function (x) { return '<span class="q-cal-dow">' + x + '</span>'; }).join('') +
+        cells +
+      '</div>' +
+      '<p class="q-note">النقطة معناها إنك ذاكرت في اليوم ده.</p>' +
+    '</div>';
+    var hSel = hoursOn(sel);
+    var entries = S.log.filter(function (e) { return e.date === sel; });
+    out += '<section class="q-sec"><div class="q-sec-title"><span>' + fmtDate(sel) + '</span><span class="q-flag">' + num(hSel) + ' ساعة</span></div>';
+    if (!hSel && !entries.length) out += '<p class="q-empty">مفيش حاجة متسجلة في اليوم ده.</p>';
+    else {
+      if (S.manual[sel]) out += '<div class="q-day-row"><span>ساعات كتبتها بإيدك</span><span>' + hoursLabel(S.manual[sel]) + '</span></div>';
+      out += entries.map(function (e) {
+        return '<div class="q-lec"><span class="q-lec-ico">' + ic(P.check, 18) + '</span>' +
+          '<div class="q-lec-main"><div class="q-lec-title">' + esc(e.title) + '</div>' +
+          '<div class="q-lec-sub">' + esc(e.subject) + (e.stage ? ' · ' + esc(e.stage) : '') + ' · ' + hoursLabel(e.hours) + '</div></div></div>';
+      }).join('');
+    }
+    out += '</section>';
+    return out;
   }
 
+  /* ---------- weekly summary ---------- */
+  function weekStart(d) { var dt = parse(d); var off = (dt.getDay() + 1) % 7; return addDays(d, -off); }
+  function viewWeek() {
+    var t = today(), ws = weekStart(t), we = addDays(ws, 6);
+    var days = [], i;
+    for (i = 0; i < 7; i++) { var d = addDays(ws, i); days.push({ d: d, h: hoursOn(d), today: d === t }); }
+    var total = Math.round(days.reduce(function (a, b) { return a + b.h; }, 0) * 100) / 100;
+    var max = Math.max.apply(null, days.map(function (x) { return x.h; }).concat([1]));
+    var lec = S.log.filter(function (e) { return e.date >= ws && e.date <= we; }).length;
+    var revs = revCount(ws, we);
+    var best = days.slice().sort(function (a, b) { return b.h - a.h; })[0];
+    var out = backBtn();
+    out += '<div class="q-card">' +
+      '<div class="q-sec-title"><span>ملخص الأسبوع</span>' + ic(P.chart, 20) + '</div>' +
+      '<p class="q-note">من ' + fmtDate(ws) + ' لـ ' + fmtDate(we) + '</p>' +
+      '<div class="q-goal-hours">' + num(total) + ' <span>ساعة مذاكرة</span></div>' +
+      '<div class="q-chart">' + days.map(function (x) {
+        return '<span class="q-chart-c"><i class="q-chart-b' + (x.h ? '' : ' is-zero') + '" style="height:' + (x.h ? Math.max(3, Math.round(x.h / max * 100)) : 3) + '%"></i>' +
+          '<span class="q-chart-l">' + WD_SHORT[parse(x.d).getDay()] + '</span></span>';
+      }).join('') + '</div>' +
+    '</div>';
+    out += '<div class="q-card"><div class="q-stat3">' +
+      '<div class="q-stat3-s"><div class="q-stat3-n">' + lec + '</div><div class="q-stat3-l">مرحلة خلصتها</div></div>' +
+      '<div class="q-stat3-s"><div class="q-stat3-n">' + revs + '</div><div class="q-stat3-l">مراجعة</div></div>' +
+      '<div class="q-stat3-s"><div class="q-stat3-n">' + (best && best.h ? WD_SHORT[parse(best.d).getDay()] : '—') + '</div><div class="q-stat3-l">أقوى يوم</div></div>' +
+    '</div>';
+    var st = streak();
+    out += '<p class="q-note">' + (total > 0
+      ? 'ذاكرت ' + num(total) + ' ساعة الأسبوع ده، وخلصت ' + lec + ' مرحلة' + (revs ? ' و' + revs + ' مراجعة' : '') + '.'
+      : 'الأسبوع ده لسه مفيش ساعات متسجلة. ابدأ بأي محاضرة صغيرة.') +
+      (st > 0 ? ' 🔥 ' + st + ' يوم على التوالي.' : '') + '</p></div>';
+    return out;
+  }
+
+  /* ---------- how to ---------- */
+  var HOWTO = [
+    ['القائمة', 'من الزر اللي فوق: التقويم، ملخص الأسبوع، مؤقت التركيز، إزاي تستخدم قدّها، والإعدادات.'],
+    ['حسابي', 'اكتب اسمك، واختار مرحلتك وشعبتك، وهتلاقي موادك هناك.'],
+    ['الدراسة', 'ضيف كل محاضرة فاضلة عليك: المادة، اسم المحاضرة، وعدد الساعات.'],
+    ['مراحل المحاضرة', 'كل محاضرة ٣ مراحل: شرح، واجب، مراجعة. دوس على المرحلة لما تخلصها، والباقي بيتحسب لوحده.'],
+    ['مساعد قدها', 'أول ما تفتح التطبيق بيقولك النهاردة عليك إيه، ويفتحلك اللي تبدأ بيه.'],
+    ['المراجعة', 'لما تخلص محاضرة، بتجيلك مراجعة بعد ٣ أيام. قيّم نفسك: فهمت وأتقنت (بعد ١٠ أيام)، محتاج مراجعة (بعد ٣ أيام)، مفهمتش (بكرة).'],
+    ['مؤقت التركيز', 'دوس «ابدأ»، اختار بتذاكر إيه، وسيب الموبايل. فيه ساعة إيقاف وجلسات شغل وراحة.'],
+    ['أدائي', 'ساعاتك بالأسبوع والشهر، وشواملك ونسبها، وسجل كل حاجة خلصتها.'],
+    ['النسخة الاحتياطية', 'من «حسابي»: انسخها واحفظها، عشان بياناتك متضيعش لو غيّرت الموبايل.']
+  ];
+  function howToCard() {
+    return '<section class="q-card q-howto"><div class="q-sec-title"><span>إزاي تستخدم قدّها</span>' + ic(P.book, 20) + '</div>' +
+      '<ol class="q-howto-list">' + HOWTO.map(function (h, i) {
+        return '<li class="q-howto-row"><span class="q-howto-num">' + (i + 1) + '</span>' +
+          '<span class="q-howto-body"><span class="q-howto-h">' + esc(h[0]) + '</span>' +
+          '<span class="q-howto-p">' + esc(h[1]) + '</span></span></li>';
+      }).join('') + '</ol></section>';
+  }
+  function viewHowto() { return backBtn() + howToCard(); }
+
+  /* ---------- alerts ---------- */
+  function viewAlerts() {
+    var m = byId(), t = today(), out = '';
+    var items = S.day && S.day.date === t ? S.day.items : [];
+    var left = items.filter(function (id) { return m[id] && !isDone(m[id]); });
+    var old = missedLeft(), due = revDue();
+    out += '<section class="q-sec"><div class="q-sec-title"><span>تنبيهاتك</span>' + ic(P.bell, 20) + '</div>';
+    if (!S.lectures.length) {
+      out += '<div class="q-card q-empty-card"><p class="q-empty">مفيش تنبيهات لسه. ضيف محاضراتك وهتلاقي هنا اللي فاضل عليك النهاردة.</p>' +
+        '<button type="button" class="q-pill q-pill-wide" data-go="study">' + ic(P.plus, 16) + ' ضيف أول محاضرة</button></div>';
+      out += howToCard() + '</section>';
+      return out;
+    }
+    var pend = pendingIds(), leftH = sumHours(left, m) + sumHours(old, m);
+    out += '<div class="q-card"><div class="q-alert-head"><span>فاضل النهاردة</span>' +
+      '<span class="q-alert-badge">' + (left.length + old.length) + '</span></div>' +
+      '<p class="q-alert-sub">' + (left.length + old.length
+        ? 'عليك ' + hoursLabel(leftH) + ' مذاكرة في خطة النهاردة' + (pend.length ? ' · فاضل كله ' + numWord(pend.length, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة') : '')
+        : 'خلصت خطة النهاردة كلها. مفيش حاجة فاضلة عليك.') + '</p></div>';
+    if (old.length) {
+      out += '<section class="q-card q-missed"><div class="q-sec-title"><span>فاتك يوم</span>' + ic(P.bell, 20) + '</div>' +
+        '<p class="q-missed-text">في ' + numWord(old.length, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة') + ' من ' + fmtDate(S.day.date) + ' لسه مخلصتهاش. تعوّضها النهاردة ولا نزحلقها؟</p>' +
+        '<div class="q-missed-btns"><button type="button" class="q-pill" data-act="makeup">تعوّض النهاردة</button>' +
+        '<button type="button" class="q-pill is-ghost" data-act="slide">نزحلق الباقي</button></div></section>';
+      out += old.map(function (id) { return lecCard(m[id], 'home'); }).join('');
+    }
+    if (due.length) {
+      out += '<div class="q-card q-rev"><div class="q-pick-top"><span>مراجعات مستحقة</span>' + ic(P.clock, 16) + '</div>' +
+        due.slice(0, 5).map(function (l) {
+          return '<div class="q-rev-row"><div class="q-rev-body"><div class="q-rev-title">' + esc(l.title) + '</div>' +
+            '<div class="q-rev-meta">' + esc(l.subject) + ' · ' + revLabel(l) + '</div></div>' +
+            '<button type="button" class="q-mini q-rev-go" data-act="review" data-id="' + l.id + '">ابدأ</button></div>';
+        }).join('') + '</div>';
+    }
+    if (left.length) out += left.map(function (id) { return lecCard(m[id], 'home'); }).join('');
+    var bits = [], st = streak(), days = daysToExam();
+    if (S.stage === 'general' && days > 0) bits.push('فاضل ' + days + ' يوم على الامتحانات');
+    if (st > 0) bits.push('🔥 ' + st + (st === 1 ? ' يوم على التوالي' : ' أيام على التوالي'));
+    if (bits.length) out += '<p class="q-alert-foot">' + bits.join(' · ') + '</p>';
+    out += howToCard();
+    out += '</section>';
+    return out;
+  }
+
+  /* ---------- settings / account ---------- */
   function viewSettings() {
     var out = '<section class="q-sec">';
     out += '<div class="q-card"><div class="q-sec-title"><span>الشكل</span></div><div class="q-chips">' +
       [['auto', 'زي الموبايل'], ['light', 'فاتح'], ['dark', 'غامق']].map(function (o) {
         return '<button type="button" class="q-chip' + (S.theme === o[0] ? ' is-on' : '') + '" data-act="theme" data-v="' + o[0] + '">' + o[1] + '</button>';
       }).join('') + '</div></div>';
+    out += '<div class="q-card"><div class="q-sec-title"><span>ساعات المذاكرة في اليوم</span></div>' +
+      '<input type="range" min="4" max="14" step="1" value="' + S.hoursPerDay + '" class="q-range" data-field="hoursPerDay" aria-label="ساعات المذاكرة في اليوم">' +
+      '<div class="q-goal-foot">' + num(S.hoursPerDay) + ' ساعة في اليوم · الباقي ' + hoursLabel(totals().left) + '</div></div>';
+    out += '<div class="q-card q-empty-card"><p class="q-empty">اسمك ونظامك وموادك ونسخة بياناتك كلها في تاب «حسابي».</p>' +
+      '<button type="button" class="q-pill q-pill-wide is-ghost" data-go="account">' + ic(P.user, 16) + ' روح لحسابك</button></div>';
+    out += '</section>';
+    return out;
+  }
+
+  function accStat(n, l) {
+    return '<div class="q-acc-stat"><span class="q-acc-stat-num">' + n + '</span><span class="q-acc-stat-lab">' + l + '</span></div>';
+  }
+  function stageText() {
+    var s = labelOf(STAGES, S.stage) || 'من غير نظام';
+    if (S.stage === 'general' && S.track) s += ' · ' + labelOf(TRACKS, S.track);
+    return s;
+  }
+  function viewAccount() {
+    var t = totals(), st = streak(), subs = subjects(), myList = S.mySubjects || [];
+    var out = '<section class="q-sec">';
+    out += '<div class="q-card q-acc-head"><span class="q-acc-avatar">' + ic(P.user, 26) + '</span>' +
+      '<div class="q-acc-id"><div class="q-acc-name">' + esc(S.name || 'من غير اسم') + '</div>' +
+      '<div class="q-acc-sub">' + esc(stageText()) + '</div></div></div>';
     out += '<div class="q-card"><div class="q-sec-title"><span>اسمك</span>' + ic(P.user, 18) + '</div>' +
       '<div class="q-name-row"><input class="q-input" id="nameIn" maxlength="24" autocomplete="off" value="' + esc(S.name || '') + '" placeholder="اكتب اسمك">' +
       '<button type="button" class="q-pill" data-act="savename">حفظ</button></div></div>';
-    if (customSubjects()) {
-      var myList = S.mySubjects || [];
-      out += '<div class="q-card"><div class="q-sec-title"><span>موادك</span>' + ic(P.book, 18) + '</div>' +
-        '<div class="q-shm-row"><input class="q-input q-shm-in" id="mySub" maxlength="24" autocomplete="off" placeholder="اسم المادة">' +
-        '<button type="button" class="q-pill q-shm-add" data-act="addsubject">ضيف</button></div>' +
-        (myList.length
-          ? '<div class="q-chips">' + myList.map(function (n) {
-              return '<button type="button" class="q-chip is-on" data-act="delsubject" data-v="' + esc(n) + '">' + esc(n) + ' ×</button>';
-            }).join('') + '</div><p class="q-empty">دوس على المادة عشان تشيلها.</p>'
-          : '<p class="q-empty">لسه مفيش مواد. اكتب اسم المادة فوق واضغط ضيف.</p>') +
-      '</div>';
-    }
-    out += '<div class="q-card"><div class="q-sec-title"><span>نظامك</span>' + ic(P.user, 18) + '</div>' +
+    out += '<div class="q-card"><div class="q-sec-title"><span>نظامك</span></div>' +
       '<div class="q-chips">' + STAGES.map(function (o) {
         return '<button type="button" class="q-chip' + (S.stage === o[0] ? ' is-on' : '') + '" data-act="setstage" data-v="' + o[0] + '">' + o[1] + '</button>';
       }).join('') + '</div>' +
       (S.stage === 'general' ? '<div class="q-chips">' + TRACKS.map(function (o) {
         return '<button type="button" class="q-chip' + (S.track === o[0] ? ' is-on' : '') + '" data-act="settrack" data-v="' + o[0] + '">' + o[1] + '</button>';
       }).join('') + '</div>' : '') +
-      '<p class="q-empty">' + (S.stage ? esc(labelOf(STAGES, S.stage)) + (S.track ? ' · ' + esc(labelOf(TRACKS, S.track)) : '') : 'اختار نظامك عشان قايمة المواد تظبط.') + '</p></div>';
+      '<p class="q-empty">' + (S.stage ? 'قايمة المواد بتتغيّر على حسب نظامك وشعبتك.' : 'اختار نظامك عشان قايمة المواد تظبط.') + '</p></div>';
+    out += '<div class="q-card"><div class="q-sec-title"><span>موادك</span>' + ic(P.book, 18) + '</div>';
+    if (customSubjects()) {
+      out += '<div class="q-shm-row"><input class="q-input q-shm-in" id="mySub" maxlength="24" autocomplete="off" placeholder="اسم المادة">' +
+        '<button type="button" class="q-pill q-shm-add" data-act="addsubject">ضيف</button></div>' +
+        (myList.length
+          ? '<div class="q-chips">' + myList.map(function (n) {
+              return '<button type="button" class="q-chip is-on" data-act="delsubject" data-v="' + esc(n) + '">' + esc(n) + ' ×</button>';
+            }).join('') + '</div><p class="q-empty">دوس على المادة عشان تشيلها.</p>'
+          : '<p class="q-empty">لسه مفيش مواد. اكتب اسم المادة فوق واضغط ضيف.</p>');
+    } else {
+      out += '<div class="q-chips">' + subs.map(function (s) {
+        return '<span class="q-chip is-on">' + esc(s) + '</span>';
+      }).join('') + '</div><p class="q-empty">موادك جاية من نظامك وشعبتك. غيّرهم من «نظامك» فوق لو مش مظبوطين.</p>';
+    }
+    out += '</div>';
+    out += '<div class="q-card"><div class="q-sec-title"><span>بياناتك</span></div><div class="q-acc-stats">' +
+      accStat(numWord(S.lectures.length, 'محاضرة واحدة', 'محاضرتين', 'محاضرات', 'محاضرة'), 'محاضراتك') +
+      accStat(hoursLabel(t.left), 'فاضل مذاكرة') +
+      accStat(hoursLabel(t.done), 'ذاكرت') +
+      accStat(numWord(st, 'يوم واحد', 'يومين', 'أيام', 'يوم'), '🔥 على التوالي') +
+    '</div></div>';
     out += '<div class="q-card"><div class="q-sec-title"><span>نسخة احتياطية</span></div>' +
       '<p class="q-empty">بياناتك محفوظة على الجهاز ده. انسخ النص ده واحفظه، ولو غيّرت الموبايل الصقه تحت.</p>' +
       '<textarea class="qaddaha-textarea" rows="4" readonly aria-label="نسخة البيانات">' + esc(backupText()) + '</textarea>' +
@@ -1485,55 +2314,46 @@ html[data-theme='light'] .q-focus {
       '</div></section>';
     return out;
   }
+  function backupText() { return JSON.stringify({ app: 'qaddaha', v: 2, state: S }, null, 2); }
 
-  function backupText() { return JSON.stringify({ app: 'qaddaha', v: 1, state: S }, null, 2); }
-
-    var rev = { open: false, id: null, kind: '', end: 0 }, revTick = null;
-  function openReview(id, kind) {
-    rev = { open: true, id: id, kind: kind, end: Date.now() + 120000 };
-    renderReview();
-    if (revTick) clearInterval(revTick);
-    revTick = setInterval(function () {
-      if (!rev.open) return;
-      var el = document.querySelector('[data-revclock]');
-      if (!el) return;
-      var left = Math.max(0, Math.round((rev.end - Date.now()) / 1000));
-      el.textContent = left ? clock(left) : 'خلصت؟';
-    }, 500);
-  }
-  function closeReview() {
-    rev.open = false;
-    if (revTick) { clearInterval(revTick); revTick = null; }
-    renderReview();
-  }
-  function finishReview() {
-    var l = byId()[rev.id], t = today();
-    if (l && l.doneOn) {
-      if (!l.rev) l.rev = {};
-      [3, 10].forEach(function (off) {
-        var k = 'd' + off;
-        if (!l.rev[k] && t >= addDays(l.doneOn, off)) l.rev[k] = t;
-      });
-    }
-    closeReview(); save(); render();
-  }
-  function renderReview() {
-    var box = document.getElementById('review');
+  /* ---------- drawer ---------- */
+  var GEAR = '<path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.9 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 4 13.5H4a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 5.1 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H10A1.6 1.6 0 0 0 11 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/>';
+  function renderDrawer() {
+    var box = document.getElementById('drawer'), scrim = document.getElementById('scrim');
     if (!box) return;
-    box.className = 'q-focus q-review' + (rev.open ? ' is-on' : '');
-    box.setAttribute('aria-hidden', rev.open ? 'false' : 'true');
-    if (!rev.open) { box.innerHTML = ''; document.documentElement.classList.remove('q-fs-lock'); return; }
-    document.documentElement.classList.add('q-fs-lock');
-    var l = byId()[rev.id];
-    var left = Math.max(0, Math.round((rev.end - Date.now()) / 1000));
-    box.innerHTML = '<div class="q-focus-top"><span class="q-focus-label">مراجعة دقيقتين</span></div>' +
-      '<div class="q-focus-mid"><span class="q-focus-clock" data-revclock style="font-size:62px">' + clock(left) + '</span></div>' +
-      '<div class="q-focus-say"><h2 class="q-focus-head">افتكر إيه؟</h2>' +
-        '<p class="q-focus-sub">' + (l ? esc(l.title) : '') + ' — اقفل عينك وقول لنفسك أهم ٣ حاجات في المحاضرة دي، من غير ما تفتح الكتاب.</p></div>' +
-      '<div class="q-focus-btns"><button type="button" class="q-pill q-pill-wide" data-act="revdone">' + ic(P.check, 18) + ' خلصت المراجعة</button></div>' +
-      '<button type="button" class="q-focus-out" data-act="revlater">بعدين</button>';
+    box.className = 'q-drawer' + (menuOpen ? ' is-on' : '');
+    box.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
+    if (scrim) {
+      scrim.className = 'q-scrim' + (menuOpen ? ' is-on' : '');
+      scrim.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
+    }
+    if (!menuOpen) { box.innerHTML = ''; document.documentElement.classList.remove('q-menu-lock'); return; }
+    document.documentElement.classList.add('q-menu-lock');
+    var spent = spentToday(), due = revDue();
+    var pct = S.hoursPerDay > 0 ? Math.min(100, spent / S.hoursPerDay * 100) : 0;
+    var items = [
+      ['calendar', 'التقويم', P.cal],
+      ['week', 'ملخص الأسبوع', P.chart],
+      ['gotimer', 'مؤقت التركيز', P.clock],
+      ['howto', 'إزاي تستخدم قدّها', P.book],
+      ['settings', 'الإعدادات', GEAR]
+    ];
+    box.innerHTML =
+      '<div class="q-d-head"><span class="q-d-av">' + ic(P.user, 22) + '</span>' +
+        '<span><div class="q-d-name">' + esc(S.name || '') + '</div><div class="q-d-sub">' + esc(stageText()) + '</div></span></div>' +
+      items.map(function (it) {
+        var attr = it[0] === 'gotimer' ? 'data-act="gotimer"' : 'data-go="' + it[0] + '"';
+        return '<button type="button" class="q-d-item' + (S.tab === it[0] ? ' is-on' : '') + '" ' + attr + '>' + ic(it[2], 19) + '<span>' + it[1] + '</span></button>';
+      }).join('') +
+      '<div class="q-d-stat">' +
+        '<div class="q-d-row"><span>النهاردة</span><b>' + num(spent) + ' من ' + hoursLabel(S.hoursPerDay) + '</b></div>' +
+        '<div class="q-bar"><div class="q-bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+        '<div class="q-d-row"><span>المراجعات المستحقة</span><b>' + due.length + '</b></div>' +
+      '</div>' +
+      '<div class="q-d-foot">قدها · من عمل أحمد</div>';
   }
 
+  /* ---------- lecture picker sheet ---------- */
   var pickOpen = false;
   function wantsPick() {
     var t = S.timer;
@@ -1562,6 +2382,7 @@ html[data-theme='light'] .q-focus {
       '</div>';
   }
 
+  /* ---------- focus timer ---------- */
   function renderFocus() {
     var box = document.getElementById('focus');
     if (!box) return;
@@ -1586,7 +2407,7 @@ html[data-theme='light'] .q-focus {
       head = 'خد نفس.';
       sub = 'قوم اتمشى، اشرب مية، وبصّ بعيد عن الشاشة. متفتحش الموبايل.';
     }
-    var label = !isSession ? 'ساعة إيقاف' : (work ? 'وقت التركيز · جولة ' + (t.round || 1) : 'وقت الراحة');
+    var label = !isSession ? 'ساعة إيقاف' : (work ? 'وقت التركيز · ' + workLabel(t) : 'وقت الراحة');
     var msg = t.notice === 'workDone' ? 'خلصت الشغل. الراحة بتبدأ لوحدها.' : (t.notice === 'breakDone' ? 'خلصت الراحة. جاهز للجولة الجاية؟' : '');
     box.innerHTML =
       '<div class="q-focus-top"><span class="q-focus-label">' + label + '</span>' +
@@ -1612,6 +2433,42 @@ html[data-theme='light'] .q-focus {
       '<div class="q-focus-credit">قدها · من عمل أحمد</div>';
   }
 
+  /* ---------- review screen ---------- */
+  var rev = { open: false, id: null };
+  function openReview(id) {
+    rev = { open: true, id: id };
+    renderReview();
+  }
+  function closeReview() { rev.open = false; renderReview(); }
+  function renderReview() {
+    var box = document.getElementById('review');
+    if (!box) return;
+    box.className = 'q-focus q-review' + (rev.open ? ' is-on' : '');
+    box.setAttribute('aria-hidden', rev.open ? 'false' : 'true');
+    if (!rev.open) { box.innerHTML = ''; document.documentElement.classList.remove('q-fs-lock'); return; }
+    var l = byId()[rev.id];
+    if (!l) { rev.open = false; box.className = 'q-focus q-review'; box.innerHTML = ''; return; }
+    document.documentElement.classList.add('q-fs-lock');
+    var n = (l.rev && l.rev.hist ? l.rev.hist.length : 0) + 1;
+    box.innerHTML =
+      '<div class="q-focus-top"><span class="q-focus-label">مراجعة</span>' +
+        '<button type="button" class="q-focus-x" data-act="revclose" aria-label="رجوع">' + ic(QP.close, 18) + '</button></div>' +
+      '<div class="q-rev-card">' +
+        '<span class="q-rev-lab">' + (n > 1 ? 'مراجعة رقم ' + n : 'مراجعة') + '</span>' +
+        '<span class="q-rev-title">' + esc(l.title) + '</span>' +
+        '<p class="q-rev-hint">اقفل عينك وقول لنفسك أهم ٣ حاجات في المحاضرة، من غير ما تفتح الكتاب.</p>' +
+        '<span class="q-rev-q">قيّم نفسك، وعلى حسب تقييمك نحدد المراجعة الجاية</span>' +
+        '<div class="q-rate">' +
+          '<button type="button" class="is-good" data-act="revrate" data-id="' + l.id + '" data-v="good"><b>فهمت وأتقنت</b><span>بعد 10 أيام</span></button>' +
+          '<button type="button" class="is-need" data-act="revrate" data-id="' + l.id + '" data-v="need"><b>محتاج مراجعة</b><span>بعد 3 أيام</span></button>' +
+          '<button type="button" class="is-no" data-act="revrate" data-id="' + l.id + '" data-v="no"><b>مفهمتش</b><span>بكرة</span></button>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="q-focus-out" data-act="revclose">بعدين</button>';
+  }
+
+  /* ---------- render ---------- */
+  var TABS = [['home', 'الرئيسية', P.home], ['study', 'الدراسة', P.book], ['perf', 'أدائي', P.chart], ['account', 'حسابي', P.user]];
   function render() {
     dayGuard();
     var app = document.getElementById('app');
@@ -1621,23 +2478,36 @@ html[data-theme='light'] .q-focus {
       if (top) top.style.display = 'none';
       if (nav) { nav.style.display = 'none'; nav.innerHTML = ''; }
       app.innerHTML = gateView();
+      renderDrawer();
       return;
     }
     if (top) top.style.display = '';
     if (nav) nav.style.display = '';
-    if (S.tab === 'home') app.innerHTML = viewHome() + credit();
-    else if (S.tab === 'lectures') app.innerHTML = viewLectures() + credit();
-    else if (S.tab === 'history') app.innerHTML = viewHistory() + credit();
-    else app.innerHTML = viewSettings() + credit();
-    document.getElementById('nav').innerHTML = [['home', 'الرئيسية', P.home], ['lectures', 'محاضراتي', P.book], ['history', 'شواملي', P.clock], ['settings', 'حساب', P.user]].map(function (it) {
+    var map = {
+      home: viewHome, study: viewStudy, perf: viewPerf, account: viewAccount,
+      alerts: viewAlerts, settings: viewSettings, calendar: viewCalendar, week: viewWeek, howto: viewHowto
+    };
+    var fn = map[S.tab] || viewHome;
+    app.innerHTML = fn() + credit();
+    nav.innerHTML = TABS.map(function (it) {
       return '<button type="button" class="q-nav-btn' + (S.tab === it[0] ? ' is-on' : '') + '" data-go="' + it[0] + '">' + ic(it[2], 22) + '<span>' + it[1] + '</span></button>';
     }).join('');
+    var tst = document.getElementById('toast');
+    if (tst) { tst.textContent = importMsg || ''; tst.className = 'q-toast' + (importMsg ? ' is-on' : ''); }
+    var bdot = document.getElementById('bellDot');
+    if (bdot) {
+      var nAlert = alertCount();
+      bdot.textContent = nAlert > 9 ? '9+' : String(nAlert);
+      bdot.style.display = nAlert ? 'grid' : 'none';
+    }
+    renderDrawer();
     renderFocus();
     renderPick();
     renderReview();
     ensureTick();
   }
 
+  /* ---------- forms + events ---------- */
   function formEl() { return document.querySelector('[data-form]'); }
   function formValue(name) {
     var f = formEl(); if (!f) return '';
@@ -1647,35 +2517,120 @@ html[data-theme='light'] .q-focus {
     return el.value;
   }
   function readDraft() {
-    if (!formEl()) return null;
+    var f = formEl();
+    if (!f) return null;
     var hours = Number(String(formValue('hours')).replace(',', '.'));
     var title = String(formValue('title')).trim();
-    var parts = Number(formValue('parts')) || 1;
-    var dp = Number(formValue('done')) || 0;
-    if (!subjects().length) { alertMsg('ضيف موادك الأول من تاب حساب'); return null; }
+    var st = { sh: false, hw: false, rv: false };
+    var wrap = f.querySelector('[data-field="stages"]');
+    if (wrap) {
+      Array.prototype.forEach.call(wrap.querySelectorAll('.q-chip'), function (b) {
+        if (b.classList.contains('is-on')) { var v = b.getAttribute('data-v'); if (v) st[v] = true; }
+      });
+    }
+    if (!subjects().length) { alertMsg('ضيف موادك الأول من تاب حسابي'); return null; }
     if (!title) { alertMsg('اكتب اسم المحاضرة'); return null; }
     if (!isFinite(hours) || hours <= 0) { alertMsg('الساعات لازم تكون رقم أكبر من صفر'); return null; }
-    return { subject: formValue('subject') || subjects()[0], title: title, hours: Math.round(hours * 100) / 100, parts: parts, doneParts: Math.min(dp, parts) };
+    return { subject: formValue('subject') || subjects()[0], title: title.slice(0, 80), hours: Math.round(hours * 100) / 100, st: st };
   }
-  function alertMsg(t) { importMsg = t; render(); setTimeout(function () { if (importMsg === t) { importMsg = ''; render(); } }, 2500); }
+  function alertMsg(t) {
+    importMsg = t; render();
+    setTimeout(function () { if (importMsg === t) { importMsg = ''; render(); } }, 2600);
+  }
 
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-act],[data-go]');
     if (!el) return;
     var go = el.getAttribute('data-go');
-    if (go) { S.tab = go; editId = null; save(); render(); window.scrollTo(0, 0); return; }
+    if (go) {
+      S.tab = go; editId = null; S.addOpen = false; menuOpen = false; calSel = '';
+      save(); render(); window.scrollTo(0, 0); return;
+    }
     var act = el.getAttribute('data-act'), id = el.getAttribute('data-id'), v = el.getAttribute('data-v');
-    if (act === 'done') markAll(id);
-    else if (act === 'part') markPart(id);
-    else if (act === 'undolecture') undoLecture(id);
-    else if (act === 'undoentry') undoEntry(id);
+    if (act === 'menuopen') { menuOpen = true; renderDrawer(); }
+    else if (act === 'menuclose') { menuOpen = false; renderDrawer(); }
+    else if (act === 'gotimer') {
+      menuOpen = false; S.tab = 'home'; S.addOpen = false; save(); render();
+      var tc = document.getElementById('timerCard');
+      if (tc) tc.scrollIntoView({ block: 'center' });
+    }
+    else if (act === 'stage') {
+      var l0 = byId()[id];
+      if (l0 && l0.st) setStage(id, el.getAttribute('data-st'), !l0.st[el.getAttribute('data-st')]);
+    }
+    else if (act === 'review') openReview(id);
+    else if (act === 'revrate') {
+      var msg = rateReview(id, v);
+      closeReview(); render();
+      if (msg) alertMsg(msg);
+    }
+    else if (act === 'revclose') closeReview();
+    else if (act === 'startpick') { S.timer.lectureId = id; S.timer.pickSkipped = true; timerStart(); }
+    else if (act === 'seg') { S.studySeg = v; editId = null; S.addOpen = false; save(); render(); }
+    else if (act === 'pseg') { S.perfSeg = v; save(); render(); }
+    else if (act === 'addopen') { S.addOpen = true; editId = null; save(); render(); }
+    else if (act === 'edit') { editId = id; S.addOpen = false; save(); render(); }
+    else if (act === 'cancel') { editId = null; S.addOpen = false; save(); render(); }
+    else if (act === 'delete') { deleteLecture(id); editId = null; S.addOpen = false; }
+    else if (act === 'up') moveLecture(id, -1);
+    else if (act === 'down') moveLecture(id, 1);
+    else if (act === 'calday') { calSel = v; render(); }
+    else if (act === 'calmo') {
+      var b0 = calMonth ? parse(calMonth + '-01') : parse(today().slice(0, 7) + '-01');
+      b0.setMonth(b0.getMonth() + Number(v));
+      calMonth = iso(b0).slice(0, 7);
+      render();
+    }
     else if (act === 'makeup') answerMissed('makeup');
     else if (act === 'slide') answerMissed('slide');
     else if (act === 'timerstart') { if (wantsPick()) openPick(); else timerStart(); }
-    else if (act === 'startpick') { S.timer.lectureId = id; S.timer.pickSkipped = true; timerStart(); }
     else if (act === 'picklect') { S.timer.lectureId = id; S.timer.pickSkipped = true; closePick(); timerStart(); }
     else if (act === 'picknone') { S.timer.lectureId = ''; S.timer.pickSkipped = true; closePick(); timerStart(); }
     else if (act === 'pickclose') closePick();
+    else if (act === 'timerpause' || act === 'timerstop') timerPause();
+    else if (act === 'timerrestart') timerRestart();
+    else if (act === 'timerskip') skipBreak();
+    else if (act === 'timerfs') timerFullscreen(true);
+    else if (act === 'timerexit') timerFullscreen(false);
+    else if (act === 'timerpreset') timerPreset(el.getAttribute('data-preset'));
+    else if (act === 'timercustom') timerCustom();
+    else if (act === 'tsplit') applySplit(S.timer, v === 'split');
+    else if (act === 'timermode') timerMode(el.getAttribute('data-mode'));
+    else if (act === 'manual') addManual(Number(el.getAttribute('data-h')));
+    else if (act === 'manualcustom') {
+      var ci = document.getElementById('customH');
+      var n = Number(String((ci && ci.value) || '').replace(',', '.'));
+      if (n > 0) addManual(Math.round(n * 100) / 100);
+    }
+    else if (act === 'subpick') {
+      var f1 = formEl(); if (!f1) return;
+      var w1 = f1.querySelector('[data-field="subject"]');
+      Array.prototype.forEach.call(w1.querySelectorAll('.q-chip'), function (b) { b.classList.remove('is-on'); });
+      el.classList.add('is-on');
+    }
+    else if (act === 'stagepick') { el.classList.toggle('is-on'); }
+    else if (act === 'add') {
+      var d = readDraft();
+      if (d) { addLecture(d); S.addOpen = false; save(); render(); }
+    }
+    else if (act === 'save') {
+      var d2 = readDraft();
+      if (d2) {
+        var l2 = byId()[editId];
+        if (l2) {
+          var wasDone = isDone(l2);
+          l2.subject = d2.subject; l2.title = d2.title; l2.hours = d2.hours; l2.st = d2.st;
+          if (isDone(l2) && !wasDone) {
+            l2.doneOn = today();
+            if (!l2.rev) l2.rev = { next: null, hist: [] };
+            if (!l2.rev.next) l2.rev.next = addDays(today(), 3);
+          }
+          if (!isDone(l2)) { l2.doneOn = null; if (l2.rev) l2.rev.next = null; }
+          refreshPlan();
+        }
+        editId = null; S.addOpen = false; save(); render();
+      }
+    }
     else if (act === 'addsubject') {
       var mi = document.getElementById('mySub');
       var mn = String((mi && mi.value) || '').trim().replace(/\s+/g, ' ');
@@ -1707,35 +2662,7 @@ html[data-theme='light'] .q-focus {
       }
     }
     else if (act === 'shmdel') { S.shameel = S.shameel.filter(function (e) { return e.id !== id; }); save(); render(); }
-    else if (act === 'review') openReview(id, el.getAttribute('data-kind'));
-    else if (act === 'revdone') finishReview();
-    else if (act === 'revlater') closeReview();
-    else if (act === 'timerpause' || act === 'timerstop') timerPause();
-    else if (act === 'timerrestart') timerRestart();
-    else if (act === 'timerskip') skipBreak();
-    else if (act === 'timerfs') timerFullscreen(true);
-    else if (act === 'timerexit') timerFullscreen(false);
-    else if (act === 'timerpreset') timerPreset(el.getAttribute('data-preset'));
-    else if (act === 'timercustom') timerCustom();
-    else if (act === 'timermode') timerMode(el.getAttribute('data-mode'));
-    else if (act === 'manual') addManual(Number(el.getAttribute('data-h')));
-    else if (act === 'manualcustom') { var ci = document.getElementById('customH'); var n = Number(String((ci && ci.value) || '').replace(',', '.')); if (n > 0) addManual(Math.round(n * 100) / 100); }
-    else if (act === 'subpick' || act === 'partspick' || act === 'partpick') {
-      var field = act === 'subpick' ? 'subject' : act === 'partspick' ? 'parts' : 'done';
-      var f = formEl(); if (!f) return;
-      var wrap = f.querySelector('[data-field="' + field + '"]');
-      Array.prototype.forEach.call(wrap.querySelectorAll('.q-chip'), function (b) { b.classList.remove('is-on'); });
-      el.classList.add('is-on');
-    } else if (act === 'add') { var d = readDraft(); if (d) { addLecture(d); addDone = 0; } }
-    else if (act === 'save') {
-      var d2 = readDraft();
-      if (d2) { var l = byId()[editId]; if (l) { l.subject = d2.subject; l.title = d2.title; l.hours = d2.hours; l.parts = d2.parts; l.doneParts = d2.doneParts; l.doneOn = d2.doneParts >= d2.parts ? (l.doneOn || today()) : null; refreshPlan(); } editId = null; save(); render(); }
-    }
-    else if (act === 'edit') { editId = id; render(); }
-    else if (act === 'cancel') { editId = null; render(); }
-    else if (act === 'delete') { deleteLecture(id); editId = null; }
-    else if (act === 'up') moveLecture(id, -1);
-    else if (act === 'down') moveLecture(id, 1);
+    else if (act === 'undoentry') undoEntry(id);
     else if (act === 'savename') {
       var ni = document.getElementById('nameIn');
       var nm = String((ni && ni.value) || '').trim().replace(/\s+/g, ' ');
@@ -1757,6 +2684,8 @@ html[data-theme='light'] .q-focus {
         var n2 = o.state, b = blank();
         for (var k in b) if (!(k in n2)) n2[k] = b[k];
         n2.timer = normTimer(n2.timer);
+        n2.lectures = n2.lectures.map(normLecture);
+        if (!Array.isArray(n2.order)) n2.order = n2.lectures.map(function (x) { return x.id; });
         n2.tab = 'home'; S = n2; save(); importMsg = 'تم الاستيراد'; render();
       } catch (e) { alertMsg('النص ده مش نسخة صالحة'); }
     }
@@ -1765,6 +2694,7 @@ html[data-theme='light'] .q-focus {
       else alertMsg('حدد النص بصباعك وانسخه');
     }
   });
+
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter' && ev.target && ev.target.id === 'nameIn') {
       ev.preventDefault();
