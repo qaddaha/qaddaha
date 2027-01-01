@@ -1194,7 +1194,7 @@ html[data-theme='light'] .q-focus {
     '</section>';
   }
 
-  var EXAM_DATE = '2027-06-01';
+  var EXAM_DATE = '2027-06-26';
   function daysToExam() { return Math.round((parse(EXAM_DATE) - parse(today())) / 86400000); }
   function subjectStats() {
     var out = subjects().map(function (s) { return { subject: s, total: 0, done: 0, pct: 0 }; }), by = {};
